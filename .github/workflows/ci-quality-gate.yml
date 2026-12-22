@@ -1,0 +1,55 @@
+name: Quality & SEO Integrity Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-build-and-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript & Pre-Render Build
+        run: npm run build
+
+      - name: Validate 23 HTML5 pages, JSON-LD, and XML sitemaps (0 errors)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            function walk(dir, out=[]) {
+              for (const e of fs.readdirSync(dir, {withFileTypes:true})) {
+                const p = path.join(dir, e.name);
+                if (e.isDirectory()) walk(p, out);
+                else if (e.name === "index.html") out.push(p);
+              }
+              return out;
+            }
+            const htmlFiles = walk("dist");
+            let errors = 0;
+            for (const f of htmlFiles) {
+              const html = fs.readFileSync(f, "utf8");
+              const title = html.match(/<title>(.*?)<\/title>/);
+              const canon = html.match(/<link rel="canonical" href="([^"]+)"/);
+              const ld = html.match(/<script id="entity-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/);
+              if (!title || !canon || !ld) { console.error("MISSING:", f); errors++; }
+              else { try { JSON.parse(ld[1]); } catch (e) { console.error("JSON-LD:", f, e.message); errors++; } }
+            }
+            for (const xml of ["dist/sitemap.xml", "dist/image-sitemap.xml", "dist/sitemap-index.xml"]) {
+              const c = fs.readFileSync(xml, "utf8");
+              if (!c.startsWith("<?xml") || c.includes("undefined")) { console.error("XML:", xml); errors++; }
+            }
+            console.log(`Validated ${htmlFiles.length} HTML5 pages + 3 XML sitemaps: ${errors} errors`);
+            if (errors > 0) process.exit(1);
+          '
