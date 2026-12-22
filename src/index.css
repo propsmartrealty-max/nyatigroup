@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-nyati-blue: #004b85;
+  --color-nyati-navy: #071b33;
+  --color-nyati-gold: #bd9c77;
+  --color-nyati-bronze: #886744;
+  --color-nyati-alabaster: #f7f5f0;
+  --color-nyati-grey: #f3f4f7;
+  --color-nyati-dark: #131313;
+  --color-nyati-copper: #d89875;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f7f5f0;
+    color: #161b22;
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f7f5f0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #bd9c77;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #004b85;
+  }
+}
+
+.sec--main-title {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+/* Creative architectural blueprint grid on warm alabaster */
+.alabaster-grid {
+  background-color: #f7f5f0;
+  background-image:
+    linear-gradient(to right, rgba(0, 75, 133, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 75, 133, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.standard-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 28px;
+  border: 1px solid #bd9c77;
+  color: #004b85;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.standard-btn:hover {
+  background-color: #004b85;
+  border-color: #004b85;
+  color: #ffffff;
+}
+
+.luxury-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 32px;
+  background-color: #d89875;
+  color: #131313;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.luxury-btn:hover {
+  background-color: #f0e8e0;
+  color: #131313;
+}
+
+.chairman-gradient {
+  background: radial-gradient(circle at 20% 20%, #0a356d, #002354 60%, #071329 100%);
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 22s ease-out infinite alternate;
+}

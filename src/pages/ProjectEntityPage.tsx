@@ -1,0 +1,413 @@
+import React from 'react';
+import { PROJECTS, type ProjectEntity } from '../data/portfolioData';
+import { ResidencesSection } from '../components/ResidencesSection';
+import { AmenitiesSection } from '../components/AmenitiesSection';
+import { LocationSection } from '../components/LocationSection';
+import { ProjectMediaSuite } from '../components/ProjectMediaSuite';
+import {
+  ArrowUpRight,
+  Check,
+  Compass,
+  MapPin,
+  Navigation,
+  ShieldCheck,
+} from 'lucide-react';
+
+interface ProjectEntityPageProps {
+  project: ProjectEntity;
+  onNavigate: (path: string) => void;
+  onOpenConcierge: (intent?: string, bhk?: string) => void;
+}
+
+const LUXURY_SLUGS = new Set([
+  'nyati-evania-sadashiv-peth',
+  'nyati-evoque-kalyani-nagar',
+  'nyati-emblem-sahakar-nagar',
+  'nyati-elenor-lulla-nagar',
+]);
+
+export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
+  project,
+  onNavigate,
+  onOpenConcierge,
+}) => {
+  const isTathawadeFlagship = project.slug === 'nyati-codename-eqi-tathawade';
+  const isLuxuryEdition = LUXURY_SLUGS.has(project.slug);
+  const related = PROJECTS.filter((p) => p.slug !== project.slug && p.sector === project.sector).slice(
+    0,
+    3,
+  );
+
+  return (
+    <article className={isLuxuryEdition ? 'bg-[#131313] text-white min-h-screen' : 'bg-white text-[#242424] min-h-screen'}>
+      {/* Dedicated Project Hero */}
+      <section className="relative pt-28 pb-16 sm:pb-24 overflow-hidden bg-[#131313] text-white">
+        <div className="absolute inset-0 z-0">
+          <img
+            src={project.heroImage}
+            alt={`${project.name} in ${project.locality}`}
+            className="w-full h-full object-cover opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/70" />
+        </div>
+
+        <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-10">
+          {/* Semantic Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="text-xs text-white/75 mb-8 flex flex-wrap items-center gap-2"
+          >
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/');
+              }}
+              className="hover:text-[#bd9c77]"
+            >
+              Home
+            </a>
+            <span>/</span>
+            <a
+              href="/projects/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/projects/');
+              }}
+              className="hover:text-[#bd9c77]"
+            >
+              Projects
+            </a>
+            <span>/</span>
+            <span className="text-[#bd9c77] font-semibold">{project.name}</span>
+          </nav>
+
+          <div className="max-w-3xl">
+            <span className="block text-xs font-bold uppercase tracking-[0.22em] text-[#d89875] mb-3">
+              {project.sector} · {project.status} · {project.zone}
+            </span>
+
+            <h1
+              className={`text-4xl sm:text-6xl leading-[1.06] mb-3 uppercase ${
+                isLuxuryEdition ? 'font-serif text-[#d89875]' : 'font-semibold text-white'
+              }`}
+            >
+              {project.name}
+            </h1>
+            <p className="text-lg sm:text-xl text-[#f0e8e0] mb-4 font-light">{project.tagline}</p>
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6">
+              {project.summary}
+            </p>
+
+            {project.reraNumbers && project.reraNumbers.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 mb-7">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#bd9c77] mr-1">
+                  <ShieldCheck className="w-4 h-4" /> MahaRERA:
+                </span>
+                {project.reraNumbers.map((num) => (
+                  <span
+                    key={num}
+                    className="px-2.5 py-1 bg-white/10 border border-[#bd9c77]/40 font-mono text-[11px] text-white"
+                  >
+                    {num}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-4">
+              <button
+                onClick={() => onOpenConcierge(`${project.name} — Brochure & Cost Sheet`)}
+                className="luxury-btn gap-2"
+              >
+                <span>Request {project.name} Dossier</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+              <a
+                href="/projects/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/projects/');
+                }}
+                className="inline-flex items-center gap-2 px-6 py-3 border border-white/40 hover:border-[#bd9c77] text-xs uppercase tracking-[0.16em] text-white transition-colors"
+              >
+                <span>All Nyati Projects</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Entity Spec Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-px bg-white/15 border border-white/15 mt-12">
+            <div className="bg-black/75 p-5">
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#bd9c77] mb-1">
+                Site Address
+              </span>
+              <span className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-white">
+                <MapPin className="w-4 h-4 text-[#bd9c77] shrink-0" />
+                {project.siteAddress ?? project.locality}
+              </span>
+            </div>
+            <div className="bg-black/75 p-5">
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#bd9c77] mb-1">
+                Configurations
+              </span>
+              <span className="block text-sm sm:text-base font-semibold text-white">
+                {project.configurations}
+              </span>
+            </div>
+            <div className="bg-black/75 p-5">
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#bd9c77] mb-1">
+                Area / Scale
+              </span>
+              <span className="block text-sm sm:text-base font-semibold text-white">
+                {project.carpetRange}
+              </span>
+            </div>
+            <div className="bg-black/75 p-5">
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#bd9c77] mb-1">
+                Timeline
+              </span>
+              <span className="block text-sm sm:text-base font-semibold text-[#d89875]">
+                {project.possessionOrYear}
+              </span>
+            </div>
+            <div className="col-span-2 lg:col-span-1 bg-[#004b85]/90 p-5 flex items-center justify-between">
+              <div>
+                <span className="block text-[10px] uppercase tracking-[0.2em] text-[#bd9c77] mb-1">
+                  Geo Coordinates
+                </span>
+                <span className="font-mono text-xs text-white">
+                  {project.coordinates.lat.toFixed(4)}° N, {project.coordinates.lng.toFixed(4)}° E
+                </span>
+              </div>
+              <Compass className="w-5 h-5 text-[#bd9c77]" />
+            </div>
+          </div>
+
+          {/* Top-Relevance Quick-Jump Bar */}
+          <div className="flex flex-wrap gap-2 mt-6">
+            {isTathawadeFlagship ? (
+              <>
+                <a href="#residences" className="px-3.5 py-1.5 bg-white/10 hover:bg-[#bd9c77] text-white hover:text-[#131313] text-[11px] font-semibold uppercase tracking-wider border border-white/20 transition-colors">
+                  2, 3, 3.5 &amp; 4 BHK Floor Plans
+                </a>
+                <a href="#amenities" className="px-3.5 py-1.5 bg-white/10 hover:bg-[#bd9c77] text-white hover:text-[#131313] text-[11px] font-semibold uppercase tracking-wider border border-white/20 transition-colors">
+                  2L+ Sq. Ft. Sky Podium
+                </a>
+                <a href="#location" className="px-3.5 py-1.5 bg-white/10 hover:bg-[#bd9c77] text-white hover:text-[#131313] text-[11px] font-semibold uppercase tracking-wider border border-white/20 transition-colors">
+                  Tathawade Connectivity
+                </a>
+              </>
+            ) : (
+              <>
+                <a href="#media-suite" className="px-3.5 py-1.5 bg-white/10 hover:bg-[#bd9c77] text-white hover:text-[#131313] text-[11px] font-semibold uppercase tracking-wider border border-white/20 transition-colors">
+                  Unit Plans &amp; Master Layout
+                </a>
+                <a href="#project-highlights" className="px-3.5 py-1.5 bg-white/10 hover:bg-[#bd9c77] text-white hover:text-[#131313] text-[11px] font-semibold uppercase tracking-wider border border-white/20 transition-colors">
+                  Highlights &amp; Connectivity
+                </a>
+              </>
+            )}
+            <a href="#project-faqs" className="px-3.5 py-1.5 bg-white/10 hover:bg-[#bd9c77] text-white hover:text-[#131313] text-[11px] font-semibold uppercase tracking-wider border border-white/20 transition-colors">
+              Project FAQs
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Flagship Tathawade Interactive Experience OR Standard Project Entity Details */}
+      {isTathawadeFlagship ? (
+        <>
+          <ResidencesSection onOpenConcierge={onOpenConcierge} />
+          <AmenitiesSection />
+          <LocationSection />
+        </>
+      ) : (
+        <section id="project-highlights" className="py-16 sm:py-24 max-w-[1400px] mx-auto px-5 sm:px-10">
+          <div className="grid lg:grid-cols-12 gap-8">
+            <div
+              className={`lg:col-span-6 p-8 border-t-2 border-[#bd9c77] ${
+                isLuxuryEdition ? 'bg-[#1b1b1b]' : 'bg-[#f3f4f7]'
+              }`}
+            >
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#bd9c77]">
+                Architectural Highlights
+              </span>
+              <h2
+                className={`text-2xl sm:text-3xl font-semibold uppercase mt-1 mb-6 ${
+                  isLuxuryEdition ? 'text-[#d89875] font-serif' : 'text-[#004b85]'
+                }`}
+              >
+                Defining Features of {project.name}
+              </h2>
+              <ul className="space-y-3.5">
+                {project.highlights.map((h) => (
+                  <li
+                    key={h}
+                    className={`flex items-start gap-3 text-sm ${
+                      isLuxuryEdition ? 'text-[#f0e8e0]' : 'text-[#3f3f3f]'
+                    }`}
+                  >
+                    <Check
+                      className={`w-4 h-4 shrink-0 mt-0.5 ${
+                        isLuxuryEdition ? 'text-[#d89875]' : 'text-[#004b85]'
+                      }`}
+                    />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div
+              className={`lg:col-span-6 p-8 border-t-2 border-[#bd9c77] ${
+                isLuxuryEdition ? 'bg-[#1b1b1b]' : 'bg-[#f3f4f7]'
+              }`}
+            >
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#bd9c77]">
+                Lifestyle &amp; Infrastructure
+              </span>
+              <h2
+                className={`text-2xl sm:text-3xl font-semibold uppercase mt-1 mb-6 ${
+                  isLuxuryEdition ? 'text-[#d89875] font-serif' : 'text-[#004b85]'
+                }`}
+              >
+                Curated Amenities &amp; Connectivity
+              </h2>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {project.amenities.map((a) => (
+                  <span
+                    key={a}
+                    className={`px-3 py-1.5 text-xs border ${
+                      isLuxuryEdition
+                        ? 'bg-[#131313] border-[#d89875]/35 text-[#f0e8e0]'
+                        : 'bg-white border-[#bd9c77]/40 text-[#004b85] font-medium'
+                    }`}
+                  >
+                    {a}
+                  </span>
+                ))}
+              </div>
+              <div className="space-y-3 pt-4 border-t border-black/10">
+                {project.connectivity.map((c) => (
+                  <div key={c.place} className="flex items-center justify-between text-sm">
+                    <span className={isLuxuryEdition ? 'text-white/85' : 'text-[#3f3f3f]'}>
+                      {c.place}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 font-mono text-xs font-bold ${
+                        isLuxuryEdition ? 'text-[#d89875]' : 'text-[#004b85]'
+                      }`}
+                    >
+                      <Navigation className="w-3 h-3" /> {c.time}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Official Master Layout, Gallery & Floor Plans Suite */}
+      {!isTathawadeFlagship && (
+        <ProjectMediaSuite
+          project={project}
+          isLuxuryEdition={isLuxuryEdition}
+          onOpenConcierge={onOpenConcierge}
+        />
+      )}
+
+      {/* Entity FAQ Section (Mirrors JSON-LD FAQPage) */}
+      <section
+        id="project-faqs"
+        className={`py-16 border-t ${
+          isLuxuryEdition ? 'bg-[#1a1a1a] border-white/10' : 'bg-[#f3f4f7] border-black/5'
+        }`}
+      >
+        <div className="max-w-5xl mx-auto px-5 sm:px-10">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#bd9c77]">
+            Project Intelligence &amp; FAQs
+          </span>
+          <h2
+            className={`text-2xl sm:text-3xl font-semibold uppercase mt-2 mb-8 ${
+              isLuxuryEdition ? 'text-[#d89875] font-serif' : 'text-[#004b85]'
+            }`}
+          >
+            Frequently Asked Questions — {project.name}
+          </h2>
+          <div className="space-y-4">
+            {project.faqs.map((faq) => (
+              <div
+                key={faq.question}
+                className={`p-6 border-l-2 border-[#bd9c77] ${
+                  isLuxuryEdition ? 'bg-[#131313]' : 'bg-white shadow-sm'
+                }`}
+              >
+                <h3
+                  className={`text-base sm:text-lg font-semibold mb-2 ${
+                    isLuxuryEdition ? 'text-[#d89875]' : 'text-[#004b85]'
+                  }`}
+                >
+                  {faq.question}
+                </h3>
+                <p className={`text-sm leading-relaxed ${isLuxuryEdition ? 'text-white/80' : 'text-[#585858]'}`}>
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Related Entities */}
+      <section className={`py-16 ${isLuxuryEdition ? 'bg-[#131313]' : 'bg-white'}`}>
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
+          <h2
+            className={`text-2xl sm:text-3xl font-semibold uppercase mb-8 ${
+              isLuxuryEdition ? 'text-[#d89875] font-serif' : 'text-[#004b85]'
+            }`}
+          >
+            More {project.sector} Landmarks by Nyati Group
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {related.map((item) => {
+              const href = `/projects/${item.slug}/`;
+              return (
+                <a
+                  key={item.slug}
+                  href={href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(href);
+                  }}
+                  className={`p-6 border-b-2 border-[#bd9c77] transition-all group ${
+                    isLuxuryEdition
+                      ? 'bg-[#1b1b1b] hover:bg-[#222222]'
+                      : 'bg-[#f3f4f7] hover:shadow-md'
+                  }`}
+                >
+                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#bd9c77]">
+                    {item.locality}
+                  </span>
+                  <h3
+                    className={`text-xl font-semibold uppercase mt-1 mb-2 ${
+                      isLuxuryEdition
+                        ? 'text-white group-hover:text-[#d89875]'
+                        : 'text-[#004b85] group-hover:text-[#886744]'
+                    }`}
+                  >
+                    {item.name}
+                  </h3>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#886744]">
+                    Explore Entity <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </article>
+  );
+};

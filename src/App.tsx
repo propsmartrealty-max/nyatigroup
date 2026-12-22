@@ -1,0 +1,152 @@
+import { useEffect, useState } from 'react';
+import { Navbar } from './components/Navbar';
+import {
+  CreativeHeroSection,
+  PuneSkylineBento,
+  ArchitecturalPillarsSection,
+  ManifestoAndEnquirySection,
+} from './components/CreativeHomeSections';
+import { Footer } from './components/Footer';
+import { ConciergeModal } from './components/ConciergeModal';
+import { PortfolioHubPage } from './pages/PortfolioHubPage';
+import { ProjectEntityPage } from './pages/ProjectEntityPage';
+import { getProjectBySlug } from './data/portfolioData';
+import {
+  getHomeSeo,
+  getPortfolioHubSeo,
+  getProjectEntitySeo,
+  type PageSeo,
+} from './seo/entitySchema';
+
+interface AppProps {
+  initialPath?: string;
+}
+
+const LUXURY_SLUGS = new Set([
+  'nyati-evania-sadashiv-peth',
+  'nyati-evoque-kalyani-nagar',
+  'nyati-emblem-sahakar-nagar',
+  'nyati-elenor-lulla-nagar',
+]);
+
+function normalizePath(raw: string): string {
+  const clean = raw.split('?')[0].split('#')[0];
+  if (clean === '' || clean === '/') return '/';
+  return clean.endsWith('/') ? clean : `${clean}/`;
+}
+
+export function resolveRoute(pathname: string): {
+  kind: 'home' | 'hub' | 'project';
+  seo: PageSeo;
+  slug?: string;
+} {
+  const path = normalizePath(pathname);
+  if (path === '/projects/') {
+    return { kind: 'hub', seo: getPortfolioHubSeo() };
+  }
+  if (path.startsWith('/projects/')) {
+    const slug = path.replace(/^\/projects\//, '').replace(/\/$/, '');
+    const project = getProjectBySlug(slug);
+    if (project) {
+      return { kind: 'project', slug, seo: getProjectEntitySeo(project) };
+    }
+  }
+  return { kind: 'home', seo: getHomeSeo() };
+}
+
+export function App({ initialPath }: AppProps) {
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePath(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')),
+  );
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalIntent, setModalIntent] = useState('Priority Brochure & Floor Plans');
+  const [modalBhk, setModalBhk] = useState<string>('3 BHK');
+
+  useEffect(() => {
+    const onPopState = () => setCurrentPath(normalizePath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const route = resolveRoute(currentPath);
+
+  useEffect(() => {
+    document.title = route.seo.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', route.seo.description);
+    let kwEl = document.querySelector('meta[name="keywords"]');
+    if (!kwEl) {
+      kwEl = document.createElement('meta');
+      kwEl.setAttribute('name', 'keywords');
+      document.head.appendChild(kwEl);
+    }
+    kwEl.setAttribute('content', route.seo.keywords);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', route.seo.canonicalUrl);
+    const ldEl = document.getElementById('entity-jsonld');
+    if (ldEl) ldEl.textContent = JSON.stringify(route.seo.jsonLd);
+  }, [route]);
+
+  const handleNavigate = (targetPath: string) => {
+    const next = normalizePath(targetPath);
+    if (next !== currentPath) {
+      window.history.pushState({}, '', next);
+      setCurrentPath(next);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenConcierge = (intent = 'Priority Brochure & Floor Plans', bhk?: string) => {
+    setModalIntent(intent);
+    if (bhk) setModalBhk(bhk);
+    setModalOpen(true);
+  };
+
+  const activeProject = route.slug ? getProjectBySlug(route.slug) : undefined;
+  const isLuxuryFooter = Boolean(route.slug && LUXURY_SLUGS.has(route.slug));
+
+  return (
+    <div className="min-h-screen bg-white text-[#242424]">
+      <Navbar
+        currentPath={currentPath}
+        onNavigate={handleNavigate}
+        onOpenConcierge={handleOpenConcierge}
+      />
+
+      <main>
+        {route.kind === 'hub' ? (
+          <PortfolioHubPage onNavigate={handleNavigate} />
+        ) : route.kind === 'project' && activeProject ? (
+          <ProjectEntityPage
+            project={activeProject}
+            onNavigate={handleNavigate}
+            onOpenConcierge={handleOpenConcierge}
+          />
+        ) : (
+          <>
+            <CreativeHeroSection
+              onNavigate={handleNavigate}
+              onOpenConcierge={handleOpenConcierge}
+            />
+            <PuneSkylineBento
+              onNavigate={handleNavigate}
+              onOpenConcierge={handleOpenConcierge}
+            />
+            <ArchitecturalPillarsSection onNavigate={handleNavigate} />
+            <ManifestoAndEnquirySection />
+          </>
+        )}
+      </main>
+
+      <Footer onNavigate={handleNavigate} isLuxuryTheme={isLuxuryFooter} />
+      <ConciergeModal
+        isOpen={modalOpen}
+        intent={modalIntent}
+        defaultBhk={modalBhk}
+        onClose={() => setModalOpen(false)}
+      />
+    </div>
+  );
+}
+
+export default App;

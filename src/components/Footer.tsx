@@ -1,0 +1,152 @@
+import React from 'react';
+import { PROJECTS } from '../data/portfolioData';
+
+interface FooterProps {
+  onNavigate: (path: string) => void;
+  isLuxuryTheme?: boolean;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = false }) => {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    onNavigate(path);
+  };
+
+  return (
+    <footer
+      className={`text-white pt-16 pb-10 transition-colors ${
+        isLuxuryTheme ? 'bg-[#272624]' : 'bg-[#004b85]'
+      }`}
+    >
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
+        {/* Top GET IN TOUCH + White Logo + Project Site Addresses */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+          <h2 className="sec--main-title text-2xl sm:text-[2.1rem] text-white">
+            PROJECT SITE ADDRESSES
+          </h2>
+          <img
+            src="/images/logo/white_logo.png"
+            alt="Nyati Group"
+            className="h-10 w-auto object-contain self-start sm:self-auto"
+          />
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 pb-12 border-b border-[#8d8d8d]/50 text-sm">
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#bd9c77] mb-3">
+              TATHAWADE SITE (NEW LAUNCH)
+            </h3>
+            <p className="text-white/85 leading-relaxed">
+              Nyati Codename EQI Site, Tathawade, West Pune – 411033, Maharashtra.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#bd9c77] mb-3">
+              BANER SITE (NYATI EMERALD)
+            </h3>
+            <p className="text-white/85 leading-relaxed">
+              Nyati Emerald Site, S.No. 55, Mohan Nagar Co. Op. Society, Baner, Pune – 411045.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#bd9c77] mb-3">
+              BAVDHAN &amp; UNDRI SITES
+            </h3>
+            <p className="text-white/85 leading-relaxed">
+              Nyati Equinox Site, Bavdhan, Pune &amp; Nyati Esteban II &amp; III Site, Undri, South Pune.
+            </p>
+          </div>
+        </div>
+
+        {/* 2 Lower Columns */}
+        <div className="grid sm:grid-cols-2 gap-8 py-12 border-b border-[#8d8d8d]/50 text-xs">
+
+          <div className="space-y-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#bd9c77] mb-3">
+              Projects
+            </h4>
+            <a
+              href="/projects/nyati-codename-eqi-tathawade/"
+              onClick={(e) => go(e, '/projects/nyati-codename-eqi-tathawade/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Nyati Codename EQI — Tathawade
+            </a>
+            <a
+              href="/projects/nyati-emerald-baner/"
+              onClick={(e) => go(e, '/projects/nyati-emerald-baner/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Nyati Emerald — Baner
+            </a>
+            <a
+              href="/projects/nyati-equinox-bavdhan/"
+              onClick={(e) => go(e, '/projects/nyati-equinox-bavdhan/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Nyati Equinox — Bavdhan
+            </a>
+            <a
+              href="/projects/nyati-enthral-kharadi/"
+              onClick={(e) => go(e, '/projects/nyati-enthral-kharadi/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Nyati Enthral — Kharadi
+            </a>
+          </div>
+
+          <div className="space-y-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#bd9c77] mb-3">
+              Quick Access
+            </h4>
+            <a
+              href="/projects/"
+              onClick={(e) => go(e, '/projects/')}
+              className="block text-white/80 hover:text-white"
+            >
+              All {PROJECTS.length} Project Entities
+            </a>
+            <a
+              href="/projects/nyati-evania-sadashiv-peth/"
+              onClick={(e) => go(e, '/projects/nyati-evania-sadashiv-peth/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Luxury Collection
+            </a>
+            <a href="/sitemap.xml" className="block text-white/80 hover:text-white">
+              XML Sitemap
+            </a>
+          </div>
+        </div>
+
+        {/* Pune Micro-Market & Delivered Landmarks Keyword Index */}
+        <div className="py-8 border-b border-[#8d8d8d]/40">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#bd9c77] mb-3">
+            Nyati Group Pune Footprint · Residential, Commercial &amp; Delivered Landmarks
+          </span>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-white/75">
+            {PROJECTS.map((p) => (
+              <a
+                key={p.slug}
+                href={`/projects/${p.slug}/`}
+                onClick={(e) => go(e, `/projects/${p.slug}/`)}
+                className="hover:text-[#bd9c77] transition-colors"
+              >
+                {p.name} ({p.locality})
+              </a>
+            ))}
+            <span className="text-white/55">· Nyati County Undri</span>
+            <span className="text-white/55">· Nyati Ebony · Nyati Epitome · Nyati Erica · Nyati Ethos</span>
+            <span className="text-white/55">· Nyati Evolve Hadapsar · Nyati Empire Kharadi · Nyati Environ Vishrantwadi</span>
+            <span className="text-white/55">· Nyati Tech Park · Nyati Tiara · Nyati Emporius Baner</span>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/70">
+          <span>© 2026 Nyati Group. All Rights Reserved.</span>
+          <span>MahaRERA Compliant · maharera.mahaonline.gov.in</span>
+        </div>
+      </div>
+    </footer>
+  );
+};
