@@ -142,9 +142,40 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
           </div>
         </div>
 
+        {/* Google Standards & MahaRERA Real Estate Disclaimer */}
+        <div className="py-6 border-b border-[#8d8d8d]/35 text-[11px] text-white/70 leading-relaxed space-y-2">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#bd9c77]">
+            Disclaimer &amp; Google Compliance Notice
+          </span>
+          <p>
+            <strong>Informational &amp; Marketing Portal:</strong> This website (nyatigroup.in)
+            provides general project information, indicative floor plans, master layouts, and
+            MahaRERA-registered project details for Nyati Group developments in Pune. Architectural
+            visuals, artistic impressions, specifications, and amenities shown are for illustrative
+            purposes and remain subject to the official registered Agreement for Sale and statutory
+            MahaRERA filings at{' '}
+            <a
+              href="https://maharera.mahaonline.gov.in"
+              target="_blank"
+              rel="noreferrer"
+              className="underline text-[#bd9c77] hover:text-white"
+            >
+              maharera.mahaonline.gov.in
+            </a>
+            .
+          </p>
+          <p>
+            <strong>Pricing, Privacy &amp; Communication Consent:</strong> Carpet areas, unit
+            availability, and pricing are indicative and subject to change without prior notice.
+            By submitting an enquiry or contacting us via WhatsApp/phone, you consent to receive
+            project updates via call, SMS, WhatsApp, or email. We respect user privacy and never
+            sell or share personal contact data with unauthorized third parties.
+          </p>
+        </div>
+
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/70">
-          <span>© 2026 Nyati Group. All Rights Reserved.</span>
-          <span>MahaRERA Compliant · maharera.mahaonline.gov.in</span>
+          <span>© 2026 Nyati Group Pune · All Rights Reserved.</span>
+          <span>MahaRERA Compliant · Privacy &amp; Google Ads Policy Aligned</span>
         </div>
       </div>
     </footer>
