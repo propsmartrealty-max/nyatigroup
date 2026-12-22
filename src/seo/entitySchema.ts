@@ -82,9 +82,9 @@ export interface PageSeo {
 
 export function getHomeSeo(): PageSeo {
   return {
-    title: 'Nyati Group Pune | Nyati Codename EQI Tathawade & Luxury Real Estate Portfolio',
+    title: 'Nyati Group Pune | Codename EQI Tathawade & Pune Projects',
     description:
-      'Official digital showcase of Nyati Group Pune (Est. 1997). Explore Nyati Codename EQI Tathawade, Nyati Emerald Baner, Equinox Bavdhan, Era Dhanori, Esteban Undri, Evania, Evoque, Emblem, Elenor, Elysia & Enthral.',
+      'Explore Nyati Group Pune (Est. 1997): Nyati Codename EQI Tathawade, Nyati Emerald Baner, Equinox Bavdhan, Era Dhanori, Esteban Undri, Evania, Evoque, Emblem, Elenor & Enthral.',
     keywords: PUNE_PORTFOLIO_KEYWORDS.join(', '),
     canonicalUrl: `${SITE_ORIGIN}/`,
     ogImage: `${SITE_ORIGIN}/images/hero-architecture.jpg`,
@@ -103,7 +103,9 @@ export function getHomeSeo(): PageSeo {
           '@type': 'WebSite',
           '@id': `${SITE_ORIGIN}/#website`,
           url: `${SITE_ORIGIN}/`,
-          name: 'Nyati Group — Pune Residential & Commercial Real Estate',
+          name: 'Nyati Group',
+          alternateName: ['Nyati Group Pune', 'Nyati Group Tathawade'],
+          inLanguage: 'en-IN',
           keywords: PUNE_PORTFOLIO_KEYWORDS.join(', '),
           publisher: { '@id': `${SITE_ORIGIN}/#organization` },
         },
@@ -132,7 +134,7 @@ export function getHomeSeo(): PageSeo {
 
 export function getPortfolioHubSeo(): PageSeo {
   return {
-    title: 'All Nyati Group Projects in Pune | 2, 3, 4 & 5.5 BHK Residential & Commercial Portfolio',
+    title: 'Nyati Group Pune Projects | 2, 3, 4 & 5.5 BHK Flats & Offices',
     description:
       'Browse all 14 Nyati Group real estate projects in Pune — Nyati Codename EQI Tathawade, Nyati Emerald Baner, Equinox Bavdhan, Era Dhanori, Esteban & Exuberance Undri, Evania, Evoque, Emblem, Elenor, Elysia Kharadi & Enthral.',
     keywords: PUNE_PORTFOLIO_KEYWORDS.join(', '),
@@ -193,7 +195,7 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
   ].join(', ');
 
   return {
-    title: `${project.name}, ${project.locality} — ${project.configurations} | Nyati Group Pune`,
+    title: `${project.name}, ${project.locality} | Nyati Group Pune`,
     description: `${project.name} in ${project.locality} by Nyati Group Pune. ${project.configurations} (${project.carpetRange}). ${project.summary}`,
     keywords: projectKeywords,
     canonicalUrl: url,
@@ -273,6 +275,7 @@ export function renderSeoHeadTags(seo: PageSeo): string {
   const escapedPlace = seo.geoPlace.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   return [
     `<title>${escapedTitle}</title>`,
+    `<meta name="application-name" content="Nyati Group" />`,
     `<meta name="description" content="${escapedDesc}" />`,
     `<meta name="keywords" content="${escapedKeywords}" />`,
     `<meta name="author" content="Nyati Group Pune" />`,
@@ -283,7 +286,7 @@ export function renderSeoHeadTags(seo: PageSeo): string {
     `<meta name="ICBM" content="${seo.geoLat}, ${seo.geoLng}" />`,
     `<link rel="canonical" href="${seo.canonicalUrl}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="Nyati Group Pune" />`,
+    `<meta property="og:site_name" content="Nyati Group" />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:title" content="${escapedTitle}" />`,
     `<meta property="og:description" content="${escapedDesc}" />`,
