@@ -13,3 +13,7 @@ export function renderRoute(pathname: string): { appHtml: string; headTags: stri
 export function getAllStaticRoutes(): string[] {
   return ['/', '/projects/', ...PROJECTS.map((p) => `/projects/${p.slug}/`)];
 }
+
+export function getPortfolioProjects() {
+  return PROJECTS;
+}

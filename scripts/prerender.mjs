@@ -9,12 +9,22 @@ const serverDir = path.join(rootDir, 'dist-server');
 
 const SITE_ORIGIN = 'https://nyatigroup.in';
 
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 async function prerender() {
   const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
   const serverEntryUrl = pathToFileURL(path.join(serverDir, 'entry-server.js')).href;
-  const { renderRoute, getAllStaticRoutes } = await import(serverEntryUrl);
+  const { renderRoute, getAllStaticRoutes, getPortfolioProjects } = await import(serverEntryUrl);
 
   const routes = getAllStaticRoutes();
+  const projects = getPortfolioProjects ? getPortfolioProjects() : [];
   const today = new Date().toISOString().split('T')[0];
 
   for (const route of routes) {
@@ -35,7 +45,7 @@ async function prerender() {
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
   }
 
-  // Generate sitemap.xml for all crawlable project entities
+  // Generate Google-standard sitemap.xml with image:image extensions
   const sitemapUrls = routes
     .map((route) => {
       const priority =
@@ -46,22 +56,53 @@ async function prerender() {
           : route.includes('nyati-codename-eqi-tathawade')
           ? '0.95'
           : '0.85';
+
+      const slug = route.replace(/^\/projects\//, '').replace(/\/$/, '');
+      const project = projects.find((p) => p.slug === slug);
+
+      let imageTags = '';
+      if (route === '/') {
+        imageTags = `
+    <image:image>
+      <image:loc>${SITE_ORIGIN}/images/hero-architecture.jpg</image:loc>
+      <image:title>${escapeXml('Nyati Group Pune — Nyati Codename EQI Tathawade')}</image:title>
+    </image:image>`;
+      } else if (project) {
+        const imgs = [
+          project.heroImage,
+          ...(project.masterLayoutImage ? [project.masterLayoutImage] : []),
+          ...project.galleryImages.slice(0, 3),
+        ];
+        const uniqueImgs = [...new Set(imgs)];
+        imageTags = uniqueImgs
+          .map(
+            (img) => `
+    <image:image>
+      <image:loc>${SITE_ORIGIN}${img}</image:loc>
+      <image:title>${escapeXml(`${project.name} — ${project.locality}`)}</image:title>
+    </image:image>`,
+          )
+          .join('');
+      }
+
       return `  <url>
     <loc>${SITE_ORIGIN}${route}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>${priority}</priority>
+    <priority>${priority}</priority>${imageTags}
   </url>`;
     })
     .join('\n');
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sitemapUrls}
 </urlset>
 `;
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
+  // Google Search & Ads + AI Crawler Whitelisted robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
 
@@ -71,6 +112,24 @@ Allow: /
 User-agent: Googlebot-Image
 Allow: /
 
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
   fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
@@ -78,7 +137,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
   // Clean temporary SSR bundle
   fs.rmSync(serverDir, { recursive: true, force: true });
 
-  console.log(`Pre-rendered ${routes.length} crawlable entity pages + sitemap.xml + robots.txt`);
+  console.log(`Pre-rendered ${routes.length} crawlable entity pages + Google image sitemap.xml + whitelisted robots.txt`);
 }
 
 prerender().catch((err) => {
