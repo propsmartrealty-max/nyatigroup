@@ -208,6 +208,8 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
         {
           '@type': project.schemaType,
           '@id': entityId,
+          mainEntityOfPage: url,
+          inLanguage: 'en-IN',
           name: project.name,
           alternateName: `${project.name} ${project.locality}`,
           keywords: projectKeywords,

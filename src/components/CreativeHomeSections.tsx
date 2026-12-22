@@ -449,22 +449,68 @@ export const ManifestoAndEnquirySection: React.FC = () => {
         </div>
 
         {/* Pune Real Estate Intelligence & Buyer FAQs (Mirrors Home FAQPage Schema) */}
-        <div className="bg-[#f3f4f7] p-8 sm:p-12 border-t-2 border-[#004b85]">
-          <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#886744] mb-2">
-            Pune Real Estate Intelligence
-          </span>
-          <h2 className="sec--main-title text-2xl sm:text-3xl text-[#004b85] mb-8">
-            FREQUENTLY ASKED QUESTIONS — NYATI GROUP PUNE
-          </h2>
-          <div className="grid md:grid-cols-2 gap-5">
-            {HOME_FAQS.map((faq) => (
-              <div key={faq.question} className="bg-white p-6 border-l-2 border-[#bd9c77]">
-                <h3 className="text-sm sm:text-base font-bold text-[#004b85] mb-2">
-                  {faq.question}
+        <div className="bg-[#f3f4f7] p-8 sm:p-12 border-t-2 border-[#004b85] space-y-10">
+          <div>
+            <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#886744] mb-2">
+              Pune Real Estate Ecosystem · Micro-Market Guide
+            </span>
+            <h2 className="sec--main-title text-2xl sm:text-3xl text-[#004b85] mb-6">
+              NYATI GROUP PUNE — RESIDENTIAL &amp; COMMERCIAL LANDMARKS
+            </h2>
+            <div className="grid md:grid-cols-3 gap-6 text-xs sm:text-sm text-[#3f3f3f] leading-relaxed">
+              <div className="bg-white p-6 border-t-2 border-[#bd9c77]">
+                <h3 className="text-sm font-bold uppercase text-[#004b85] mb-2">
+                  West Pune · Tathawade, Baner &amp; Bavdhan
                 </h3>
-                <p className="text-xs sm:text-sm text-[#585858] leading-relaxed">{faq.answer}</p>
+                <p>
+                  Flagship new launch <strong>Nyati Codename EQI in Tathawade</strong> offers 2, 3,
+                  3.5 &amp; 4 BHK flats minutes from Hinjawadi IT Park and NH-48. Explore{' '}
+                  <strong>Nyati Emerald in Baner</strong> (2 &amp; 3 BHK flats near Balewadi High
+                  Street) and <strong>Nyati Equinox in Bavdhan</strong> (2, 3 &amp; 4 BHK hillside
+                  residences).
+                </p>
               </div>
-            ))}
+              <div className="bg-white p-6 border-t-2 border-[#bd9c77]">
+                <h3 className="text-sm font-bold uppercase text-[#004b85] mb-2">
+                  East Pune · Kharadi, Kalyani Nagar &amp; Dhanori
+                </h3>
+                <p>
+                  Discover <strong>Nyati Era in Dhanori</strong> (2 &amp; 3 BHK flats near Pune
+                  Airport), delivered <strong>Nyati Elysia in Kharadi</strong> near EON IT Park,
+                  bespoke <strong>Nyati Evoque in Kalyani Nagar</strong> (3 &amp; 4 BHK), plus
+                  Grade-A commercial hubs <strong>Nyati Enthral</strong> and{' '}
+                  <strong>Nyati Empress</strong>.
+                </p>
+              </div>
+              <div className="bg-white p-6 border-t-2 border-[#bd9c77]">
+                <h3 className="text-sm font-bold uppercase text-[#004b85] mb-2">
+                  South &amp; Central Pune · Undri, Lulla Nagar &amp; Sadashiv Peth
+                </h3>
+                <p>
+                  Explore <strong>Nyati Esteban II &amp; III</strong>,{' '}
+                  <strong>Nyati Exuberance</strong>, and <strong>Nyati Elite</strong> in Nyati
+                  County, Undri, alongside ultra-luxury <strong>Nyati Elenor in Lulla Nagar</strong>{' '}
+                  (3.5 to 5.5 BHK sky residences), <strong>Nyati Evania in Sadashiv Peth</strong>,
+                  and <strong>Nyati Emblem in Sahakar Nagar</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="sec--main-title text-xl sm:text-2xl text-[#004b85] mb-6">
+              FREQUENTLY ASKED QUESTIONS — NYATI GROUP PUNE
+            </h3>
+            <div className="grid md:grid-cols-2 gap-5">
+              {HOME_FAQS.map((faq) => (
+                <div key={faq.question} className="bg-white p-6 border-l-2 border-[#bd9c77]">
+                  <h4 className="text-sm sm:text-base font-bold text-[#004b85] mb-2">
+                    {faq.question}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#585858] leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
