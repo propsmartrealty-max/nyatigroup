@@ -196,7 +196,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/70">
           <span>© 2026 Nyati Group Pune · All Rights Reserved.</span>
-          <span>MahaRERA Compliant · Privacy &amp; Google Ads Policy Aligned</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="/privacy-policy/" onClick={(e) => go(e, '/privacy-policy/')} className="hover:text-white underline">
+              Privacy Policy
+            </a>
+            <a href="/disclaimer/" onClick={(e) => go(e, '/disclaimer/')} className="hover:text-white underline">
+              Disclaimer &amp; MahaRERA
+            </a>
+            <a href="/sitemap.xml" className="hover:text-white underline">
+              Sitemap
+            </a>
+          </div>
         </div>
       </div>
     </footer>

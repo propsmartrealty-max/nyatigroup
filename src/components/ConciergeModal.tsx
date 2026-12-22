@@ -20,6 +20,7 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
   const [email, setEmail] = useState('');
   const [config, setConfig] = useState(defaultBhk ?? RESIDENCES[1].bhk);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   React.useEffect(() => {
     if (defaultBhk) {
@@ -29,9 +30,28 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          project: intent,
+          bhk: config,
+          source: 'concierge-modal',
+        }),
+      });
+    } catch {
+      // Fall back gracefully if offline
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const resetAndClose = () => {
@@ -123,9 +143,10 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
 
               <button
                 type="submit"
-                className="w-full py-3.5 bg-[#004b85] hover:bg-[#bd9c77] text-white hover:text-[#131313] text-xs uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer mt-2"
+                disabled={submitting}
+                className="w-full py-3.5 bg-[#004b85] hover:bg-[#bd9c77] disabled:opacity-60 text-white hover:text-[#131313] text-xs uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer mt-2"
               >
-                Confirm Priority Request
+                {submitting ? 'Submitting...' : 'Confirm Priority Request'}
               </button>
 
               <p className="flex items-center gap-2 text-[11px] text-[#585858] pt-1">

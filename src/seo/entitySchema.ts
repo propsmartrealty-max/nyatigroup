@@ -299,6 +299,42 @@ export function getMicroMarketSeo(market: MicroMarketPageDef): PageSeo {
   };
 }
 
+export function getLegalSeo(kind: 'privacy' | 'disclaimer'): PageSeo {
+  const isPrivacy = kind === 'privacy';
+  const url = `${SITE_ORIGIN}/${isPrivacy ? 'privacy-policy' : 'disclaimer'}/`;
+  const title = isPrivacy
+    ? 'Privacy Policy | Nyati Group Pune'
+    : 'Disclaimer & MahaRERA Compliance | Nyati Group Pune';
+  const description = isPrivacy
+    ? 'Privacy Policy for nyatigroup.in — data protection, communication consent, and Google Ads compliance for Nyati Group Pune enquiries.'
+    : 'Official Real Estate & MahaRERA Disclaimer for nyatigroup.in covering Nyati Group Pune residential and commercial project disclosures.';
+
+  return {
+    title,
+    description,
+    keywords: 'Nyati Group Pune Privacy Policy, MahaRERA Disclaimer Pune, nyatigroup.in',
+    canonicalUrl: url,
+    ogImage: `${SITE_ORIGIN}/images/hero-architecture.jpg`,
+    geoLat: 18.5204,
+    geoLng: 73.8567,
+    geoPlace: 'Pune, Maharashtra',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_SCHEMA,
+        {
+          '@type': 'WebPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: title,
+          inLanguage: 'en-IN',
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        },
+      ],
+    },
+  };
+}
+
 export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
   const url = `${SITE_ORIGIN}/projects/${project.slug}/`;
   const entityId = `${url}#entity`;

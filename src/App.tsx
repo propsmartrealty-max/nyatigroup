@@ -10,9 +10,11 @@ import { Footer } from './components/Footer';
 import { ConciergeModal } from './components/ConciergeModal';
 import { PortfolioHubPage } from './pages/PortfolioHubPage';
 import { ProjectEntityPage } from './pages/ProjectEntityPage';
+import { LegalPage } from './pages/LegalPage';
 import { getProjectBySlug } from './data/portfolioData';
 import {
   getHomeSeo,
+  getLegalSeo,
   getMicroMarketSeo,
   getPortfolioHubSeo,
   getProjectEntitySeo,
@@ -39,12 +41,18 @@ function normalizePath(raw: string): string {
 }
 
 export function resolveRoute(pathname: string): {
-  kind: 'home' | 'hub' | 'market' | 'project';
+  kind: 'home' | 'hub' | 'market' | 'project' | 'privacy' | 'disclaimer';
   seo: PageSeo;
   slug?: string;
   market?: MicroMarketPageDef;
 } {
   const path = normalizePath(pathname);
+  if (path === '/privacy-policy/') {
+    return { kind: 'privacy', seo: getLegalSeo('privacy') };
+  }
+  if (path === '/disclaimer/') {
+    return { kind: 'disclaimer', seo: getLegalSeo('disclaimer') };
+  }
   if (path === '/projects/') {
     return { kind: 'hub', seo: getPortfolioHubSeo() };
   }
@@ -135,7 +143,11 @@ export function App({ initialPath }: AppProps) {
       />
 
       <main>
-        {route.kind === 'hub' ? (
+        {route.kind === 'privacy' ? (
+          <LegalPage kind="privacy" onNavigate={handleNavigate} />
+        ) : route.kind === 'disclaimer' ? (
+          <LegalPage kind="disclaimer" onNavigate={handleNavigate} />
+        ) : route.kind === 'hub' ? (
           <PortfolioHubPage onNavigate={handleNavigate} />
         ) : route.kind === 'market' && route.market ? (
           <PortfolioHubPage

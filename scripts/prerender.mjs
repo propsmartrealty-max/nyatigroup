@@ -192,6 +192,36 @@ Sitemap: ${SITE_ORIGIN}/sitemap-index.xml
 `;
   fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
 
+  // 5. Custom Branded 404.html for Cloudflare Pages
+  const notFoundHtml = `<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Page Not Found | Nyati Group Pune</title>
+    <link rel="icon" type="image/png" href="/images/logo/logo.png" />
+    <style>
+      body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#071b33; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:24px; }
+      .card { max-width:520px; border:1px solid rgba(189,156,119,.45); padding:40px 32px; background:#0b2342; }
+      h1 { font-size:48px; margin:0 0 8px; color:#bd9c77; }
+      p { color:rgba(255,255,255,.8); line-height:1.6; margin:0 0 24px; font-size:15px; }
+      a { display:inline-block; padding:12px 24px; background:#bd9c77; color:#071b33; text-decoration:none; font-weight:700; font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin:4px; }
+      a.sec { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.35); }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>404</h1>
+      <p>The page you requested could not be found. Explore Nyati Codename EQI in Tathawade or browse our complete Pune real estate portfolio.</p>
+      <a href="/">Back to Home</a>
+      <a href="/projects/" class="sec">All Pune Projects</a>
+    </main>
+  </body>
+</html>
+`;
+  fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
+
   // Clean temporary SSR bundle
   fs.rmSync(serverDir, { recursive: true, force: true });
 

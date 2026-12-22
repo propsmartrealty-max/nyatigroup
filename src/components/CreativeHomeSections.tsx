@@ -424,6 +424,34 @@ const VALUES = [
 
 export const ManifestoAndEnquirySection: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleEnquiry = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          message,
+          source: 'home-advisory-desk',
+        }),
+      });
+    } catch {
+      // Fall back gracefully if offline
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
+  };
 
   return (
     <section id="enquire-now" className="py-20 sm:py-28 bg-white">
@@ -536,41 +564,44 @@ export const ManifestoAndEnquirySection: React.FC = () => {
 
           <div className="lg:col-span-7">
             {!submitted ? (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-                className="grid sm:grid-cols-2 gap-4"
-              >
+              <form onSubmit={handleEnquiry} className="grid sm:grid-cols-2 gap-4">
                 <input
                   type="text"
                   required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   placeholder="Full Name*"
                   className="px-4 py-3.5 bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#bd9c77]"
                 />
                 <input
                   type="tel"
                   required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 Phone Number*"
                   className="px-4 py-3.5 bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#bd9c77]"
                 />
                 <input
                   type="email"
                   required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address*"
                   className="sm:col-span-2 px-4 py-3.5 bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#bd9c77]"
                 />
                 <textarea
                   rows={2}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   placeholder="Preferred project & configuration (e.g., Tathawade 3 BHK, Baner Emerald)..."
                   className="sm:col-span-2 px-4 py-3.5 bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#bd9c77]"
                 />
                 <button
                   type="submit"
-                  className="sm:col-span-2 py-4 bg-[#bd9c77] hover:bg-[#d89875] text-[#071b33] text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer"
+                  disabled={submitting}
+                  className="sm:col-span-2 py-4 bg-[#bd9c77] hover:bg-[#d89875] disabled:opacity-60 text-[#071b33] text-xs font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer"
                 >
-                  Request Priority Dossier
+                  {submitting ? 'Submitting...' : 'Request Priority Dossier'}
                 </button>
               </form>
             ) : (

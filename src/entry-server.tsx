@@ -16,6 +16,8 @@ export function getAllStaticRoutes(): string[] {
   return [
     '/',
     '/projects/',
+    '/privacy-policy/',
+    '/disclaimer/',
     ...MICRO_MARKET_PAGES.map((m) => `/pune/${m.slug}/`),
     ...PROJECTS.map((p) => `/projects/${p.slug}/`),
   ];
