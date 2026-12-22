@@ -318,6 +318,36 @@ export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
         />
       )}
 
+      {/* Entity Micro-Market & SEO Intelligence Guide */}
+      <section
+        className={`py-14 border-t ${
+          isLuxuryEdition ? 'bg-[#141414] border-white/10' : 'bg-white border-black/5'
+        }`}
+      >
+        <div className="max-w-5xl mx-auto px-5 sm:px-10 space-y-4">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#bd9c77]">
+            {project.zone} Real Estate Guide · {project.locality}
+          </span>
+          <h2
+            className={`text-2xl sm:text-3xl font-semibold uppercase ${
+              isLuxuryEdition ? 'text-[#d89875] font-serif' : 'text-[#004b85]'
+            }`}
+          >
+            Why Choose {project.name} in {project.locality}?
+          </h2>
+          <p className={`text-sm sm:text-base leading-relaxed ${isLuxuryEdition ? 'text-white/80' : 'text-[#3f3f3f]'}`}>
+            Developed by <strong>Nyati Group Pune</strong>, <strong>{project.name}</strong> is a{' '}
+            {project.status.toLowerCase()} {project.sector.toLowerCase()} landmark in{' '}
+            <strong>{project.locality}</strong> ({project.zone}), offering{' '}
+            <strong>{project.configurations}</strong> across <strong>{project.landOrScale}</strong>{' '}
+            with unit sizes spanning <strong>{project.carpetRange}</strong>. Strategically connected
+            to {project.connectivity.map((c) => `${c.place} (${c.time})`).join(', ')}, the
+            development combines architectural precision, Vastu-aligned layouts, and curated
+            lifestyle amenities{project.reraNumbers?.length ? ` under MahaRERA registration (${project.reraNumbers.join(', ')})` : ''}.
+          </p>
+        </div>
+      </section>
+
       {/* Entity FAQ Section (Mirrors JSON-LD FAQPage) */}
       <section
         id="project-faqs"

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PROJECTS, type ProjectEntity } from '../data/portfolioData';
+import { HOME_FAQS } from '../seo/entitySchema';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -442,6 +443,26 @@ export const ManifestoAndEnquirySection: React.FC = () => {
                 <span className="font-mono text-xs text-[#bd9c77] font-bold">{v.num}</span>
                 <h3 className="text-sm font-bold uppercase text-[#004b85] mt-1">{v.title}</h3>
                 <p className="text-xs text-[#585858] mt-1 leading-relaxed">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Pune Real Estate Intelligence & Buyer FAQs (Mirrors Home FAQPage Schema) */}
+        <div className="bg-[#f3f4f7] p-8 sm:p-12 border-t-2 border-[#004b85]">
+          <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#886744] mb-2">
+            Pune Real Estate Intelligence
+          </span>
+          <h2 className="sec--main-title text-2xl sm:text-3xl text-[#004b85] mb-8">
+            FREQUENTLY ASKED QUESTIONS — NYATI GROUP PUNE
+          </h2>
+          <div className="grid md:grid-cols-2 gap-5">
+            {HOME_FAQS.map((faq) => (
+              <div key={faq.question} className="bg-white p-6 border-l-2 border-[#bd9c77]">
+                <h3 className="text-sm sm:text-base font-bold text-[#004b85] mb-2">
+                  {faq.question}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#585858] leading-relaxed">{faq.answer}</p>
               </div>
             ))}
           </div>

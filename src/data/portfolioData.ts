@@ -116,9 +116,14 @@ export const PROJECTS: ProjectEntity[] = [
           'Nyati Codename EQI offers 2 BHK (Smart), 3 BHK (Elegant & Regal), 3.5 BHK (Majestic), and 4 BHK (Royal & Luxe) residences with carpet areas from ~780 to 1,689+ sq. ft.',
       },
       {
-        question: 'How large is the Nyati Codename EQI land parcel and podium?',
+        question: 'Where is Nyati Codename EQI located and how is its connectivity?',
         answer:
-          'The development spans approximately 6.4 acres across 7 residential towers anchored by an over 2 lakh sq. ft. vehicle-free landscaped podium.',
+          'Nyati Codename EQI is located in Tathawade, West Pune—just 3 minutes from the Aundh–Ravet BRTS corridor, 4 minutes from the Mumbai–Pune Expressway (NH-48), and 8 minutes from Hinjawadi IT Park.',
+      },
+      {
+        question: 'What amenities are included in the 2 lakh+ sq. ft. sky podium?',
+        answer:
+          'The vehicle-free podium features a horizon infinity pool, 25,000+ sq. ft. multi-tier clubhouse, executive co-working pavilion, 5,000 sq. ft. techno-gym, squash court, and EV charging bays.',
       },
     ],
   },
@@ -190,6 +195,14 @@ export const PROJECTS: ProjectEntity[] = [
       {
         question: 'What is the MahaRERA number for Nyati Emerald Baner?',
         answer: 'Nyati Emerald Baner is registered under MahaRERA numbers P52100055066, P52100054857, and P52100051235.',
+      },
+      {
+        question: 'What configurations and carpet areas are available at Nyati Emerald?',
+        answer: 'Nyati Emerald spans 15 acres with 14 towers offering 2 & 3 BHK residences with carpet areas from 838 to 1,213 sq. ft. at S.No. 55, Baner, Pune.',
+      },
+      {
+        question: 'How is Nyati Emerald connected to Balewadi High Street and Hinjawadi?',
+        answer: 'Nyati Emerald is 4 minutes from the Mumbai–Bangalore Highway (NH-48), 5 minutes from Balewadi High Street, and 12 minutes from Hinjawadi IT Park.',
       },
     ],
   },
@@ -268,6 +281,14 @@ export const PROJECTS: ProjectEntity[] = [
       {
         question: 'What is the MahaRERA registration for Nyati Equinox Bavdhan?',
         answer: 'Nyati Equinox is registered under MahaRERA numbers P52100047984 and P52100054912.',
+      },
+      {
+        question: 'What apartment configurations and scale does Nyati Equinox offer?',
+        answer: 'Nyati Equinox spans 14 acres across 10 towers in Bavdhan, offering 2, 3, and 4 BHK hillside residences from 860 to 1,750 sq. ft.',
+      },
+      {
+        question: 'How far is Nyati Equinox from Chandni Chowk and Kothrud?',
+        answer: 'Nyati Equinox is 6 minutes from Chandni Chowk Junction and 10 minutes from Kothrud & Paud Road.',
       },
     ],
   },
