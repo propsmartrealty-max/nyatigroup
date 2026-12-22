@@ -207,7 +207,7 @@ export function getHomeSeo(): PageSeo {
 
 export function getPortfolioHubSeo(): PageSeo {
   return {
-    title: 'Nyati Group Pune Projects | 2, 3, 4 & 5.5 BHK Flats & Offices',
+    title: 'Nyati Group Pune Projects | 2, 3, 4 & 5.5 BHK Flats',
     description:
       'Browse all 14 Nyati Group real estate projects in Pune — Nyati Codename EQI Tathawade, Nyati Emerald Baner, Equinox Bavdhan, Era Dhanori, Esteban & Exuberance Undri, Evania, Evoque, Emblem, Elenor, Elysia Kharadi & Enthral.',
     keywords: PUNE_PORTFOLIO_KEYWORDS.join(', '),
@@ -352,7 +352,7 @@ export function getGuidesHubSeo(): PageSeo {
 export function getGuideArticleSeo(article: GuideArticle): PageSeo {
   const url = `${SITE_ORIGIN}/guides/${article.slug}/`;
   return {
-    title: `${article.title} | Nyati Group Pune`,
+    title: `${fitSeoText(article.title, 48)} | Nyati Group`,
     description: article.excerpt,
     keywords: `${article.category}, Pune real estate guide, Nyati Group Pune`,
     canonicalUrl: url,
@@ -406,7 +406,7 @@ export function getFaqCenterSeo(): PageSeo {
   const url = `${SITE_ORIGIN}/faqs/`;
   const allFaqs = [...HOME_FAQS, ...PROJECTS.flatMap((p) => p.faqs)].slice(0, 35);
   return {
-    title: 'Nyati Group Pune FAQs | Carpet Area, MahaRERA & Project Answers',
+    title: 'Nyati Group Pune FAQs | Carpet Area & MahaRERA Answers',
     description:
       'Complete FAQ directory for all 31 Nyati Group Pune projects—Tathawade Codename EQI, Baner Emerald, Bavdhan Equinox, Undri Nyati County, and Luxury Collection.',
     keywords: 'Nyati Group FAQs Pune, Nyati MahaRERA numbers, Nyati carpet area Pune',
@@ -443,7 +443,7 @@ export function getFaqCenterSeo(): PageSeo {
 export function getBuilderAuthoritySeo(): PageSeo {
   const url = `${SITE_ORIGIN}/builders/nyati-group-pune/`;
   return {
-    title: 'Nyati Group Pune | All Ongoing, Luxury, Commercial & Completed Projects',
+    title: 'Nyati Group Pune | Ongoing, Luxury & Commercial Projects',
     description:
       'Complete developer profile of Nyati Group Pune (Est. 1997): 9 ongoing residential & luxury projects, 5 commercial hubs, and 17+ completed Pune landmarks.',
     keywords: [
@@ -784,9 +784,20 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
   };
 }
 
+function fitSeoText(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const cut = lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return cut.replace(/[\s,|·:\-;—]+$/, '');
+}
+
 export function renderSeoHeadTags(seo: PageSeo): string {
-  const escapedTitle = seo.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const escapedDesc = seo.description.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const fittedTitle = fitSeoText(seo.title, 62);
+  const fittedDesc = fitSeoText(seo.description, 158);
+  const escapedTitle = fittedTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const escapedDesc = fittedDesc.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const escapedKeywords = seo.keywords.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const escapedPlace = seo.geoPlace.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   return [

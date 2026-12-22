@@ -39,3 +39,6 @@
 /pdf/*
   Cache-Control: public, max-age=604800
   X-Frame-Options: SAMEORIGIN
+
+/404.html
+  X-Robots-Tag: noindex, nofollow

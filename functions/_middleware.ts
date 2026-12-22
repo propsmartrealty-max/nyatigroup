@@ -27,10 +27,13 @@ class ImageOptimizationHandler {
 
   element(el: Element) {
     el.setAttribute('decoding', 'async');
-    if (!this.seenHero) {
+    const src = el.getAttribute('src') ?? '';
+    const isLogo = src.includes('/images/logo/');
+
+    if (!this.seenHero && !isLogo) {
       this.seenHero = true;
       el.setAttribute('fetchpriority', 'high');
-    } else if (!el.getAttribute('loading')) {
+    } else if (!isLogo && !el.getAttribute('loading')) {
       el.setAttribute('loading', 'lazy');
     }
   }
@@ -41,10 +44,28 @@ export const onRequest = async (context: {
   next: () => Promise<Response>;
   env: PagesEnv;
 }): Promise<Response> => {
+  const url = new URL(context.request.url);
+
+  if (url.hostname === 'www.nyatigroup.in') {
+    url.hostname = 'nyatigroup.in';
+    return Response.redirect(url.toString(), 301);
+  }
+
   const response = await context.next();
+  const isPagesDev = url.hostname.endsWith('.pages.dev');
+  const isNotFound = response.status === 404;
   const contentType = response.headers.get('content-type') ?? '';
 
   if (!contentType.includes('text/html')) {
+    if (isPagesDev) {
+      const headers = new Headers(response.headers);
+      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
+    }
     return response;
   }
 
@@ -56,7 +77,12 @@ export const onRequest = async (context: {
 
   const headers = new Headers(rewritten.headers);
   headers.set('X-HTML5-Edge', 'Cloudflare-HTMLRewriter');
-  headers.append('Link', '<https://nyatigroup.in/sitemap.xml>; rel="sitemap"; type="application/xml"');
+
+  if (isPagesDev || isNotFound) {
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+  } else {
+    headers.append('Link', '<https://nyatigroup.in/sitemap.xml>; rel="sitemap"; type="application/xml"');
+  }
 
   return new Response(rewritten.body, {
     status: rewritten.status,
