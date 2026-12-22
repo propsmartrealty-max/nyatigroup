@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PROJECTS, type ProjectEntity, type ProjectSector } from '../data/portfolioData';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 
 interface PortfolioHubPageProps {
   onNavigate: (path: string) => void;
+  initialZone?: ProjectEntity['zone'];
+  customHeading?: string;
+  customDescription?: string;
+  luxuryOnly?: boolean;
 }
 
 const SECTORS: Array<'All' | ProjectSector> = ['All', 'Residential', 'Commercial'];
@@ -15,12 +19,32 @@ const ZONES: Array<'All' | ProjectEntity['zone']> = [
   'Central Pune',
 ];
 
-export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({ onNavigate }) => {
+const LUXURY_SLUGS = new Set([
+  'nyati-evania-sadashiv-peth',
+  'nyati-evoque-kalyani-nagar',
+  'nyati-emblem-sahakar-nagar',
+  'nyati-elenor-lulla-nagar',
+]);
+
+export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({
+  onNavigate,
+  initialZone,
+  customHeading,
+  customDescription,
+  luxuryOnly,
+}) => {
   const [sector, setSector] = useState<'All' | ProjectSector>('All');
-  const [zone, setZone] = useState<'All' | ProjectEntity['zone']>('All');
+  const [zone, setZone] = useState<'All' | ProjectEntity['zone']>(initialZone ?? 'All');
+
+  useEffect(() => {
+    setZone(initialZone ?? 'All');
+  }, [initialZone]);
 
   const filtered = PROJECTS.filter(
-    (p) => (sector === 'All' || p.sector === sector) && (zone === 'All' || p.zone === zone),
+    (p) =>
+      (!luxuryOnly || LUXURY_SLUGS.has(p.slug)) &&
+      (sector === 'All' || p.sector === sector) &&
+      (zone === 'All' || p.zone === zone),
   );
 
   return (
@@ -47,12 +71,11 @@ export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({ onNavigate }
             Nyati Group · Complete Entity Directory
           </span>
           <h1 className="sec--main-title text-4xl sm:text-5xl text-[#004b85] mb-4">
-            ALL NYATI GROUP PROJECTS
+            {customHeading ?? 'ALL NYATI GROUP PROJECTS'}
           </h1>
           <p className="text-[#585858] text-sm sm:text-base leading-relaxed">
-            Explore Nyati Group’s complete real estate portfolio across Pune — from our flagship
-            Tathawade new launch to ongoing luxury enclaves, delivered townships, and Grade-A IT
-            parks.
+            {customDescription ??
+              'Explore Nyati Group’s complete real estate portfolio across Pune — from our flagship Tathawade new launch to ongoing luxury enclaves, delivered townships, and Grade-A IT parks.'}
           </p>
         </div>
 

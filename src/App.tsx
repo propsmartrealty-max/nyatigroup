@@ -13,8 +13,11 @@ import { ProjectEntityPage } from './pages/ProjectEntityPage';
 import { getProjectBySlug } from './data/portfolioData';
 import {
   getHomeSeo,
+  getMicroMarketSeo,
   getPortfolioHubSeo,
   getProjectEntitySeo,
+  MICRO_MARKET_PAGES,
+  type MicroMarketPageDef,
   type PageSeo,
 } from './seo/entitySchema';
 
@@ -36,13 +39,21 @@ function normalizePath(raw: string): string {
 }
 
 export function resolveRoute(pathname: string): {
-  kind: 'home' | 'hub' | 'project';
+  kind: 'home' | 'hub' | 'market' | 'project';
   seo: PageSeo;
   slug?: string;
+  market?: MicroMarketPageDef;
 } {
   const path = normalizePath(pathname);
   if (path === '/projects/') {
     return { kind: 'hub', seo: getPortfolioHubSeo() };
+  }
+  if (path.startsWith('/pune/')) {
+    const slug = path.replace(/^\/pune\//, '').replace(/\/$/, '');
+    const market = MICRO_MARKET_PAGES.find((m) => m.slug === slug);
+    if (market) {
+      return { kind: 'market', market, seo: getMicroMarketSeo(market) };
+    }
   }
   if (path.startsWith('/projects/')) {
     const slug = path.replace(/^\/projects\//, '').replace(/\/$/, '');
@@ -116,6 +127,14 @@ export function App({ initialPath }: AppProps) {
       <main>
         {route.kind === 'hub' ? (
           <PortfolioHubPage onNavigate={handleNavigate} />
+        ) : route.kind === 'market' && route.market ? (
+          <PortfolioHubPage
+            onNavigate={handleNavigate}
+            initialZone={route.market.zoneFilter}
+            customHeading={route.market.h1}
+            customDescription={route.market.description}
+            luxuryOnly={route.market.luxuryOnly}
+          />
         ) : route.kind === 'project' && activeProject ? (
           <ProjectEntityPage
             project={activeProject}

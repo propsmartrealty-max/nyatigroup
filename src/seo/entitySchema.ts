@@ -68,6 +68,72 @@ export const HOME_FAQS = [
   },
 ];
 
+export interface MicroMarketPageDef {
+  slug: string;
+  title: string;
+  h1: string;
+  description: string;
+  zoneFilter?: ProjectEntity['zone'];
+  luxuryOnly?: boolean;
+}
+
+export const MICRO_MARKET_PAGES: MicroMarketPageDef[] = [
+  {
+    slug: 'west-pune-projects',
+    title: 'Nyati Group West Pune Projects | Tathawade, Baner & Bavdhan',
+    h1: 'West Pune Residences — Tathawade, Baner & Bavdhan',
+    description:
+      'Explore Nyati Group residential projects in West Pune: Nyati Codename EQI (Tathawade), Nyati Emerald (Baner), and Nyati Equinox (Bavdhan) near Hinjawadi IT Park.',
+    zoneFilter: 'West Pune',
+  },
+  {
+    slug: 'east-pune-projects',
+    title: 'Nyati Group East Pune Projects | Kharadi, Kalyani Nagar & Dhanori',
+    h1: 'East Pune Landmarks — Kharadi, Kalyani Nagar & Dhanori',
+    description:
+      'Discover Nyati Group residential & commercial projects in East Pune: Nyati Era (Dhanori), Nyati Evoque (Kalyani Nagar), Nyati Elysia & Enthral (Kharadi), and Nyati Empress (Viman Nagar).',
+    zoneFilter: 'East Pune',
+  },
+  {
+    slug: 'south-pune-projects',
+    title: 'Nyati Group South Pune Projects | Undri & Lulla Nagar',
+    h1: 'South Pune Communities — Undri & Lulla Nagar',
+    description:
+      'Browse Nyati Group developments in South Pune: Nyati Esteban II & III, Nyati Exuberance, Nyati Elite in Undri, and ultra-luxury Nyati Elenor in Lulla Nagar.',
+    zoneFilter: 'South Pune',
+  },
+  {
+    slug: 'central-pune-projects',
+    title: 'Nyati Group Central Pune Projects | Sadashiv Peth & Sahakar Nagar',
+    h1: 'Central Pune Luxury — Sadashiv Peth & Sahakar Nagar',
+    description:
+      'Explore bespoke luxury residences in Central Pune by Nyati Group: Nyati Evania in Sadashiv Peth and Nyati Emblem 4 BHK Sanctuary Homes in Sahakar Nagar.',
+    zoneFilter: 'Central Pune',
+  },
+  {
+    slug: 'luxury-residences',
+    title: 'Nyati Group Luxury Projects in Pune | 3.5, 4 & 5.5 BHK Sky Homes',
+    h1: 'Nyati Luxury Collection — Bespoke Sky Residences',
+    description:
+      'Discover Nyati Group’s ultra-luxury residences in Pune: Nyati Evania (Sadashiv Peth), Nyati Evoque (Kalyani Nagar), Nyati Emblem (Sahakar Nagar), and Nyati Elenor (Lulla Nagar).',
+    luxuryOnly: true,
+  },
+];
+
+const LUXURY_SLUGS = new Set([
+  'nyati-evania-sadashiv-peth',
+  'nyati-evoque-kalyani-nagar',
+  'nyati-emblem-sahakar-nagar',
+  'nyati-elenor-lulla-nagar',
+]);
+
+function getIndicativePriceBand(project: ProjectEntity): { low: number; high: number } {
+  if (LUXURY_SLUGS.has(project.slug)) return { low: 24500000, high: 65000000 };
+  if (project.sector === 'Commercial') return { low: 11000000, high: 48000000 };
+  if (project.slug === 'nyati-codename-eqi-tathawade') return { low: 8900000, high: 24500000 };
+  return { low: 7800000, high: 19500000 };
+}
+
 export interface PageSeo {
   title: string;
   description: string;
@@ -108,6 +174,10 @@ export function getHomeSeo(): PageSeo {
           inLanguage: 'en-IN',
           keywords: PUNE_PORTFOLIO_KEYWORDS.join(', '),
           publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: ['h1', '.sec--main-title'],
+          },
         },
         {
           '@type': 'ItemList',
@@ -152,6 +222,7 @@ export function getPortfolioHubSeo(): PageSeo {
           '@id': `${SITE_ORIGIN}/projects/#webpage`,
           url: `${SITE_ORIGIN}/projects/`,
           name: 'Nyati Group Pune Portfolio',
+          inLanguage: 'en-IN',
           keywords: PUNE_PORTFOLIO_KEYWORDS.join(', '),
           isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         },
@@ -176,9 +247,62 @@ export function getPortfolioHubSeo(): PageSeo {
   };
 }
 
+export function getMicroMarketSeo(market: MicroMarketPageDef): PageSeo {
+  const url = `${SITE_ORIGIN}/pune/${market.slug}/`;
+  const matching = PROJECTS.filter((p) =>
+    market.luxuryOnly ? LUXURY_SLUGS.has(p.slug) : p.zone === market.zoneFilter,
+  );
+  return {
+    title: market.title,
+    description: market.description,
+    keywords: [
+      market.h1,
+      ...matching.map((m) => `${m.name} ${m.locality}`),
+      ...PUNE_PORTFOLIO_KEYWORDS.slice(0, 10),
+    ].join(', '),
+    canonicalUrl: url,
+    ogImage: `${SITE_ORIGIN}/images/hero-architecture.jpg`,
+    geoLat: matching[0]?.coordinates.lat ?? 18.5204,
+    geoLng: matching[0]?.coordinates.lng ?? 73.8567,
+    geoPlace: market.zoneFilter ?? 'Pune, Maharashtra',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_SCHEMA,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: market.h1,
+          inLanguage: 'en-IN',
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_ORIGIN}/projects/` },
+            { '@type': 'ListItem', position: 3, name: market.h1, item: url },
+          ],
+        },
+        {
+          '@type': 'ItemList',
+          itemListElement: matching.map((project, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${SITE_ORIGIN}/projects/${project.slug}/`,
+            name: project.name,
+          })),
+        },
+      ],
+    },
+  };
+}
+
 export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
   const url = `${SITE_ORIGIN}/projects/${project.slug}/`;
   const entityId = `${url}#entity`;
+  const priceBand = getIndicativePriceBand(project);
   const projectKeywords = [
     `${project.name} ${project.locality}`,
     `${project.name} Pune`,
@@ -208,16 +332,21 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
       '@graph': [
         ORGANIZATION_SCHEMA,
         {
-          '@type': project.schemaType,
+          '@type': [project.schemaType, 'Product'],
           '@id': entityId,
           mainEntityOfPage: url,
           inLanguage: 'en-IN',
           name: project.name,
           alternateName: `${project.name} ${project.locality}`,
+          sku: project.slug,
+          category: `${project.sector} Real Estate — ${project.zone}`,
           keywords: projectKeywords,
           description: project.summary,
           url,
-          image: `${SITE_ORIGIN}${project.heroImage}`,
+          image: [
+            `${SITE_ORIGIN}${project.heroImage}`,
+            ...(project.masterLayoutImage ? [`${SITE_ORIGIN}${project.masterLayoutImage}`] : []),
+          ],
           brand: { '@id': `${SITE_ORIGIN}/#organization` },
           developer: { '@id': `${SITE_ORIGIN}/#organization` },
           address: {
@@ -232,6 +361,18 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
             latitude: project.coordinates.lat,
             longitude: project.coordinates.lng,
           },
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'INR',
+            lowPrice: priceBand.low,
+            highPrice: priceBand.high,
+            offerCount: project.floorPlans?.length ?? 2,
+            availability:
+              project.status === 'New Launch'
+                ? 'https://schema.org/PreOrder'
+                : 'https://schema.org/InStock',
+            url,
+          },
           amenityFeature: project.amenities.map((amenity) => ({
             '@type': 'LocationFeatureSpecification',
             name: amenity,
@@ -243,6 +384,18 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
             { '@type': 'PropertyValue', name: 'Configurations', value: project.configurations },
             { '@type': 'PropertyValue', name: 'Area / Scale', value: project.carpetRange },
           ],
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: ['h1', 'h2'],
+          },
+        },
+        {
+          '@type': 'RealEstateListing',
+          '@id': `${url}#listing`,
+          name: `${project.name} — ${project.configurations}`,
+          url,
+          datePosted: '2026-12-22',
+          about: { '@id': entityId },
         },
         {
           '@type': 'BreadcrumbList',
@@ -279,7 +432,7 @@ export function renderSeoHeadTags(seo: PageSeo): string {
     `<meta name="description" content="${escapedDesc}" />`,
     `<meta name="keywords" content="${escapedKeywords}" />`,
     `<meta name="author" content="Nyati Group Pune" />`,
-    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
+    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
     `<meta name="geo.region" content="IN-MH" />`,
     `<meta name="geo.placename" content="${escapedPlace}" />`,
     `<meta name="geo.position" content="${seo.geoLat};${seo.geoLng}" />`,

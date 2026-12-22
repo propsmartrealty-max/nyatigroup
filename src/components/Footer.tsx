@@ -107,8 +107,29 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
               All {PROJECTS.length} Project Entities
             </a>
             <a
-              href="/projects/nyati-evania-sadashiv-peth/"
-              onClick={(e) => go(e, '/projects/nyati-evania-sadashiv-peth/')}
+              href="/pune/west-pune-projects/"
+              onClick={(e) => go(e, '/pune/west-pune-projects/')}
+              className="block text-white/80 hover:text-white"
+            >
+              West Pune (Tathawade · Baner · Bavdhan)
+            </a>
+            <a
+              href="/pune/east-pune-projects/"
+              onClick={(e) => go(e, '/pune/east-pune-projects/')}
+              className="block text-white/80 hover:text-white"
+            >
+              East Pune (Kharadi · Kalyani Nagar)
+            </a>
+            <a
+              href="/pune/south-pune-projects/"
+              onClick={(e) => go(e, '/pune/south-pune-projects/')}
+              className="block text-white/80 hover:text-white"
+            >
+              South Pune (Undri · Lulla Nagar)
+            </a>
+            <a
+              href="/pune/luxury-residences/"
+              onClick={(e) => go(e, '/pune/luxury-residences/')}
               className="block text-white/80 hover:text-white"
             >
               Luxury Collection

@@ -3,6 +3,8 @@ import { App, resolveRoute } from './App';
 import { PROJECTS } from './data/portfolioData';
 import { renderSeoHeadTags } from './seo/entitySchema';
 
+import { MICRO_MARKET_PAGES } from './seo/entitySchema';
+
 export function renderRoute(pathname: string): { appHtml: string; headTags: string } {
   const { seo } = resolveRoute(pathname);
   const appHtml = renderToString(<App initialPath={pathname} />);
@@ -11,7 +13,12 @@ export function renderRoute(pathname: string): { appHtml: string; headTags: stri
 }
 
 export function getAllStaticRoutes(): string[] {
-  return ['/', '/projects/', ...PROJECTS.map((p) => `/projects/${p.slug}/`)];
+  return [
+    '/',
+    '/projects/',
+    ...MICRO_MARKET_PAGES.map((m) => `/pune/${m.slug}/`),
+    ...PROJECTS.map((p) => `/projects/${p.slug}/`),
+  ];
 }
 
 export function getPortfolioProjects() {
