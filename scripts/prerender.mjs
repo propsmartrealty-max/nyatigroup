@@ -45,64 +45,99 @@ async function prerender() {
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
   }
 
-  // Generate Google-standard sitemap.xml with image:image extensions
-  const sitemapUrls = routes
-    .map((route) => {
-      const priority =
-        route === '/'
-          ? '1.0'
-          : route === '/projects/'
-          ? '0.9'
-          : route.includes('nyati-codename-eqi-tathawade')
-          ? '0.95'
-          : '0.85';
+  // 1. Primary Google-standard sitemap.xml with image:image extensions
+  const sitemapUrls = [];
+  const imageOnlyUrls = [];
 
-      const slug = route.replace(/^\/projects\//, '').replace(/\/$/, '');
-      const project = projects.find((p) => p.slug === slug);
+  for (const route of routes) {
+    const priority =
+      route === '/'
+        ? '1.0'
+        : route === '/projects/'
+        ? '0.9'
+        : route.includes('nyati-codename-eqi-tathawade')
+        ? '0.95'
+        : '0.85';
 
-      let imageTags = '';
-      if (route === '/') {
-        imageTags = `
+    const slug = route.replace(/^\/projects\//, '').replace(/\/$/, '');
+    const project = projects.find((p) => p.slug === slug);
+
+    let imageTags = '';
+    if (route === '/') {
+      imageTags = `
     <image:image>
       <image:loc>${SITE_ORIGIN}/images/hero-architecture.jpg</image:loc>
       <image:title>${escapeXml('Nyati Group Pune — Nyati Codename EQI Tathawade')}</image:title>
+      <image:caption>${escapeXml('Nyati Codename EQI luxury residential towers in Tathawade, Pune')}</image:caption>
+      <image:geo_location>Pune, Maharashtra, India</image:geo_location>
     </image:image>`;
-      } else if (project) {
-        const imgs = [
-          project.heroImage,
-          ...(project.masterLayoutImage ? [project.masterLayoutImage] : []),
-          ...project.galleryImages.slice(0, 3),
-        ];
-        const uniqueImgs = [...new Set(imgs)];
-        imageTags = uniqueImgs
-          .map(
-            (img) => `
+    } else if (project) {
+      const imgs = [
+        project.heroImage,
+        ...(project.masterLayoutImage ? [project.masterLayoutImage] : []),
+        ...project.galleryImages,
+      ];
+      const uniqueImgs = [...new Set(imgs)];
+      imageTags = uniqueImgs
+        .map(
+          (img) => `
     <image:image>
       <image:loc>${SITE_ORIGIN}${img}</image:loc>
       <image:title>${escapeXml(`${project.name} — ${project.locality}`)}</image:title>
+      <image:caption>${escapeXml(`${project.name} ${project.configurations} in ${project.locality}`)}</image:caption>
+      <image:geo_location>${escapeXml(`${project.locality}, Maharashtra, India`)}</image:geo_location>
     </image:image>`,
-          )
-          .join('');
-      }
+        )
+        .join('');
+    }
 
-      return `  <url>
+    sitemapUrls.push(`  <url>
     <loc>${SITE_ORIGIN}${route}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${priority}</priority>${imageTags}
-  </url>`;
-    })
-    .join('\n');
+  </url>`);
+
+    if (imageTags) {
+      imageOnlyUrls.push(`  <url>
+    <loc>${SITE_ORIGIN}${route}</loc>${imageTags}
+  </url>`);
+    }
+  }
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${sitemapUrls}
+${sitemapUrls.join('\n')}
 </urlset>
 `;
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
-  // Google Search & Ads + AI Crawler Whitelisted robots.txt
+  // 2. Dedicated Google Image Sitemap
+  const imageSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${imageOnlyUrls.join('\n')}
+</urlset>
+`;
+  fs.writeFileSync(path.join(distDir, 'image-sitemap.xml'), imageSitemapXml, 'utf-8');
+
+  // 3. Google Sitemap Index
+  const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${SITE_ORIGIN}/sitemap.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${SITE_ORIGIN}/image-sitemap.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+</sitemapindex>
+`;
+  fs.writeFileSync(path.join(distDir, 'sitemap-index.xml'), sitemapIndexXml, 'utf-8');
+
+  // 4. Full Google Ecosystem & Search Engine Crawler Whitelisted robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
 
@@ -112,7 +147,28 @@ Allow: /
 User-agent: Googlebot-Image
 Allow: /
 
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
 User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
 Allow: /
 
 User-agent: Mediapartners-Google
@@ -131,13 +187,15 @@ User-agent: PerplexityBot
 Allow: /
 
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
+Sitemap: ${SITE_ORIGIN}/image-sitemap.xml
+Sitemap: ${SITE_ORIGIN}/sitemap-index.xml
 `;
   fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
 
   // Clean temporary SSR bundle
   fs.rmSync(serverDir, { recursive: true, force: true });
 
-  console.log(`Pre-rendered ${routes.length} crawlable entity pages + Google image sitemap.xml + whitelisted robots.txt`);
+  console.log(`Pre-rendered ${routes.length} crawlable entity pages + sitemap.xml + image-sitemap.xml + sitemap-index.xml + robots.txt`);
 }
 
 prerender().catch((err) => {
