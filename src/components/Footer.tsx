@@ -156,6 +156,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
               Luxury Collection
             </a>
             <a
+              href="/calculators/"
+              onClick={(e) => go(e, '/calculators/')}
+              className="block text-white/80 hover:text-white"
+            >
+              EMI &amp; Stamp Duty Calculator
+            </a>
+            <a
+              href="/pune/2-bhk-flats-pune/"
+              onClick={(e) => go(e, '/pune/2-bhk-flats-pune/')}
+              className="block text-white/80 hover:text-white"
+            >
+              2 BHK · 3 BHK · 4 BHK Flats Pune
+            </a>
+            <a
               href="/guides/"
               onClick={(e) => go(e, '/guides/')}
               className="block text-white/80 hover:text-white"

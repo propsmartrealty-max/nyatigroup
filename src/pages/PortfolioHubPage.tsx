@@ -7,6 +7,7 @@ interface PortfolioHubPageProps {
   initialZone?: ProjectEntity['zone'];
   initialSector?: ProjectSector;
   initialStatus?: ProjectEntity['status'];
+  bhkFilter?: '2' | '3' | '4';
   customHeading?: string;
   customDescription?: string;
   luxuryOnly?: boolean;
@@ -33,6 +34,7 @@ export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({
   initialZone,
   initialSector,
   initialStatus,
+  bhkFilter,
   customHeading,
   customDescription,
   luxuryOnly,
@@ -49,6 +51,7 @@ export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({
     (p) =>
       (!luxuryOnly || LUXURY_SLUGS.has(p.slug)) &&
       (!initialStatus || p.status === initialStatus) &&
+      (!bhkFilter || p.configurations.includes(bhkFilter)) &&
       (sector === 'All' || p.sector === sector) &&
       (zone === 'All' || p.zone === zone),
   );

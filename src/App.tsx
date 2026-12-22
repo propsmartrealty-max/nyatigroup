@@ -14,10 +14,12 @@ import { LegalPage } from './pages/LegalPage';
 import { GuidesHubPage } from './pages/GuidesHubPage';
 import { GuideArticlePage } from './pages/GuideArticlePage';
 import { FaqCenterPage } from './pages/FaqCenterPage';
+import { CalculatorPage } from './pages/CalculatorPage';
 import { getProjectBySlug } from './data/portfolioData';
 import { getGuideBySlug, type GuideArticle } from './data/guidesData';
 import {
   getBuilderAuthoritySeo,
+  getCalculatorSeo,
   getCommercialHubSeo,
   getCompletedHubSeo,
   getFaqCenterSeo,
@@ -57,6 +59,7 @@ export function resolveRoute(pathname: string): {
     | 'builder'
     | 'completed'
     | 'commercial'
+    | 'calculators'
     | 'market'
     | 'project'
     | 'guides'
@@ -70,6 +73,9 @@ export function resolveRoute(pathname: string): {
   article?: GuideArticle;
 } {
   const path = normalizePath(pathname);
+  if (path === '/calculators/') {
+    return { kind: 'calculators', seo: getCalculatorSeo() };
+  }
   if (path === '/builders/nyati-group-pune/') {
     return { kind: 'builder', seo: getBuilderAuthoritySeo() };
   }
@@ -192,6 +198,8 @@ export function App({ initialPath }: AppProps) {
           <LegalPage kind="privacy" onNavigate={handleNavigate} />
         ) : route.kind === 'disclaimer' ? (
           <LegalPage kind="disclaimer" onNavigate={handleNavigate} />
+        ) : route.kind === 'calculators' ? (
+          <CalculatorPage onNavigate={handleNavigate} onOpenConcierge={handleOpenConcierge} />
         ) : route.kind === 'faqs' ? (
           <FaqCenterPage onNavigate={handleNavigate} />
         ) : route.kind === 'guides' ? (
@@ -224,6 +232,7 @@ export function App({ initialPath }: AppProps) {
           <PortfolioHubPage
             onNavigate={handleNavigate}
             initialZone={route.market.zoneFilter}
+            bhkFilter={route.market.bhkFilter}
             customHeading={route.market.h1}
             customDescription={route.market.description}
             luxuryOnly={route.market.luxuryOnly}

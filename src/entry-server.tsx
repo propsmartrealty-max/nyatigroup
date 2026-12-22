@@ -20,6 +20,7 @@ export function getAllStaticRoutes(): string[] {
     '/projects/',
     '/projects/completed/',
     '/commercial/',
+    '/calculators/',
     '/guides/',
     '/faqs/',
     '/privacy-policy/',

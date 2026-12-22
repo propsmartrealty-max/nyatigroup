@@ -52,6 +52,7 @@ export interface MicroMarketPageDef {
   h1: string;
   description: string;
   zoneFilter?: ProjectEntity['zone'];
+  bhkFilter?: '2' | '3' | '4';
   luxuryOnly?: boolean;
 }
 
@@ -95,6 +96,30 @@ export const MICRO_MARKET_PAGES: MicroMarketPageDef[] = [
     description:
       'Discover Nyati Group’s ultra-luxury residences in Pune: Nyati Evania (Sadashiv Peth), Nyati Evoque (Kalyani Nagar), Nyati Emblem (Sahakar Nagar), and Nyati Elenor (Lulla Nagar).',
     luxuryOnly: true,
+  },
+  {
+    slug: '2-bhk-flats-pune',
+    title: '2 BHK Flats in Pune by Nyati Group | Tathawade, Baner, Bavdhan & Undri',
+    h1: '2 BHK Flats in Pune — Smart & Luxury Residences',
+    description:
+      'Explore 2 BHK flats in Pune by Nyati Group across Tathawade (Codename EQI), Baner (Emerald), Bavdhan (Equinox), Dhanori (Era), and Undri (Esteban & Exuberance).',
+    bhkFilter: '2',
+  },
+  {
+    slug: '3-bhk-flats-pune',
+    title: '3 BHK Flats in Pune by Nyati Group | Tathawade, Baner, Bavdhan & Kalyani Nagar',
+    h1: '3 BHK Flats in Pune — Spacious Family Homes',
+    description:
+      'Browse 3 BHK apartments in Pune by Nyati Group across Tathawade, Baner, Bavdhan, Dhanori, Undri, Sadashiv Peth, and Kalyani Nagar.',
+    bhkFilter: '3',
+  },
+  {
+    slug: '4-bhk-flats-pune',
+    title: '4 BHK Luxury Flats in Pune by Nyati Group | Tathawade, Sahakar Nagar & Lulla Nagar',
+    h1: '4 BHK Luxury Flats & Sky Residences in Pune',
+    description:
+      'Discover exclusive 4 BHK & 4.5–5.5 BHK luxury residences in Pune by Nyati Group across Tathawade, Bavdhan, Sadashiv Peth, Kalyani Nagar, Sahakar Nagar, and Lulla Nagar.',
+    bhkFilter: '4',
   },
 ];
 
@@ -228,7 +253,11 @@ export function getPortfolioHubSeo(): PageSeo {
 export function getMicroMarketSeo(market: MicroMarketPageDef): PageSeo {
   const url = `${SITE_ORIGIN}/pune/${market.slug}/`;
   const matching = PROJECTS.filter((p) =>
-    market.luxuryOnly ? LUXURY_SLUGS.has(p.slug) : p.zone === market.zoneFilter,
+    market.luxuryOnly
+      ? LUXURY_SLUGS.has(p.slug)
+      : market.bhkFilter
+      ? p.configurations.includes(market.bhkFilter)
+      : p.zone === market.zoneFilter,
   );
   return {
     title: market.title,
@@ -537,6 +566,45 @@ export function getCommercialHubSeo(): PageSeo {
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
             { '@type': 'ListItem', position: 2, name: 'Commercial Projects', item: url },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+export function getCalculatorSeo(): PageSeo {
+  const url = `${SITE_ORIGIN}/calculators/`;
+  return {
+    title: 'Pune Home Loan EMI & Stamp Duty Calculator 2026 | Nyati Group Pune',
+    description:
+      'Calculate your monthly home loan EMI, Maharashtra stamp duty (6%–7% incl. 1% Pune Metro Cess), and registration charges for Nyati Group Pune residences.',
+    keywords:
+      'Pune home loan EMI calculator, Maharashtra stamp duty calculator 2026, Pune Metro Cess stamp duty, Nyati Group Pune cost sheet',
+    canonicalUrl: url,
+    ogImage: `${SITE_ORIGIN}/images/hero-architecture.jpg`,
+    geoLat: 18.5204,
+    geoLng: 73.8567,
+    geoPlace: 'Pune, Maharashtra',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_SCHEMA,
+        {
+          '@type': 'WebApplication',
+          '@id': `${url}#app`,
+          name: 'Pune Home Loan EMI & Stamp Duty Calculator',
+          applicationCategory: 'FinanceApplication',
+          operatingSystem: 'All',
+          url,
+          inLanguage: 'en-IN',
+          dateModified: BUILD_TIMESTAMP,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'EMI & Stamp Duty Calculator', item: url },
           ],
         },
       ],
