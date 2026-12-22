@@ -254,6 +254,384 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'nyati-codename-eqi-tathawade-complete-buyer-guide',
+    title: 'Nyati Codename EQI Tathawade: Masterplan, Sky Podium & 2–4 BHK Guide',
+    category: 'Buyer Guide',
+    readTime: '6 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Complete buyer guide to Nyati Codename EQI in Tathawade, Pune—covering 6.4-acre master planning, 2, 3, 3.5 & 4 BHK configurations, 2,00,000+ sq. ft. sky podium, and NH-48 connectivity.',
+    heroImage: '/images/hero-architecture.jpg',
+    relatedProjects: [
+      'nyati-codename-eqi-tathawade',
+      'nyati-emerald-baner',
+      'nyati-equinox-bavdhan',
+    ],
+    sections: [
+      {
+        heading: '6.4-Acre Master Plan & 7 High-Rise Towers in Tathawade',
+        body: 'Nyati Codename EQI is Nyati Group’s flagship West Pune launch in Tathawade, spread across 6.4 acres with 7 high-rise residential towers. The site places a 2,00,000+ sq. ft. vehicle-free sky podium at its center, keeping pedestrian walkways, children’s play zones, and landscaped courts completely separated from basement vehicular movement.',
+      },
+      {
+        heading: '2, 3, 3.5 & 4 BHK Layouts for Families & Upgraders',
+        body: 'Buyers can choose across six distinct typologies: 2 BHK (Smart), 3 BHK (Elegant & Regal), 3.5 BHK (Majestic), and 4 BHK (Royal & Luxe), ranging from ~780 to 1,689+ sq. ft. Each residence is planned for cross-ventilation, wide living-dining decks, and practical utility zones.',
+      },
+      {
+        heading: '8-Minute Hinjawadi Access & Social Infrastructure',
+        body: 'Located 4 minutes from the Mumbai–Pune Expressway / NH-48 and 8 minutes from Hinjawadi Rajiv Gandhi Infotech Park, Nyati Codename EQI sits within 5–10 minutes of Podar International School, Orchids The International School, Indira University, Pulse Hospital, and Phoenix Mall of the Millennium.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the land parcel size of Nyati Codename EQI Tathawade?',
+        answer:
+          'Nyati Codename EQI spans 6.4 acres with 7 high-rise towers and a 2,00,000+ sq. ft. vehicle-free sky podium.',
+      },
+      {
+        question: 'Which configurations are available at Nyati Codename EQI?',
+        answer:
+          'It offers 2 BHK (Smart), 3 BHK (Elegant & Regal), 3.5 BHK (Majestic), and 4 BHK (Royal & Luxe) residences.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-emerald-baner-balewadi-high-street-review',
+    title: 'Nyati Emerald Baner: 15-Acre Masterplan & 2–3 BHK Floor Plans',
+    category: 'Micro-Market Analysis',
+    readTime: '6 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Explore Nyati Emerald in Baner, West Pune—15 acres, 14 towers, 2 & 3 BHK residences from 838 to 1,213 sq. ft., MahaRERA details, and Balewadi High Street proximity.',
+    heroImage: '/images/nyati/nyati-emerald-baner/gallery-01.jpg',
+    relatedProjects: [
+      'nyati-emerald-baner',
+      'nyati-emporius-baner',
+      'nyati-codename-eqi-tathawade',
+    ],
+    sections: [
+      {
+        heading: 'Rare 15-Acre Scale on Baner’s High-Demand Corridor',
+        body: 'Large-parcel residential developments are increasingly scarce in Baner. Nyati Emerald spans 15 acres across 14 well-spaced towers, delivering landscaped central greens, clubhouse recreation, and quick access to Baner Road, Balewadi High Street, and the Mumbai–Bengaluru Highway.',
+      },
+      {
+        heading: '2 & 3 BHK Carpet Areas & MahaRERA Transparency',
+        body: 'Configurations at Nyati Emerald range from 838 to 1,213 sq. ft., tailored for nuclear and growing families working across Baner, Balewadi, Aundh, and Hinjawadi. Phase-wise MahaRERA details are verifiable directly on maharera.maharashtra.gov.in.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What configurations are offered at Nyati Emerald Baner?',
+        answer:
+          'Nyati Emerald offers 2 & 3 Bed Residences with carpet areas ranging from 838 to 1,213 sq. ft.',
+      },
+      {
+        question: 'How big is the Nyati Emerald Baner township?',
+        answer:
+          'Nyati Emerald spans 15 acres with 14 residential towers in Baner, Pune.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-equinox-bavdhan-hillside-residences-guide',
+    title: 'Nyati Equinox Bavdhan: 2, 3 & 4 BHK Hillside Homes Near Chandni Chowk',
+    category: 'Micro-Market Analysis',
+    readTime: '5 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Discover Nyati Equinox in Bavdhan, Pune—14 acres, 10 towers, 2, 3 & 4 BHK residences with mountain views and seamless Chandni Chowk & Kothrud connectivity.',
+    heroImage: '/images/nyati/nyati-equinox-bavdhan/gallery-01.jpg',
+    relatedProjects: [
+      'nyati-equinox-bavdhan',
+      'nyati-codename-eqi-tathawade',
+      'nyati-emerald-baner',
+    ],
+    sections: [
+      {
+        heading: 'Hillside Living Minutes from Chandni Chowk Interchange',
+        body: 'Following the Chandni Chowk multi-level flyover upgrade, Bavdhan has emerged as one of West Pune’s most connected green suburbs. Nyati Equinox occupies a 14-acre hillside parcel with 10 towers designed to capture unobstructed NDA-side hill views.',
+      },
+      {
+        heading: '2, 3 & 4 BHK Residences for End-Users',
+        body: 'With 2, 3 & 4 Bed Residences, Nyati Equinox appeals to families commuting toward Kothrud, Paud Road, Baner, and Hinjawadi who value quieter hillside air alongside urban retail and schools.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Where is Nyati Equinox located in Pune?',
+        answer:
+          'Nyati Equinox is located in Bavdhan, West Pune, offering quick access to Chandni Chowk, Kothrud, and NH-48.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-era-dhanori-airport-lohegaon-guide',
+    title: 'Nyati Era Dhanori: 2 & 3 BHK Homes Near Pune Airport & Viman Nagar',
+    category: 'Buyer Guide',
+    readTime: '5 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Review Nyati Era in Dhanori, East Pune—smart 2 & 3 BHK residences with quick connectivity to Pune International Airport, Viman Nagar, and Kharadi IT hubs.',
+    heroImage: '/images/nyati/nyati-era-dhanori/gallery-01.jpg',
+    relatedProjects: [
+      'nyati-era-dhanori',
+      'nyati-empress-viman-nagar',
+      'nyati-environ-vishrantwadi',
+    ],
+    sections: [
+      {
+        heading: 'Why Dhanori Attracts East Pune IT & Aviation Professionals',
+        body: 'Dhanori sits just 10–15 minutes from Pune International Airport, Viman Nagar, and Vishrantwadi, while offering significantly stronger carpet-area value per rupee than inner-city Nagar Road pockets.',
+      },
+      {
+        heading: 'Nyati Era 2 & 3 BHK Planning & Lifestyle Amenities',
+        body: 'Nyati Era delivers efficiently planned 2 & 3 Bed Residences backed by Nyati Group’s engineering track record, clubhouse amenities, landscaped gardens, and direct access toward Kharadi and Kalyani Nagar.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What home sizes are available at Nyati Era Dhanori?',
+        answer:
+          'Nyati Era offers 2 & 3 Bed Residences designed for families and professionals working near Viman Nagar, Pune Airport, and Kharadi.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-esteban-exuberance-undri-2-3-bhk-comparison',
+    title: 'Nyati Esteban II & III vs. Nyati Exuberance: Undri Buyer Comparison',
+    category: 'Buyer Guide',
+    readTime: '6 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Compare Nyati Esteban II & III (2 & 3 BHK, 838–1,213 sq. ft.) and Nyati Exuberance (2 BHK hill-view, 701–703 sq. ft.) inside Nyati County, Undri.',
+    heroImage: '/images/nyati/nyati-esteban-undri/gallery-01.jpg',
+    relatedProjects: [
+      'nyati-esteban-undri',
+      'nyati-exuberance-undri',
+      'nyati-elite-undri',
+    ],
+    sections: [
+      {
+        heading: 'Two Distinct Choices Inside Nyati County, Undri',
+        body: 'Homebuyers seeking new construction inside South Pune’s flagship Nyati County township have two focused options: Nyati Esteban II & III for larger 2 & 3 BHK family layouts (838–1,213 sq. ft., MahaRERA P52100053440), and Nyati Exuberance for compact, value-driven 2 BHK hill-view homes (701–703 sq. ft., 4 acres).',
+      },
+      {
+        heading: 'Which Undri Project Fits Your Budget & Family Size?',
+        body: 'First-time buyers and investors targeting high rental yield near NIBM–Undri gravitate toward Nyati Exuberance, while upgrading families needing spacious 3 BHK layouts and podium amenities choose Nyati Esteban II & III.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the MahaRERA number for Nyati Esteban II & III?',
+        answer:
+          'Nyati Esteban II & III carries MahaRERA registration P52100053440, verifiable on maharera.maharashtra.gov.in.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-evania-sadashiv-peth-central-pune-luxury',
+    title: 'Nyati Evania Sadashiv Peth: 2, 3 & 4 Bed Central Pune Luxury',
+    category: 'Luxury Living',
+    readTime: '5 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Explore Nyati Evania in Sadashiv Peth, Central Pune—rare new-generation 2, 3 & 4 Bed luxury residences in Pune’s cultural heartland.',
+    heroImage: '/images/luxury-interior.jpg',
+    relatedProjects: [
+      'nyati-evania-sadashiv-peth',
+      'nyati-emblem-sahakar-nagar',
+      'nyati-elenor-lulla-nagar',
+    ],
+    sections: [
+      {
+        heading: 'Modern High-Rise Luxury in Heritage Sadashiv Peth',
+        body: 'Finding organized, gated luxury redevelopment in Central Pune’s Sadashiv Peth is rare. Nyati Evania brings 2, 3 & 4 Bed Luxury Residences with basement parking, security, and refined finishes to families who want to stay rooted in Pune’s historic core near Tilak Road, Deccan, and Swargate.',
+      },
+      {
+        heading: 'Who Should Consider Nyati Evania?',
+        body: 'Multi-generational Central Pune families, doctors, advocates, and business owners seeking modern elevators, power backup, and curated amenities without relocating to outer ring suburbs.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What configurations does Nyati Evania Sadashiv Peth offer?',
+        answer:
+          'Nyati Evania offers 2, 3 & 4 Bed Luxury Residences in Sadashiv Peth, Central Pune.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-evoque-kalyani-nagar-bespoke-homes',
+    title: 'Nyati Evoque Kalyani Nagar: 3 & 4 Bed Bespoke Luxury Residences',
+    category: 'Luxury Living',
+    readTime: '5 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Inside Nyati Evoque in Kalyani Nagar, Pune—low-density 3 & 4 Bed bespoke residences minutes from Koregaon Park, Nyati Tech Park, and Pune Airport.',
+    heroImage: '/images/clubhouse-lounge.jpg',
+    relatedProjects: [
+      'nyati-evoque-kalyani-nagar',
+      'nyati-tech-park-kalyani-nagar',
+      'nyati-tiara-yerwada',
+    ],
+    sections: [
+      {
+        heading: 'Prime Kalyani Nagar Address Near Koregaon Park',
+        body: 'Kalyani Nagar remains East Pune’s most prestigious residential neighborhood, prized for tree-lined avenues, fine dining, international schools, and 10-minute proximity to Pune Airport and Koregaon Park.',
+      },
+      {
+        heading: 'Bespoke 3 & 4 Bed Layouts for Discerning Buyers',
+        body: 'Nyati Evoque offers low-density 3 & 4 Bed Bespoke Residences crafted for CXOs, NRIs, and HNI families seeking privacy, generous living volumes, and close access to Kalyani Nagar’s corporate hubs including Nyati Tech Park.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What apartment sizes are offered at Nyati Evoque Kalyani Nagar?',
+        answer:
+          'Nyati Evoque features 3 & 4 Bed Bespoke Luxury Residences in Kalyani Nagar, Pune.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-emblem-sahakar-nagar-elenor-lulla-nagar-luxury',
+    title: 'Nyati Emblem Sahakar Nagar & Nyati Elenor Lulla Nagar Luxury Guide',
+    category: 'Luxury Living',
+    readTime: '6 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Compare Nyati Emblem (4 BHK sanctuary homes in Sahakar Nagar) and Nyati Elenor (3.5 to 5.5 BHK sky residences in Lulla Nagar) across South-Central Pune.',
+    heroImage: '/images/podium-amenities.jpg',
+    relatedProjects: [
+      'nyati-emblem-sahakar-nagar',
+      'nyati-elenor-lulla-nagar',
+      'nyati-evania-sadashiv-peth',
+    ],
+    sections: [
+      {
+        heading: 'Nyati Emblem: 4 BHK Sanctuary Homes in Sahakar Nagar',
+        body: 'Set in quiet, green Sahakar Nagar near Parvati Hill, Nyati Emblem delivers exclusive 4 BHK sanctuary homes tailored for families wanting expansive single-floor living, natural light, and serene neighborhood streets.',
+      },
+      {
+        heading: 'Nyati Elenor: 3.5 to 5.5 Bed Sky Residences in Lulla Nagar',
+        body: 'In Lulla Nagar near Wanowrie, Kondhwa, and Camp, Nyati Elenor elevates South Pune living with 3.5, 4, 5 & 5.5 BHK sky residences, private decks, and resort-grade podium leisure spaces.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which configurations are available at Nyati Elenor Lulla Nagar?',
+        answer:
+          'Nyati Elenor offers ultra-luxury 3.5 to 5.5 BHK Sky Residences in Lulla Nagar, Pune.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-commercial-pune-enthral-empress-emporius-tech-park',
+    title: 'Nyati Commercial Pune: Enthral, Empress, Tiara, Tech Park & Emporius',
+    category: 'Micro-Market Analysis',
+    readTime: '6 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Explore Nyati Group’s commercial portfolio in Pune—Nyati Enthral Kharadi, Nyati Empress Viman Nagar, Nyati Tiara Yerawada, Nyati Tech Park Kalyani Nagar & Nyati Emporius Baner.',
+    heroImage: '/images/clubhouse-lounge.jpg',
+    relatedProjects: [
+      'nyati-enthral-kharadi',
+      'nyati-empress-viman-nagar',
+      'nyati-tech-park-kalyani-nagar',
+      'nyati-tiara-yerwada',
+      'nyati-emporius-baner',
+    ],
+    sections: [
+      {
+        heading: 'East Pune Corporate Spine: Kharadi, Viman Nagar, Kalyani Nagar & Yerawada',
+        body: 'Nyati Group anchors East Pune’s commercial belt with four strategic business addresses: Nyati Enthral in Kharadi (Grade-A IT offices, boutique suites, and high-street retail/restaurants), Nyati Empress in Viman Nagar, Nyati Tech Park in Kalyani Nagar, and Nyati Tiara on Nagar Road, Yerawada.',
+      },
+      {
+        heading: 'West Pune Commercial Anchor: Nyati Emporius in Baner',
+        body: 'On the West Pune side, Nyati Emporius in Baner serves growing tech firms, clinics, and flagship retail showrooms along the Baner–Balewadi commercial corridor.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which commercial projects has Nyati Group developed in Pune?',
+        answer:
+          'Nyati Group’s commercial portfolio includes Nyati Enthral (Kharadi), Nyati Empress (Viman Nagar), Nyati Tech Park (Kalyani Nagar), Nyati Tiara (Yerawada), and Nyati Emporius (Baner).',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-kharadi-hadapsar-vishrantwadi-completed-resale-guide',
+    title: 'East Pune Delivered Landmarks: Elysia, Empire, Evolve & Environ',
+    category: 'Buyer Guide',
+    readTime: '6 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Resale and rental guide to Nyati Group’s delivered East Pune communities: Nyati Elysia & Nyati Empire in Kharadi, Nyati Evolve in Hadapsar, and Nyati Environ in Vishrantwadi.',
+    heroImage: '/images/luxury-interior.jpg',
+    relatedProjects: [
+      'nyati-elysia-kharadi',
+      'nyati-empire-kharadi',
+      'nyati-evolve-hadapsar',
+      'nyati-environ-vishrantwadi',
+    ],
+    sections: [
+      {
+        heading: 'Kharadi Ready Communities: Nyati Elysia & Nyati Empire',
+        body: 'Near EON IT Park and World Trade Center Kharadi, Nyati Elysia (Phases 1 & 2) and Nyati Empire remain top choices for IT professionals seeking ready-to-move 2 & 3 BHK apartments with established society maintenance and strong rental occupancy.',
+      },
+      {
+        heading: 'Hadapsar & Vishrantwadi: Nyati Evolve & Nyati Environ',
+        body: 'Nyati Evolve in Hadapsar (near Magarpatta City and SP Infocity) and Nyati Environ in Vishrantwadi (minutes from Pune Airport and Dhanori) round out Nyati’s ready-possession East Pune footprint.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Are Nyati Elysia and Nyati Empire in Kharadi ready possession?',
+        answer:
+          'Yes, both Nyati Elysia and Nyati Empire in Kharadi are completed, occupied residential communities active in the resale and rental market.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-county-legacy-phases-resale-rental-guide',
+    title: 'Nyati County Legacy Phases: Elite, Ebony, Epitome, Erica & More',
+    category: 'Buyer Guide',
+    readTime: '7 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'Complete resale and society guide to Nyati County’s delivered Undri phases—Elite, Ebony, Epitome, Erica, Ethos, Ambience, Chesterfield, Enclave, Estate, Eternity, Exotica & Grandeur.',
+    heroImage: '/images/podium-amenities.jpg',
+    relatedProjects: [
+      'nyati-elite-undri',
+      'nyati-ebony-undri',
+      'nyati-epitome-undri',
+      'nyati-erica-undri',
+      'nyati-ethos-undri',
+      'nyati-ambience-undri',
+      'nyati-chesterfield-undri',
+      'nyati-enclave-undri',
+      'nyati-estate-undri',
+      'nyati-eternity-undri',
+      'nyati-exotica-undri',
+      'nyati-grandeur-undri',
+    ],
+    sections: [
+      {
+        heading: '12 Delivered Residential Societies in Nyati County, Undri',
+        body: 'Across nearly two decades, Nyati County has grown into South Pune’s largest Nyati residential cluster, encompassing Nyati Chesterfield, Nyati Grandeur, Nyati Ambience, Nyati Enclave, Nyati Estate, Nyati Eternity, Nyati Exotica, Nyati Ebony, Nyati Ethos, Nyati Epitome, Nyati Erica, and palatial 3 & 4.5 BHK homes at Nyati Elite.',
+      },
+      {
+        heading: 'Why Resale & Rental Demand Stays Strong in Nyati County',
+        body: 'Mature avenue trees, proximity to The Bishop’s School, DPS, and Corinthian Club, plus well-managed cooperative housing societies keep Nyati County among South Pune’s most resilient resale and rental addresses.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which Nyati County phase offers 3 & 4.5 BHK palatial homes?',
+        answer:
+          'Nyati Elite in Undri offers spacious 3 & 4.5 BHK palatial residences within the Nyati County neighborhood.',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
