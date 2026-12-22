@@ -52,7 +52,7 @@ export interface ProjectEntity {
   faqs: ProjectFaq[];
 }
 
-export const SITE_ORIGIN = 'https://nyatigroup.com';
+export const SITE_ORIGIN = 'https://nyatigroup.pages.dev';
 
 export const ORGANIZATION_SCHEMA = {
   '@type': 'Organization',
@@ -355,7 +355,6 @@ export const PROJECTS: ProjectEntity[] = [
     coordinates: { lat: 18.4575, lng: 73.9102 },
     heroImage: '/images/nyati/nyati-esteban-undri/gallery-01.jpg',
     masterLayoutImage: '/images/nyati/nyati-esteban-undri/master-layout.jpg',
-    floorPlanPdf: 'https://www.nyatigroup.com/pdf/project_files/esteban_ii/floor_plans.pdf',
     galleryImages: [
       '/images/nyati/nyati-esteban-undri/gallery-01.jpg',
       '/images/nyati/nyati-esteban-undri/gallery-02.jpg',
