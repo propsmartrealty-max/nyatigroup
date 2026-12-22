@@ -53,12 +53,14 @@ const MENU_COLUMNS: MenuColumn[] = [
   },
   {
     id: 'media',
-    title: 'MEDIA & LEGACY',
+    title: 'GUIDES & FAQS',
     image: '/images/podium-amenities.jpg',
     links: [
-      { label: 'Completed Landmarks', href: '/projects/nyati-elysia-kharadi/' },
-      { label: 'Commercial Landmarks', href: '/projects/nyati-empress-viman-nagar/' },
-      { label: 'Sitemap & Entities', href: '/projects/' },
+      { label: 'Pune Real Estate Blogs', href: '/guides/' },
+      { label: 'Tathawade vs Baner 2026', href: '/guides/tathawade-vs-hinjawadi-baner-investment-2026/' },
+      { label: 'Nyati County Undri Guide', href: '/guides/nyati-county-undri-township-guide/' },
+      { label: 'MahaRERA Checklist', href: '/guides/maharera-checklist-pune-homebuyers/' },
+      { label: 'Complete FAQ Directory', href: '/faqs/' },
     ],
   },
   {
@@ -137,8 +139,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <nav className="hidden lg:flex items-center gap-6" aria-label="Primary quick links">
               {[
                 { label: 'Tathawade EQI', href: '/projects/nyati-codename-eqi-tathawade/' },
-                { label: 'All 14 Projects', href: '/projects/' },
-                { label: 'Four Pillars', href: '/#pillars' },
+                { label: 'All 31 Projects', href: '/projects/' },
+                { label: 'Guides & Blogs', href: '/guides/' },
+                { label: 'FAQs', href: '/faqs/' },
               ].map((item) => (
                 <a
                   key={item.href}

@@ -134,6 +134,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
             >
               Luxury Collection
             </a>
+            <a
+              href="/guides/"
+              onClick={(e) => go(e, '/guides/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Pune Real Estate Blogs &amp; Guides
+            </a>
+            <a
+              href="/faqs/"
+              onClick={(e) => go(e, '/faqs/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Complete Buyer FAQ Directory
+            </a>
             <a href="/sitemap.xml" className="block text-white/80 hover:text-white">
               XML Sitemap
             </a>

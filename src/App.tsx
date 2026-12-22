@@ -11,8 +11,15 @@ import { ConciergeModal } from './components/ConciergeModal';
 import { PortfolioHubPage } from './pages/PortfolioHubPage';
 import { ProjectEntityPage } from './pages/ProjectEntityPage';
 import { LegalPage } from './pages/LegalPage';
+import { GuidesHubPage } from './pages/GuidesHubPage';
+import { GuideArticlePage } from './pages/GuideArticlePage';
+import { FaqCenterPage } from './pages/FaqCenterPage';
 import { getProjectBySlug } from './data/portfolioData';
+import { getGuideBySlug, type GuideArticle } from './data/guidesData';
 import {
+  getFaqCenterSeo,
+  getGuideArticleSeo,
+  getGuidesHubSeo,
   getHomeSeo,
   getLegalSeo,
   getMicroMarketSeo,
@@ -41,10 +48,11 @@ function normalizePath(raw: string): string {
 }
 
 export function resolveRoute(pathname: string): {
-  kind: 'home' | 'hub' | 'market' | 'project' | 'privacy' | 'disclaimer';
+  kind: 'home' | 'hub' | 'market' | 'project' | 'guides' | 'guide' | 'faqs' | 'privacy' | 'disclaimer';
   seo: PageSeo;
   slug?: string;
   market?: MicroMarketPageDef;
+  article?: GuideArticle;
 } {
   const path = normalizePath(pathname);
   if (path === '/privacy-policy/') {
@@ -52,6 +60,19 @@ export function resolveRoute(pathname: string): {
   }
   if (path === '/disclaimer/') {
     return { kind: 'disclaimer', seo: getLegalSeo('disclaimer') };
+  }
+  if (path === '/faqs/') {
+    return { kind: 'faqs', seo: getFaqCenterSeo() };
+  }
+  if (path === '/guides/') {
+    return { kind: 'guides', seo: getGuidesHubSeo() };
+  }
+  if (path.startsWith('/guides/')) {
+    const slug = path.replace(/^\/guides\//, '').replace(/\/$/, '');
+    const article = getGuideBySlug(slug);
+    if (article) {
+      return { kind: 'guide', article, seo: getGuideArticleSeo(article) };
+    }
   }
   if (path === '/projects/') {
     return { kind: 'hub', seo: getPortfolioHubSeo() };
@@ -147,6 +168,12 @@ export function App({ initialPath }: AppProps) {
           <LegalPage kind="privacy" onNavigate={handleNavigate} />
         ) : route.kind === 'disclaimer' ? (
           <LegalPage kind="disclaimer" onNavigate={handleNavigate} />
+        ) : route.kind === 'faqs' ? (
+          <FaqCenterPage onNavigate={handleNavigate} />
+        ) : route.kind === 'guides' ? (
+          <GuidesHubPage onNavigate={handleNavigate} />
+        ) : route.kind === 'guide' && route.article ? (
+          <GuideArticlePage article={route.article} onNavigate={handleNavigate} />
         ) : route.kind === 'hub' ? (
           <PortfolioHubPage onNavigate={handleNavigate} />
         ) : route.kind === 'market' && route.market ? (

@@ -4,6 +4,7 @@ import {
   SITE_ORIGIN,
   type ProjectEntity,
 } from '../data/portfolioData';
+import { GUIDE_ARTICLES, type GuideArticle } from '../data/guidesData';
 
 const BUILD_TIMESTAMP = new Date().toISOString().replace(/\.\d{3}Z$/, '+00:00');
 
@@ -270,6 +271,140 @@ export function getMicroMarketSeo(market: MicroMarketPageDef): PageSeo {
             url: `${SITE_ORIGIN}/projects/${project.slug}/`,
             name: project.name,
           })),
+        },
+      ],
+    },
+  };
+}
+
+export function getGuidesHubSeo(): PageSeo {
+  const url = `${SITE_ORIGIN}/guides/`;
+  return {
+    title: 'Pune Real Estate Blogs & Buyer Guides | Nyati Group Pune',
+    description:
+      'Expert Pune real estate guides covering Tathawade vs Baner, Nyati County Undri, MahaRERA verification checklists, carpet area guides, and luxury corridors.',
+    keywords: 'Pune real estate blog, Tathawade property guide, Nyati County Undri guide, MahaRERA checklist Pune',
+    canonicalUrl: url,
+    ogImage: `${SITE_ORIGIN}/images/hero-architecture.jpg`,
+    geoLat: 18.5204,
+    geoLng: 73.8567,
+    geoPlace: 'Pune, Maharashtra',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_SCHEMA,
+        {
+          '@type': 'Blog',
+          '@id': `${url}#blog`,
+          url,
+          name: 'Nyati Group Pune Real Estate Guides',
+          inLanguage: 'en-IN',
+          dateModified: BUILD_TIMESTAMP,
+          blogPost: GUIDE_ARTICLES.map((g) => ({
+            '@type': 'BlogPosting',
+            headline: g.title,
+            url: `${SITE_ORIGIN}/guides/${g.slug}/`,
+            datePublished: g.publishedAt,
+            dateModified: BUILD_TIMESTAMP,
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Guides', item: url },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+export function getGuideArticleSeo(article: GuideArticle): PageSeo {
+  const url = `${SITE_ORIGIN}/guides/${article.slug}/`;
+  return {
+    title: `${article.title} | Nyati Group Pune`,
+    description: article.excerpt,
+    keywords: `${article.category}, Pune real estate guide, Nyati Group Pune`,
+    canonicalUrl: url,
+    ogImage: `${SITE_ORIGIN}${article.heroImage}`,
+    geoLat: 18.5204,
+    geoLng: 73.8567,
+    geoPlace: 'Pune, Maharashtra',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_SCHEMA,
+        {
+          '@type': 'Article',
+          '@id': `${url}#article`,
+          mainEntityOfPage: url,
+          headline: article.title,
+          description: article.excerpt,
+          image: `${SITE_ORIGIN}${article.heroImage}`,
+          datePublished: `${article.publishedAt}T00:00:00+00:00`,
+          dateModified: BUILD_TIMESTAMP,
+          inLanguage: 'en-IN',
+          author: { '@id': `${SITE_ORIGIN}/#organization` },
+          publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_ORIGIN}/guides/` },
+            { '@type': 'ListItem', position: 3, name: article.title, item: url },
+          ],
+        },
+        ...(article.faqs.length
+          ? [
+              {
+                '@type': 'FAQPage',
+                mainEntity: article.faqs.map((f) => ({
+                  '@type': 'Question',
+                  name: f.question,
+                  acceptedAnswer: { '@type': 'Answer', text: f.answer },
+                })),
+              },
+            ]
+          : []),
+      ],
+    },
+  };
+}
+
+export function getFaqCenterSeo(): PageSeo {
+  const url = `${SITE_ORIGIN}/faqs/`;
+  const allFaqs = [...HOME_FAQS, ...PROJECTS.flatMap((p) => p.faqs)].slice(0, 35);
+  return {
+    title: 'Nyati Group Pune FAQs | Carpet Area, MahaRERA & Project Answers',
+    description:
+      'Complete FAQ directory for all 31 Nyati Group Pune projects—Tathawade Codename EQI, Baner Emerald, Bavdhan Equinox, Undri Nyati County, and Luxury Collection.',
+    keywords: 'Nyati Group FAQs Pune, Nyati MahaRERA numbers, Nyati carpet area Pune',
+    canonicalUrl: url,
+    ogImage: `${SITE_ORIGIN}/images/clubhouse-lounge.jpg`,
+    geoLat: 18.5204,
+    geoLng: 73.8567,
+    geoPlace: 'Pune, Maharashtra',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_SCHEMA,
+        {
+          '@type': 'FAQPage',
+          '@id': `${url}#faqpage`,
+          mainEntity: allFaqs.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'FAQs', item: url },
+          ],
         },
       ],
     },
