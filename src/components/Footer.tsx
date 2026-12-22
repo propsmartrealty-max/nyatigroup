@@ -157,8 +157,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
               </a>
             ))}
             <span className="text-white/55">· Nyati County Undri</span>
-            <span className="text-white/55">· Nyati Ebony · Nyati Epitome · Nyati Erica · Nyati Ethos</span>
-            <span className="text-white/55">· Nyati Evolve Hadapsar · Nyati Empire Kharadi · Nyati Environ Vishrantwadi</span>
+            <span className="text-white/55">
+              · Nyati Ebony · Nyati Epitome · Nyati Erica · Nyati Ethos · Nyati Ambience · Nyati Chesterfield
+            </span>
+            <span className="text-white/55">
+              · Nyati Evolve Hadapsar · Nyati Empire Kharadi · Nyati Environ Vishrantwadi · Nyati Enclave · Nyati Estate · Nyati Eternity
+            </span>
+            <span className="text-white/55">
+              · Nyati Exotica · Nyati Garden · Nyati Grandeur · Nyati Iris · Nyati Plateau · Nyati Serenity Enclave · Nyati Victoria · Nyati Windchimes
+            </span>
             <span className="text-white/55">· Nyati Tech Park · Nyati Tiara · Nyati Emporius Baner</span>
           </div>
         </div>
