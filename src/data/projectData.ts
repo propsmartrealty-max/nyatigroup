@@ -46,7 +46,7 @@ export const PROJECT_META = {
   towersCount: '7 Iconic Towers',
   podiumArea: '2,00,000+ Sq. Ft.',
   status: 'Pre-Launch / Exclusive Priority Window',
-  reraNote: 'MahaRERA registration details & tower-wise certificates available on request at the Experience Lounge and on maharera.mahaonline.gov.in.',
+  reraNote: 'MahaRERA registration details & tower-wise certificates available on request at the Experience Lounge and on maharera.maharashtra.gov.in.',
 };
 
 export const LEGACY_METRICS = [

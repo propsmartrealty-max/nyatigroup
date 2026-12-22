@@ -155,12 +155,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
             purposes and remain subject to the official registered Agreement for Sale and statutory
             MahaRERA filings at{' '}
             <a
-              href="https://maharera.mahaonline.gov.in"
+              href="https://maharera.maharashtra.gov.in"
               target="_blank"
               rel="noreferrer"
               className="underline text-[#bd9c77] hover:text-white"
             >
-              maharera.mahaonline.gov.in
+              maharera.maharashtra.gov.in
             </a>
             .
           </p>
