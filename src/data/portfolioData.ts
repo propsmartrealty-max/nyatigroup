@@ -355,7 +355,7 @@ export const PROJECTS: ProjectEntity[] = [
     coordinates: { lat: 18.4575, lng: 73.9102 },
     heroImage: '/images/nyati/nyati-esteban-undri/gallery-01.jpg',
     masterLayoutImage: '/images/nyati/nyati-esteban-undri/master-layout.jpg',
-    floorPlanPdf: '/pdf/nyati-esteban-undri/floor-plans.pdf',
+    floorPlanPdf: 'https://www.nyatigroup.com/pdf/project_files/esteban_ii/floor_plans.pdf',
     galleryImages: [
       '/images/nyati/nyati-esteban-undri/gallery-01.jpg',
       '/images/nyati/nyati-esteban-undri/gallery-02.jpg',
