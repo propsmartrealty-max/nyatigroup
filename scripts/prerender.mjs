@@ -25,7 +25,7 @@ async function prerender() {
 
   const routes = getAllStaticRoutes();
   const projects = getPortfolioProjects ? getPortfolioProjects() : [];
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toISOString().replace(/\.\d{3}Z$/, '+00:00');
 
   for (const route of routes) {
     const { appHtml, headTags } = renderRoute(route);
@@ -137,12 +137,14 @@ ${imageOnlyUrls.join('\n')}
 `;
   fs.writeFileSync(path.join(distDir, 'sitemap-index.xml'), sitemapIndexXml, 'utf-8');
 
-  // 4. Full Google Ecosystem & Search Engine Crawler Whitelisted robots.txt
+  // 4. Enterprise-grade Google Search & AI Crawler Whitelisted robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
 
 User-agent: Googlebot-Image
 Allow: /
@@ -176,19 +178,24 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
 
 User-agent: Applebot
 Allow: /
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 
+Host: ${SITE_ORIGIN}
+Sitemap: ${SITE_ORIGIN}/sitemap-index.xml
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
 Sitemap: ${SITE_ORIGIN}/image-sitemap.xml
-Sitemap: ${SITE_ORIGIN}/sitemap-index.xml
 `;
   fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
 
