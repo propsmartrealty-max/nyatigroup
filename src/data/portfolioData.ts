@@ -52,7 +52,7 @@ export interface ProjectEntity {
   faqs: ProjectFaq[];
 }
 
-export const SITE_ORIGIN = 'https://nyatigroup.pages.dev';
+export const SITE_ORIGIN = 'https://nyatigroup.in';
 
 export const ORGANIZATION_SCHEMA = {
   '@type': 'Organization',

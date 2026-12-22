@@ -7,7 +7,7 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 const serverDir = path.join(rootDir, 'dist-server');
 
-const SITE_ORIGIN = 'https://nyatigroup.pages.dev';
+const SITE_ORIGIN = 'https://nyatigroup.in';
 
 async function prerender() {
   const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
