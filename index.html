@@ -8,6 +8,21 @@
     <link rel="apple-touch-icon" href="/images/logo/logo.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#004b85" />
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": {
+              "or": [
+                { "href_matches": "/projects/*" },
+                { "href_matches": "/pune/*" }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
     <!--SEO_HEAD_START-->
     <title>Nyati Group Pune | Codename EQI Tathawade &amp; Pune Projects</title>
     <meta

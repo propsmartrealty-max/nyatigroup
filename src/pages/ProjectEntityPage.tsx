@@ -142,10 +142,10 @@ export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
               <span className="block text-[10px] uppercase tracking-[0.2em] text-[#bd9c77] mb-1">
                 Site Address
               </span>
-              <span className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-white">
+              <address className="not-italic flex items-center gap-1.5 text-sm sm:text-base font-semibold text-white">
                 <MapPin className="w-4 h-4 text-[#bd9c77] shrink-0" />
                 {project.siteAddress ?? project.locality}
-              </span>
+              </address>
             </div>
             <div className="bg-black/75 p-5">
               <span className="block text-[10px] uppercase tracking-[0.2em] text-[#bd9c77] mb-1">
@@ -368,23 +368,24 @@ export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
           </h2>
           <div className="space-y-4">
             {project.faqs.map((faq) => (
-              <div
+              <details
                 key={faq.question}
-                className={`p-6 border-l-2 border-[#bd9c77] ${
+                open
+                className={`p-6 border-l-2 border-[#bd9c77] group ${
                   isLuxuryEdition ? 'bg-[#131313]' : 'bg-white shadow-sm'
                 }`}
               >
-                <h3
-                  className={`text-base sm:text-lg font-semibold mb-2 ${
+                <summary
+                  className={`text-base sm:text-lg font-semibold mb-2 cursor-pointer list-none ${
                     isLuxuryEdition ? 'text-[#d89875]' : 'text-[#004b85]'
                   }`}
                 >
                   {faq.question}
-                </h3>
+                </summary>
                 <p className={`text-sm leading-relaxed ${isLuxuryEdition ? 'text-white/80' : 'text-[#585858]'}`}>
                   {faq.answer}
                 </p>
-              </div>
+              </details>
             ))}
           </div>
         </div>

@@ -101,8 +101,18 @@ export function App({ initialPath }: AppProps) {
   const handleNavigate = (targetPath: string) => {
     const next = normalizePath(targetPath);
     if (next !== currentPath) {
-      window.history.pushState({}, '', next);
-      setCurrentPath(next);
+      const update = () => {
+        window.history.pushState({}, '', next);
+        setCurrentPath(next);
+      };
+      const doc = document as Document & {
+        startViewTransition?: (cb: () => void) => void;
+      };
+      if (typeof doc.startViewTransition === 'function') {
+        doc.startViewTransition(update);
+      } else {
+        update();
+      }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
