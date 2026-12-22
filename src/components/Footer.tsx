@@ -100,6 +100,27 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
               Quick Access
             </h4>
             <a
+              href="/builders/nyati-group-pune/"
+              onClick={(e) => go(e, '/builders/nyati-group-pune/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Nyati Group Pune Authority Hub
+            </a>
+            <a
+              href="/projects/completed/"
+              onClick={(e) => go(e, '/projects/completed/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Completed Pune Projects (Resale)
+            </a>
+            <a
+              href="/commercial/"
+              onClick={(e) => go(e, '/commercial/')}
+              className="block text-white/80 hover:text-white"
+            >
+              Commercial &amp; IT Parks Pune
+            </a>
+            <a
               href="/projects/"
               onClick={(e) => go(e, '/projects/')}
               className="block text-white/80 hover:text-white"

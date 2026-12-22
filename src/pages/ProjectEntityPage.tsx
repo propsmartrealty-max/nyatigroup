@@ -345,6 +345,14 @@ export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
             development combines architectural precision, Vastu-aligned layouts, and curated
             lifestyle amenities{project.reraNumbers?.length ? ` under MahaRERA registration (${project.reraNumbers.join(', ')})` : ''}.
           </p>
+          {project.status === 'Completed' && (
+            <p className="text-xs sm:text-sm text-[#585858] bg-[#f3f4f7] p-4 border-l-2 border-[#bd9c77]">
+              <strong>Completed &amp; Occupied Community Note:</strong> {project.name} is a
+              delivered development ({project.possessionOrYear}). Current availability is
+              typically via <strong>resale or rental</strong> inventory rather than new developer
+              launches.
+            </p>
+          )}
         </div>
       </section>
 

@@ -16,7 +16,10 @@ export function renderRoute(pathname: string): { appHtml: string; headTags: stri
 export function getAllStaticRoutes(): string[] {
   return [
     '/',
+    '/builders/nyati-group-pune/',
     '/projects/',
+    '/projects/completed/',
+    '/commercial/',
     '/guides/',
     '/faqs/',
     '/privacy-policy/',

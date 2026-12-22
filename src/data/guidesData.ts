@@ -216,6 +216,44 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'nyati-group-pune-builder-review-comparison',
+    title: 'Is Nyati Group a Good Builder in Pune? 2026 Track Record, Quality & Portfolio Review',
+    category: 'Buyer Guide',
+    readTime: '6 min read',
+    publishedAt: '2026-12-22',
+    excerpt:
+      'An objective look at Nyati Group Pune (Est. 1997): 70+ delivered landmarks, 40M+ sq. ft. built, MahaRERA transparency, and how its West, East, and South Pune projects compare.',
+    heroImage: '/images/hero-architecture.jpg',
+    relatedProjects: [
+      'nyati-codename-eqi-tathawade',
+      'nyati-emerald-baner',
+      'nyati-equinox-bavdhan',
+      'nyati-elysia-kharadi',
+    ],
+    sections: [
+      {
+        heading: '29 Years of Delivery Across Pune Micro-Markets',
+        body: 'Founded in 1997, Nyati Group is one of Pune’s longest-standing residential and commercial developers, with over 70 completed landmarks and 40+ million sq. ft. developed for 15,000+ families. Unlike single-corridor builders, Nyati maintains an active presence across West Pune (Tathawade, Baner, Bavdhan), East Pune (Kharadi, Dhanori, Kalyani Nagar, Viman Nagar), South Pune (Undri, Lulla Nagar), and Central Pune (Sadashiv Peth, Sahakar Nagar).',
+      },
+      {
+        heading: 'Construction Quality, MahaRERA Compliance & Resale Value',
+        body: 'Delivered communities such as Nyati County in Undri (Ebony, Epitome, Erica, Ethos, Elite) and Nyati Elysia in Kharadi demonstrate strong long-term society maintenance and resale demand. Ongoing developments carry phase-wise MahaRERA registrations verifiable on maharera.maharashtra.gov.in.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is Nyati Group a reliable builder in Pune?',
+        answer:
+          'Yes. Established in 1997, Nyati Group has delivered 70+ residential and commercial projects across Pune with verified MahaRERA registrations on ongoing phases.',
+      },
+      {
+        question: 'How does Nyati Group compare to other top Pune developers?',
+        answer:
+          'Nyati Group stands out for its 29-year Pune-native track record, integrated township experience in Nyati County (Undri), and large-parcel West Pune launches like Nyati Codename EQI (Tathawade) and Nyati Emerald (Baner).',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {

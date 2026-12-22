@@ -17,6 +17,9 @@ import { FaqCenterPage } from './pages/FaqCenterPage';
 import { getProjectBySlug } from './data/portfolioData';
 import { getGuideBySlug, type GuideArticle } from './data/guidesData';
 import {
+  getBuilderAuthoritySeo,
+  getCommercialHubSeo,
+  getCompletedHubSeo,
   getFaqCenterSeo,
   getGuideArticleSeo,
   getGuidesHubSeo,
@@ -48,13 +51,34 @@ function normalizePath(raw: string): string {
 }
 
 export function resolveRoute(pathname: string): {
-  kind: 'home' | 'hub' | 'market' | 'project' | 'guides' | 'guide' | 'faqs' | 'privacy' | 'disclaimer';
+  kind:
+    | 'home'
+    | 'hub'
+    | 'builder'
+    | 'completed'
+    | 'commercial'
+    | 'market'
+    | 'project'
+    | 'guides'
+    | 'guide'
+    | 'faqs'
+    | 'privacy'
+    | 'disclaimer';
   seo: PageSeo;
   slug?: string;
   market?: MicroMarketPageDef;
   article?: GuideArticle;
 } {
   const path = normalizePath(pathname);
+  if (path === '/builders/nyati-group-pune/') {
+    return { kind: 'builder', seo: getBuilderAuthoritySeo() };
+  }
+  if (path === '/projects/completed/') {
+    return { kind: 'completed', seo: getCompletedHubSeo() };
+  }
+  if (path === '/commercial/') {
+    return { kind: 'commercial', seo: getCommercialHubSeo() };
+  }
   if (path === '/privacy-policy/') {
     return { kind: 'privacy', seo: getLegalSeo('privacy') };
   }
@@ -174,6 +198,26 @@ export function App({ initialPath }: AppProps) {
           <GuidesHubPage onNavigate={handleNavigate} />
         ) : route.kind === 'guide' && route.article ? (
           <GuideArticlePage article={route.article} onNavigate={handleNavigate} />
+        ) : route.kind === 'builder' ? (
+          <PortfolioHubPage
+            onNavigate={handleNavigate}
+            customHeading="NYATI GROUP PUNE — DEVELOPER PORTFOLIO"
+            customDescription="Established in 1997, Nyati Group has delivered 70+ residential and commercial landmarks across Pune. Browse all ongoing, luxury, commercial, and completed developments below."
+          />
+        ) : route.kind === 'completed' ? (
+          <PortfolioHubPage
+            onNavigate={handleNavigate}
+            initialStatus="Completed"
+            customHeading="COMPLETED NYATI GROUP PROJECTS IN PUNE"
+            customDescription="Ready and occupied residential communities across Undri (Nyati County), Kharadi, Hadapsar, and Vishrantwadi—ideal for resale, rental, and established neighborhood living."
+          />
+        ) : route.kind === 'commercial' ? (
+          <PortfolioHubPage
+            onNavigate={handleNavigate}
+            initialSector="Commercial"
+            customHeading="NYATI GROUP COMMERCIAL & IT PARKS IN PUNE"
+            customDescription="Grade-A office spaces, IT parks, and high-street retail destinations across Kharadi, Viman Nagar, Kalyani Nagar, Yerwada, and Baner."
+          />
         ) : route.kind === 'hub' ? (
           <PortfolioHubPage onNavigate={handleNavigate} />
         ) : route.kind === 'market' && route.market ? (

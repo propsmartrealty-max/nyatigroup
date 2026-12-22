@@ -5,6 +5,8 @@ import { ArrowUpRight, MapPin } from 'lucide-react';
 interface PortfolioHubPageProps {
   onNavigate: (path: string) => void;
   initialZone?: ProjectEntity['zone'];
+  initialSector?: ProjectSector;
+  initialStatus?: ProjectEntity['status'];
   customHeading?: string;
   customDescription?: string;
   luxuryOnly?: boolean;
@@ -29,20 +31,24 @@ const LUXURY_SLUGS = new Set([
 export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({
   onNavigate,
   initialZone,
+  initialSector,
+  initialStatus,
   customHeading,
   customDescription,
   luxuryOnly,
 }) => {
-  const [sector, setSector] = useState<'All' | ProjectSector>('All');
+  const [sector, setSector] = useState<'All' | ProjectSector>(initialSector ?? 'All');
   const [zone, setZone] = useState<'All' | ProjectEntity['zone']>(initialZone ?? 'All');
 
   useEffect(() => {
     setZone(initialZone ?? 'All');
-  }, [initialZone]);
+    setSector(initialSector ?? 'All');
+  }, [initialZone, initialSector]);
 
   const filtered = PROJECTS.filter(
     (p) =>
       (!luxuryOnly || LUXURY_SLUGS.has(p.slug)) &&
+      (!initialStatus || p.status === initialStatus) &&
       (sector === 'All' || p.sector === sector) &&
       (zone === 'All' || p.zone === zone),
   );

@@ -411,6 +411,139 @@ export function getFaqCenterSeo(): PageSeo {
   };
 }
 
+export function getBuilderAuthoritySeo(): PageSeo {
+  const url = `${SITE_ORIGIN}/builders/nyati-group-pune/`;
+  return {
+    title: 'Nyati Group Pune | All Ongoing, Luxury, Commercial & Completed Projects',
+    description:
+      'Complete developer profile of Nyati Group Pune (Est. 1997): 9 ongoing residential & luxury projects, 5 commercial hubs, and 17+ completed Pune landmarks.',
+    keywords: [
+      'Nyati Group Pune',
+      'Nyati Developers Pune',
+      'Nyati Group projects Pune',
+      'Nyati Group ongoing projects',
+      'Nyati Group completed projects',
+      'Nyati Group luxury projects',
+      'Nyati Group commercial projects',
+      'Nyati Group MahaRERA projects',
+    ].join(', '),
+    canonicalUrl: url,
+    ogImage: `${SITE_ORIGIN}/images/hero-architecture.jpg`,
+    geoLat: 18.5204,
+    geoLng: 73.8567,
+    geoPlace: 'Pune, Maharashtra',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { ...ORGANIZATION_SCHEMA, areaServed: { '@type': 'City', name: 'Pune' } },
+        {
+          '@type': 'CollectionPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: 'Nyati Group Projects in Pune',
+          inLanguage: 'en-IN',
+          dateModified: BUILD_TIMESTAMP,
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Nyati Group Pune', item: url },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+export function getCompletedHubSeo(): PageSeo {
+  const url = `${SITE_ORIGIN}/projects/completed/`;
+  return {
+    title: 'Nyati Group Completed Projects in Pune | Resale, Rental & Ready Societies',
+    description:
+      'Explore completed Nyati Group residential communities in Pune—Nyati Elysia Kharadi, Nyati Elite, Ebony, Epitome, Erica, Ethos, Ambience, Chesterfield & Evolve—for resale and rental.',
+    keywords: [
+      'Nyati Group completed projects Pune',
+      'Nyati ready possession flats Pune',
+      'Nyati Elysia Kharadi resale',
+      'Nyati Ebony Undri resale',
+      'Nyati Elite Undri',
+      'Nyati Evolve Hadapsar',
+    ].join(', '),
+    canonicalUrl: url,
+    ogImage: `${SITE_ORIGIN}/images/podium-amenities.jpg`,
+    geoLat: 18.458,
+    geoLng: 73.909,
+    geoPlace: 'Pune, Maharashtra',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_SCHEMA,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: 'Completed Nyati Group Projects in Pune',
+          inLanguage: 'en-IN',
+          dateModified: BUILD_TIMESTAMP,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_ORIGIN}/projects/` },
+            { '@type': 'ListItem', position: 3, name: 'Completed Projects', item: url },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+export function getCommercialHubSeo(): PageSeo {
+  const url = `${SITE_ORIGIN}/commercial/`;
+  return {
+    title: 'Nyati Group Commercial Projects Pune | IT Parks, Offices & Retail',
+    description:
+      'Explore Nyati Group commercial properties in Pune: Nyati Enthral (Kharadi), Nyati Empress (Viman Nagar), Nyati Tech Park (Kalyani Nagar), Nyati Tiara (Yerwada), and Nyati Emporius (Baner).',
+    keywords: [
+      'Nyati Group commercial projects Pune',
+      'Nyati Enthral Kharadi',
+      'Nyati Empress Viman Nagar',
+      'Nyati Tech Park Kalyani Nagar',
+      'Nyati Tiara Yerwada',
+      'Nyati Emporius Baner',
+    ].join(', '),
+    canonicalUrl: url,
+    ogImage: `${SITE_ORIGIN}/images/clubhouse-lounge.jpg`,
+    geoLat: 18.5538,
+    geoLng: 73.9478,
+    geoPlace: 'Pune, Maharashtra',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_SCHEMA,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: 'Nyati Group Commercial Properties Pune',
+          inLanguage: 'en-IN',
+          dateModified: BUILD_TIMESTAMP,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Commercial Projects', item: url },
+          ],
+        },
+      ],
+    },
+  };
+}
+
 export function getLegalSeo(kind: 'privacy' | 'disclaimer'): PageSeo {
   const isPrivacy = kind === 'privacy';
   const url = `${SITE_ORIGIN}/${isPrivacy ? 'privacy-policy' : 'disclaimer'}/`;
@@ -456,14 +589,26 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
   const url = `${SITE_ORIGIN}/projects/${project.slug}/`;
   const entityId = `${url}#entity`;
   const priceBand = getIndicativePriceBand(project);
-  const projectKeywords = [
-    `${project.name} ${project.locality}`,
-    `${project.configurations} in ${project.locality}`,
-    `${project.name} floor plans`,
-    `${project.name} master layout`,
-    ...(project.reraNumbers?.slice(0, 2).map((r) => `MahaRERA ${r}`) ?? []),
-    'Nyati Group Pune',
-  ].join(', ');
+  const isCompleted = project.status === 'Completed';
+  const projectKeywords = isCompleted
+    ? [
+        `${project.name} ${project.locality}`,
+        `${project.name} resale flats`,
+        `${project.name} rent`,
+        `${project.name} floor plan`,
+        `${project.name} reviews`,
+        `${project.name} society details`,
+        'Nyati Group completed projects Pune',
+      ].join(', ')
+    : [
+        `${project.name} ${project.locality}`,
+        `${project.configurations} in ${project.locality}`,
+        `${project.name} floor plans`,
+        `${project.name} price list`,
+        `${project.name} brochure`,
+        ...(project.reraNumbers?.slice(0, 2).map((r) => `MahaRERA ${r}`) ?? []),
+        'Nyati Group Pune',
+      ].join(', ');
 
   return {
     title: `${project.name}, ${project.locality} | Nyati Group Pune`,
@@ -517,6 +662,8 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
             availability:
               project.status === 'New Launch'
                 ? 'https://schema.org/PreOrder'
+                : project.status === 'Completed'
+                ? 'https://schema.org/LimitedAvailability'
                 : 'https://schema.org/InStock',
             url,
           },
