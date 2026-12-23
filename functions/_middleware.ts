@@ -45,9 +45,39 @@ export const onRequest = async (context: {
   env: PagesEnv;
 }): Promise<Response> => {
   const url = new URL(context.request.url);
+  let redirectNeeded = false;
 
   if (url.hostname === 'www.nyatigroup.in') {
     url.hostname = 'nyatigroup.in';
+    redirectNeeded = true;
+  }
+
+  const p = url.pathname;
+  const isAssetOrApi =
+    p.startsWith('/assets/') ||
+    p.startsWith('/images/') ||
+    p.startsWith('/pdf/') ||
+    p.startsWith('/api/') ||
+    /\.(xml|txt|webmanifest|ico|png|jpg|jpeg|webp|svg|pdf|js|css|json)$/i.test(p);
+
+  if (!isAssetOrApi) {
+    let cleanPath = p.replace(/\/{2,}/g, '/');
+    if (cleanPath.endsWith('/index.html')) {
+      cleanPath = cleanPath.slice(0, -10) || '/';
+    }
+    if (cleanPath !== '/' && !cleanPath.endsWith('/')) {
+      cleanPath = `${cleanPath}/`;
+    }
+    if (cleanPath !== cleanPath.toLowerCase()) {
+      cleanPath = cleanPath.toLowerCase();
+    }
+    if (cleanPath !== p) {
+      url.pathname = cleanPath;
+      redirectNeeded = true;
+    }
+  }
+
+  if (redirectNeeded) {
     return Response.redirect(url.toString(), 301);
   }
 

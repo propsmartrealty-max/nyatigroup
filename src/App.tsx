@@ -47,7 +47,10 @@ const LUXURY_SLUGS = new Set([
 ]);
 
 function normalizePath(raw: string): string {
-  const clean = raw.split('?')[0].split('#')[0];
+  let clean = raw.split('?')[0].split('#')[0].replace(/\/{2,}/g, '/').toLowerCase();
+  if (clean.endsWith('/index.html')) {
+    clean = clean.slice(0, -10) || '/';
+  }
   if (clean === '' || clean === '/') return '/';
   return clean.endsWith('/') ? clean : `${clean}/`;
 }
