@@ -422,7 +422,9 @@ const VALUES = [
   { num: '05', title: 'Professional Service', desc: 'Dedicated lifecycle relationship care since 1997.' },
 ];
 
-export const ManifestoAndEnquirySection: React.FC = () => {
+export const ManifestoAndEnquirySection: React.FC<{ onNavigate: (path: string) => void }> = ({
+  onNavigate,
+}) => {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState('');
@@ -526,6 +528,79 @@ export const ManifestoAndEnquirySection: React.FC = () => {
           </div>
 
           <div>
+            <h3 className="sec--main-title text-xl sm:text-2xl text-[#004b85] mb-4">
+              NYATI GROUP PUNE — ONGOING &amp; FLAGSHIP PROJECT MATRIX (2026)
+            </h3>
+            <p className="text-xs sm:text-sm text-[#585858] mb-5">
+              Compare Nyati Group’s active residential, luxury, and commercial developments across
+              West, East, South, and Central Pune by configuration, scale, and MahaRERA status.
+            </p>
+            <div className="overflow-x-auto bg-white border border-[#bd9c77]/35 mb-12">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-[#004b85] text-white uppercase tracking-wider text-[11px]">
+                    <th className="py-3.5 px-4 font-semibold">Project</th>
+                    <th className="py-3.5 px-4 font-semibold">Micro-Market</th>
+                    <th className="py-3.5 px-4 font-semibold">Configurations</th>
+                    <th className="py-3.5 px-4 font-semibold">Carpet / Scale</th>
+                    <th className="py-3.5 px-4 font-semibold">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-black/10 text-[#242424]">
+                  {PROJECTS.filter((p) => p.status !== 'Completed').map((p) => (
+                    <tr key={p.slug} className="hover:bg-[#f7f5f0] transition-colors">
+                      <td className="py-3 px-4 font-bold text-[#004b85]">
+                        <a
+                          href={`/projects/${p.slug}/`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(`/projects/${p.slug}/`);
+                          }}
+                          className="hover:underline"
+                        >
+                          {p.name}
+                        </a>
+                      </td>
+                      <td className="py-3 px-4">{p.locality}</td>
+                      <td className="py-3 px-4">{p.configurations}</td>
+                      <td className="py-3 px-4 font-mono text-xs">{p.carpetRange}</td>
+                      <td className="py-3 px-4">{p.status}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-4 mb-12">
+              <div className="bg-white p-5 border-t-2 border-[#004b85]">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#6b4f31] mb-1">
+                  Maharashtra Stamp Duty (Pune)
+                </span>
+                <p className="text-xs sm:text-sm text-[#242424] leading-relaxed">
+                  <strong>7%</strong> standard (6% stamp duty + 1% metro cess) or <strong>6%</strong>{' '}
+                  for women buyers, plus ₹30,000 flat registration above ₹30L.
+                </p>
+              </div>
+              <div className="bg-white p-5 border-t-2 border-[#004b85]">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#6b4f31] mb-1">
+                  GST &amp; OC Classification
+                </span>
+                <p className="text-xs sm:text-sm text-[#242424] leading-relaxed">
+                  Under-construction non-affordable homes attract <strong>5% GST</strong>; OC-received
+                  completed resale residences attract <strong>0% GST</strong>.
+                </p>
+              </div>
+              <div className="bg-white p-5 border-t-2 border-[#004b85]">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#6b4f31] mb-1">
+                  MahaRERA Verification
+                </span>
+                <p className="text-xs sm:text-sm text-[#242424] leading-relaxed">
+                  All ongoing Nyati Group Pune phases carry verifiable MahaRERA registrations at{' '}
+                  <strong>maharera.maharashtra.gov.in</strong>.
+                </p>
+              </div>
+            </div>
+
             <h3 className="sec--main-title text-xl sm:text-2xl text-[#004b85] mb-6">
               FREQUENTLY ASKED QUESTIONS — NYATI GROUP PUNE
             </h3>
@@ -554,7 +629,7 @@ export const ManifestoAndEnquirySection: React.FC = () => {
             </h2>
             <p className="text-sm text-white/75 leading-relaxed">
               Connect directly with Nyati Group’s relationship directors for Nyati Codename EQI
-              (Tathawade) or any of our 16 Pune developments.
+              (Tathawade) or any of our 31 Pune developments.
             </p>
             <div className="flex items-center gap-2 text-xs text-[#bd9c77] pt-2">
               <Layers className="w-4 h-4" />

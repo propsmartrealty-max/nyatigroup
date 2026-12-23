@@ -1,5 +1,6 @@
 import React from 'react';
 import { PROJECTS, type ProjectEntity } from '../data/portfolioData';
+import { GUIDE_ARTICLES } from '../data/guidesData';
 import { ResidencesSection } from '../components/ResidencesSection';
 import { AmenitiesSection } from '../components/AmenitiesSection';
 import { LocationSection } from '../components/LocationSection';
@@ -444,6 +445,75 @@ export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
                 </a>
               );
             })}
+          </div>
+
+          {/* Semantic Topic Cluster Links for Google Entity Graph */}
+          <div
+            className={`mt-10 p-6 border ${
+              isLuxuryEdition
+                ? 'bg-[#1b1b1b] border-white/10 text-white'
+                : 'bg-[#f7f5f0] border-[#bd9c77]/35 text-[#242424]'
+            }`}
+          >
+            <h3
+              className={`text-sm font-bold uppercase tracking-wider mb-3 ${
+                isLuxuryEdition ? 'text-[#d89875]' : 'text-[#004b85]'
+              }`}
+            >
+              Explore {project.zone} &amp; Pune Research Guides
+            </h3>
+            <div className="flex flex-wrap gap-2.5">
+              <a
+                href={`/pune/${project.zone.toLowerCase().replace(/\s+/g, '-')}-projects/`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/pune/${project.zone.toLowerCase().replace(/\s+/g, '-')}-projects/`);
+                }}
+                className="px-3.5 py-2 text-xs font-semibold bg-white text-[#004b85] border border-[#bd9c77]/40 hover:bg-[#004b85] hover:text-white transition-colors"
+              >
+                All {project.zone} Projects
+              </a>
+              {(['2', '3', '4'] as const)
+                .filter((bhk) => project.configurations.includes(bhk))
+                .map((bhk) => (
+                  <a
+                    key={bhk}
+                    href={`/pune/${bhk}-bhk-flats-pune/`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(`/pune/${bhk}-bhk-flats-pune/`);
+                    }}
+                    className="px-3.5 py-2 text-xs font-semibold bg-white text-[#004b85] border border-[#bd9c77]/40 hover:bg-[#004b85] hover:text-white transition-colors"
+                  >
+                    {bhk} BHK Flats in Pune
+                  </a>
+                ))}
+              {GUIDE_ARTICLES.filter((g) => g.relatedProjects.includes(project.slug))
+                .slice(0, 2)
+                .map((g) => (
+                  <a
+                    key={g.slug}
+                    href={`/guides/${g.slug}/`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(`/guides/${g.slug}/`);
+                    }}
+                    className="px-3.5 py-2 text-xs font-semibold bg-white text-[#004b85] border border-[#bd9c77]/40 hover:bg-[#004b85] hover:text-white transition-colors"
+                  >
+                    Guide: {g.title.split(':')[0]}
+                  </a>
+                ))}
+              <a
+                href="/calculators/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/calculators/');
+                }}
+                className="px-3.5 py-2 text-xs font-semibold bg-white text-[#004b85] border border-[#bd9c77]/40 hover:bg-[#004b85] hover:text-white transition-colors"
+              >
+                EMI &amp; Stamp Duty Calculator
+              </a>
+            </div>
           </div>
         </div>
       </section>

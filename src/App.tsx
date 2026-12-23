@@ -257,7 +257,7 @@ export function App({ initialPath }: AppProps) {
               onOpenConcierge={handleOpenConcierge}
             />
             <ArchitecturalPillarsSection onNavigate={handleNavigate} />
-            <ManifestoAndEnquirySection />
+            <ManifestoAndEnquirySection onNavigate={handleNavigate} />
           </>
         )}
       </main>

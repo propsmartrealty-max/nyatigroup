@@ -56,7 +56,25 @@ export const GuideArticlePage: React.FC<GuideArticlePageProps> = ({ article, onN
           <h1 className="text-3xl sm:text-5xl font-bold text-[#004b85] leading-[1.12] mb-4">
             {article.title}
           </h1>
-          <p className="text-base sm:text-lg text-[#585858] leading-relaxed">{article.excerpt}</p>
+          <p className="text-base sm:text-lg text-[#585858] leading-relaxed mb-4">{article.excerpt}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6b4f31] bg-[#f7f5f0] px-4 py-2.5 border-l-2 border-[#004b85]">
+            <span className="font-semibold text-[#004b85]">
+              Editorial Desk: Nyati Pune Research Team
+            </span>
+            <span>·</span>
+            <span>MahaRERA &amp; Carpet-Area Cross-Checked</span>
+            <span>·</span>
+            <a
+              href="/calculators/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/calculators/');
+              }}
+              className="underline font-semibold text-[#004b85]"
+            >
+              Calculate EMI &amp; Stamp Duty
+            </a>
+          </div>
         </header>
 
         <figure className="mb-10 overflow-hidden border border-[#bd9c77]/30">
