@@ -85,7 +85,7 @@ export const CreativeHeroSection: React.FC<HomeSectionProps> = ({
         {/* Right 5 cols: Editorial Architectural Brief */}
         <div className="lg:col-span-5 p-8 sm:p-12 lg:p-14 flex flex-col justify-between bg-[#071b33] border-l border-white/10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#004b85] border border-[#bd9c77]/40 text-[10px] font-mono uppercase tracking-[0.2em] text-[#bd9c77] mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#004b85] border border-[#bd9c77]/40 text-[10px] font-mono uppercase tracking-[0.2em] text-[#f5e3c6] mb-6">
               <Sparkles className="w-3 h-3" />
               <span>
                 {current.status} · {current.zone}
@@ -146,7 +146,7 @@ export const CreativeHeroSection: React.FC<HomeSectionProps> = ({
             </div>
 
             {current.reraNumbers && current.reraNumbers.length > 0 && (
-              <div className="flex items-center gap-2 text-[11px] font-mono text-white/65">
+              <div className="flex items-center gap-2 text-[11px] font-mono text-white/85">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#bd9c77] shrink-0" />
                 <span className="truncate">MahaRERA: {current.reraNumbers.join(' · ')}</span>
               </div>
@@ -180,7 +180,7 @@ export const PuneSkylineBento: React.FC<HomeSectionProps> = ({ onNavigate }) => 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="block font-mono text-xs uppercase tracking-[0.22em] text-[#886744] mb-2">
+            <span className="block font-mono text-xs uppercase tracking-[0.22em] text-[#6b4f31] mb-2">
               Curated Pune Portfolio · {PROJECTS.length} Dedicated Entities
             </span>
             <h2 className="sec--main-title text-3xl sm:text-5xl text-[#004b85]">
@@ -365,7 +365,7 @@ export const ArchitecturalPillarsSection: React.FC<{ onNavigate: (path: string) 
                         <h3 className="text-base sm:text-lg font-semibold uppercase text-white">
                           {p.title}
                         </h3>
-                        <p className="text-xs text-white/65 mt-0.5 line-clamp-1">{p.desc}</p>
+                        <p className="text-xs text-white/85 mt-0.5 line-clamp-1">{p.desc}</p>
                       </div>
                     </div>
                     <span className="font-mono text-xs text-[#bd9c77] shrink-0">{p.metric}</span>
@@ -458,7 +458,7 @@ export const ManifestoAndEnquirySection: React.FC = () => {
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 space-y-20">
         {/* Five Pillars of Trust */}
         <div className="bg-[#f7f5f0] p-8 sm:p-12 border-t-2 border-[#bd9c77]">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#886744] mb-4">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#6b4f31] mb-4">
             <Award className="w-4 h-4 text-[#004b85]" />
             <span>Our Core Ethos</span>
           </div>
@@ -479,7 +479,7 @@ export const ManifestoAndEnquirySection: React.FC = () => {
         {/* Pune Real Estate Intelligence & Buyer FAQs (Mirrors Home FAQPage Schema) */}
         <div className="bg-[#f3f4f7] p-8 sm:p-12 border-t-2 border-[#004b85] space-y-10">
           <div>
-            <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#886744] mb-2">
+            <span className="block font-mono text-xs uppercase tracking-[0.2em] text-[#6b4f31] mb-2">
               Pune Real Estate Ecosystem · Micro-Market Guide
             </span>
             <h2 className="sec--main-title text-2xl sm:text-3xl text-[#004b85] mb-6">

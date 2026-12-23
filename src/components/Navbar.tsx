@@ -184,7 +184,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              className="p-2 flex flex-col justify-center gap-[6px] cursor-pointer group"
+              className="min-w-[44px] min-h-[44px] p-2.5 flex flex-col items-center justify-center gap-[6px] cursor-pointer group"
             >
               <span
                 className={`block w-7 h-[2px] transition-all group-hover:w-8 ${

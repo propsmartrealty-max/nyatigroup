@@ -19,7 +19,15 @@ function escapeXml(str) {
 }
 
 async function prerender() {
-  const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+  let template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+  const cssLinkMatch = template.match(/<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/i);
+  if (cssLinkMatch) {
+    const cssPath = path.join(distDir, cssLinkMatch[1]);
+    if (fs.existsSync(cssPath)) {
+      const cssContent = fs.readFileSync(cssPath, 'utf-8');
+      template = template.replace(cssLinkMatch[0], `<style>${cssContent}</style>`);
+    }
+  }
   const serverEntryUrl = pathToFileURL(path.join(serverDir, 'entry-server.js')).href;
   const { renderRoute, getAllStaticRoutes, getPortfolioProjects } = await import(serverEntryUrl);
 

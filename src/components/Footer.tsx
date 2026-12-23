@@ -33,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
 
         <div className="grid md:grid-cols-3 gap-8 pb-12 border-b border-[#8d8d8d]/50 text-sm">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#bd9c77] mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5e3c6] mb-3">
               TATHAWADE SITE (NEW LAUNCH)
             </h3>
             <p className="text-white/85 leading-relaxed">
@@ -41,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
             </p>
           </div>
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#bd9c77] mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5e3c6] mb-3">
               BANER SITE (NYATI EMERALD)
             </h3>
             <p className="text-white/85 leading-relaxed">
@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
             </p>
           </div>
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#bd9c77] mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5e3c6] mb-3">
               BAVDHAN &amp; UNDRI SITES
             </h3>
             <p className="text-white/85 leading-relaxed">
@@ -62,124 +62,124 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
         <div className="grid sm:grid-cols-2 gap-8 py-12 border-b border-[#8d8d8d]/50 text-xs">
 
           <div className="space-y-2">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#bd9c77] mb-3">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f5e3c6] mb-3">
               Projects
             </h4>
             <a
               href="/projects/nyati-codename-eqi-tathawade/"
               onClick={(e) => go(e, '/projects/nyati-codename-eqi-tathawade/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Nyati Codename EQI — Tathawade
             </a>
             <a
               href="/projects/nyati-emerald-baner/"
               onClick={(e) => go(e, '/projects/nyati-emerald-baner/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Nyati Emerald — Baner
             </a>
             <a
               href="/projects/nyati-equinox-bavdhan/"
               onClick={(e) => go(e, '/projects/nyati-equinox-bavdhan/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Nyati Equinox — Bavdhan
             </a>
             <a
               href="/projects/nyati-enthral-kharadi/"
               onClick={(e) => go(e, '/projects/nyati-enthral-kharadi/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Nyati Enthral — Kharadi
             </a>
           </div>
 
           <div className="space-y-2">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#bd9c77] mb-3">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f5e3c6] mb-3">
               Quick Access
             </h4>
             <a
               href="/builders/nyati-group-pune/"
               onClick={(e) => go(e, '/builders/nyati-group-pune/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Nyati Group Pune Authority Hub
             </a>
             <a
               href="/projects/completed/"
               onClick={(e) => go(e, '/projects/completed/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Completed Pune Projects (Resale)
             </a>
             <a
               href="/commercial/"
               onClick={(e) => go(e, '/commercial/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Commercial &amp; IT Parks Pune
             </a>
             <a
               href="/projects/"
               onClick={(e) => go(e, '/projects/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               All {PROJECTS.length} Project Entities
             </a>
             <a
               href="/pune/west-pune-projects/"
               onClick={(e) => go(e, '/pune/west-pune-projects/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               West Pune (Tathawade · Baner · Bavdhan)
             </a>
             <a
               href="/pune/east-pune-projects/"
               onClick={(e) => go(e, '/pune/east-pune-projects/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               East Pune (Kharadi · Kalyani Nagar)
             </a>
             <a
               href="/pune/south-pune-projects/"
               onClick={(e) => go(e, '/pune/south-pune-projects/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               South Pune (Undri · Lulla Nagar)
             </a>
             <a
               href="/pune/luxury-residences/"
               onClick={(e) => go(e, '/pune/luxury-residences/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Luxury Collection
             </a>
             <a
               href="/calculators/"
               onClick={(e) => go(e, '/calculators/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               EMI &amp; Stamp Duty Calculator
             </a>
             <a
               href="/pune/2-bhk-flats-pune/"
               onClick={(e) => go(e, '/pune/2-bhk-flats-pune/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               2 BHK · 3 BHK · 4 BHK Flats Pune
             </a>
             <a
               href="/guides/"
               onClick={(e) => go(e, '/guides/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Pune Real Estate Blogs &amp; Guides
             </a>
             <a
               href="/faqs/"
               onClick={(e) => go(e, '/faqs/')}
-              className="block text-white/80 hover:text-white"
+              className="block py-1.5 text-white/90 hover:text-white"
             >
               Complete Buyer FAQ Directory
             </a>
@@ -191,7 +191,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
 
         {/* Pune Micro-Market & Delivered Landmarks Keyword Index */}
         <div className="py-8 border-b border-[#8d8d8d]/40">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#bd9c77] mb-3">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#f5e3c6] mb-3">
             Nyati Group Pune Footprint · Residential, Commercial &amp; Delivered Landmarks
           </span>
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-white/75">
@@ -221,7 +221,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
 
         {/* Google Standards & MahaRERA Real Estate Disclaimer */}
         <div className="py-6 border-b border-[#8d8d8d]/35 text-[11px] text-white/70 leading-relaxed space-y-2">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#bd9c77]">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#f5e3c6]">
             Disclaimer &amp; Google Compliance Notice
           </span>
           <p>
@@ -235,7 +235,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLuxuryTheme = fals
               href="https://maharera.maharashtra.gov.in"
               target="_blank"
               rel="noreferrer"
-              className="underline text-[#bd9c77] hover:text-white"
+              className="underline text-[#f5e3c6] hover:text-white"
             >
               maharera.maharashtra.gov.in
             </a>
