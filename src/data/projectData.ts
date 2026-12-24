@@ -51,8 +51,8 @@ export const PROJECT_META = {
 
 export const LEGACY_METRICS = [
   { value: '1997', label: 'Founded in Pune', sub: 'Nearly 3 decades of architectural trust' },
-  { value: '68+', label: 'Landmarks Delivered', sub: 'Across residential, commercial & hospitality' },
-  { value: '40M+', label: 'Sq. Ft. Built', sub: 'Engineered with in-house EPC precision' },
+  { value: '68+', label: 'Landmarks Delivered', sub: 'Across Pune residential & commercial hubs' },
+  { value: '40M+', label: 'Sq. Ft. Built', sub: 'Engineered with in-house Pune quality standards' },
   { value: '14,000+', label: 'Happy Families', sub: 'ET Legacy Brand in Real Estate Pune' },
 ];
 
@@ -229,11 +229,11 @@ export const CONNECTIVITY_NODES: ConnectivityNode[] = [
   },
   {
     id: 'expressway',
-    name: 'Mumbai–Pune Expressway & NH-48',
+    name: 'NH-48 Pune Expressway Corridor',
     category: 'Transit & Highways',
     driveTime: '4 Mins',
     distance: '1.8 km',
-    detail: 'Direct arterial access to Mumbai, Baner, and Balewadi High Street.',
+    detail: 'Direct arterial access across West Pune, Baner, and Balewadi High Street.',
   },
   {
     id: 'brts',

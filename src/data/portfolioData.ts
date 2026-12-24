@@ -169,7 +169,7 @@ export const PROJECTS: ProjectEntity[] = [
     ],
     connectivity: [
       { place: 'Balewadi High Street', time: '5 Mins' },
-      { place: 'Mumbai–Bangalore Highway (NH-48)', time: '4 Mins' },
+      { place: 'NH-48 Pune Bypass Highway', time: '4 Mins' },
       { place: 'Hinjawadi IT Park', time: '12 Mins' },
     ],
     floorPlans: [
@@ -202,7 +202,7 @@ export const PROJECTS: ProjectEntity[] = [
       },
       {
         question: 'How is Nyati Emerald connected to Balewadi High Street and Hinjawadi?',
-        answer: 'Nyati Emerald is 4 minutes from the Mumbai–Bangalore Highway (NH-48), 5 minutes from Balewadi High Street, and 12 minutes from Hinjawadi IT Park.',
+        answer: 'Nyati Emerald is 4 minutes from the NH-48 Pune Bypass Highway, 5 minutes from Balewadi High Street, and 12 minutes from Hinjawadi IT Park.',
       },
     ],
   },
@@ -1438,7 +1438,7 @@ export const PROJECTS: ProjectEntity[] = [
       'Situated in Baner, West Pune, Nyati Emporius is a completed commercial and retail landmark serving West Pune’s fast-growing residential catchment.',
     highlights: ['Prime Baner commercial frontage', 'Strong residential catchment'],
     amenities: ['Ample Parking', 'Modern Glass Facade & Backup'],
-    connectivity: [{ place: 'Mumbai–Bangalore Highway (NH-48)', time: '4 Mins' }],
+    connectivity: [{ place: 'NH-48 Pune Bypass Highway', time: '4 Mins' }],
     schemaType: 'OfficeBuilding',
     faqs: [
       {

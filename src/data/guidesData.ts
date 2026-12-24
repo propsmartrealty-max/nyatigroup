@@ -312,7 +312,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     sections: [
       {
         heading: 'Rare 15-Acre Scale on Baner’s High-Demand Corridor',
-        body: 'Large-parcel residential developments are increasingly scarce in Baner. Nyati Emerald spans 15 acres across 14 well-spaced towers, delivering landscaped central greens, clubhouse recreation, and quick access to Baner Road, Balewadi High Street, and the Mumbai–Bengaluru Highway.',
+        body: 'Large-parcel residential developments are increasingly scarce in Baner. Nyati Emerald spans 15 acres across 14 well-spaced towers, delivering landscaped central greens, clubhouse recreation, and quick access to Baner Road, Balewadi High Street, and the NH-48 Pune Bypass Highway.',
       },
       {
         heading: '2 & 3 BHK Carpet Areas & MahaRERA Transparency',

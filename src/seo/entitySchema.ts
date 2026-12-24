@@ -165,7 +165,12 @@ export function getHomeSeo(): PageSeo {
       '@graph': [
         {
           ...ORGANIZATION_SCHEMA,
-          areaServed: { '@type': 'City', name: 'Pune' },
+          areaServed: {
+            '@type': 'City',
+            name: 'Pune',
+            sameAs: 'https://www.wikidata.org/wiki/Q1538',
+            containedInPlace: { '@type': 'State', name: 'Maharashtra' },
+          },
           knowsAbout: PUNE_PORTFOLIO_KEYWORDS,
         },
         {
