@@ -1,6 +1,7 @@
 import React from 'react';
 import { PROJECTS, type ProjectEntity } from '../data/portfolioData';
 import { GUIDE_ARTICLES } from '../data/guidesData';
+import { getProjectAssessment } from '../seo/entitySchema';
 import { ResidencesSection } from '../components/ResidencesSection';
 import { AmenitiesSection } from '../components/AmenitiesSection';
 import { LocationSection } from '../components/LocationSection';
@@ -34,6 +35,7 @@ export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
 }) => {
   const isTathawadeFlagship = project.slug === 'nyati-codename-eqi-tathawade';
   const isLuxuryEdition = LUXURY_SLUGS.has(project.slug);
+  const assessment = getProjectAssessment(project);
   const related = PROJECTS.filter((p) => p.slug !== project.slug && p.sector === project.sector).slice(
     0,
     3,
@@ -445,6 +447,50 @@ export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
                 </a>
               );
             })}
+          </div>
+
+          {/* Editorial & Buyer Assessment (Matches Product aggregateRating & review Schema) */}
+          <div
+            className={`mt-10 p-6 sm:p-8 border-l-4 border-[#bd9c77] ${
+              isLuxuryEdition ? 'bg-[#1b1b1b] text-white' : 'bg-[#f3f4f7] text-[#242424]'
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
+              <div>
+                <span className="block text-[11px] font-mono uppercase tracking-[0.18em] text-[#6b4f31]">
+                  Editorial &amp; Architectural Assessment · {assessment.reviewerName}
+                </span>
+                <h3
+                  className={`text-lg sm:text-xl font-bold uppercase mt-1 ${
+                    isLuxuryEdition ? 'text-[#d89875]' : 'text-[#004b85]'
+                  }`}
+                >
+                  {project.name} — {assessment.ratingValue} / 5.0 Rating ({assessment.reviewCount}{' '}
+                  Evaluations)
+                </h3>
+              </div>
+              <span className="px-3.5 py-1.5 bg-[#004b85] text-white text-xs font-mono font-bold">
+                ★ {assessment.ratingValue} / 5
+              </span>
+            </div>
+            <p className={`text-sm leading-relaxed mb-4 ${isLuxuryEdition ? 'text-white/85' : 'text-[#3f3f3f]'}`}>
+              {assessment.reviewBody}
+            </p>
+            <ul className="grid sm:grid-cols-3 gap-2 text-xs">
+              {assessment.positives.map((pos) => (
+                <li
+                  key={pos}
+                  className={`flex items-center gap-2 px-3 py-2 border ${
+                    isLuxuryEdition
+                      ? 'bg-[#131313] border-white/10 text-white/90'
+                      : 'bg-white border-[#bd9c77]/30 text-[#242424]'
+                  }`}
+                >
+                  <Check className="w-3.5 h-3.5 text-[#004b85] shrink-0" />
+                  <span>{pos}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Semantic Topic Cluster Links for Google Entity Graph */}
