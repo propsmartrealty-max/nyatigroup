@@ -34,3 +34,7 @@ export function getAllStaticRoutes(): string[] {
 export function getPortfolioProjects() {
   return PROJECTS;
 }
+
+export function getGuideArticles() {
+  return GUIDE_ARTICLES;
+}

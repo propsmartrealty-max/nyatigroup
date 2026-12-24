@@ -1,3 +1,5 @@
+import { PROJECTS, type ProjectEntity } from './portfolioData';
+
 export interface GuideSection {
   heading: string;
   body: string;
@@ -16,7 +18,7 @@ export interface GuideArticle {
   faqs: { question: string; answer: string }[];
 }
 
-export const GUIDE_ARTICLES: GuideArticle[] = [
+const CURATED_GUIDES: GuideArticle[] = [
   {
     slug: 'tathawade-vs-hinjawadi-baner-investment-2026',
     title: 'Tathawade vs. Baner & Hinjawadi: West Pune’s Top Growth Corridor in 2026',
@@ -632,6 +634,143 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'pune-stamp-duty-registration-ready-reckoner-2026',
+    title: 'Pune Stamp Duty, Registration & GST Ready Reckoner (2026 Guide)',
+    category: 'MahaRERA & Legal',
+    readTime: '5 min read',
+    publishedAt: '2026-12-24',
+    excerpt:
+      'Complete 2026 Pune homebuyer cost sheet guide: 7% Maharashtra stamp duty (6% for women), 1% Pune Metro cess, ₹30,000 registration cap, and 5% vs 0% GST rules across Nyati Group Pune projects.',
+    heroImage: '/images/hero-architecture.jpg',
+    relatedProjects: [
+      'nyati-codename-eqi-tathawade',
+      'nyati-emerald-baner',
+      'nyati-esteban-undri',
+    ],
+    sections: [
+      {
+        heading: 'Pune Stamp Duty & Metro Cess Breakdown (2026)',
+        body: 'Residential property registrations within Pune Municipal Corporation (PMC) and Pimpri-Chinchwad Municipal Corporation (PCMC) limits attract 6% basic stamp duty plus 1% Pune Metro cess (7% total for male/joint buyers). Women homebuyers receive a 1% state concession (6% total). Properties above ₹30 Lakh carry a capped ₹30,000 registration fee.',
+      },
+      {
+        heading: 'GST on Under-Construction vs. Ready-to-Move Nyati Residences',
+        body: 'Under-construction homes at Nyati Codename EQI (Tathawade), Nyati Emerald (Baner), Nyati Equinox (Bavdhan), and Nyati Era (Dhanori) attract 5% GST without input tax credit. Completed OC-received resale homes in Nyati County (Undri) and Nyati Elysia (Kharadi) attract 0% GST.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the stamp duty for women buyers in Pune in 2026?',
+        answer:
+          'Women homebuyers in Pune receive a 1% stamp duty concession, paying 6% total (5% stamp duty + 1% metro cess) instead of 7%.',
+      },
+      {
+        question: 'Do completed Nyati Group projects in Pune charge GST?',
+        answer:
+          'No. Properties with an Occupancy Certificate (OC), such as completed Nyati County Undri and Nyati Elysia Kharadi residences, attract 0% GST.',
+      },
+    ],
+  },
+  {
+    slug: 'pune-metro-ring-road-nyati-corridors-2026',
+    title: 'Pune Metro & Ring Road Impact on Nyati Group Corridors (2026)',
+    category: 'Micro-Market Analysis',
+    readTime: '6 min read',
+    publishedAt: '2026-12-24',
+    excerpt:
+      'How Pune Metro Line 3 (Hinjawadi–Shivajinagar), Ramwadi–Kharadi Metro, and the Pune Ring Road boost appreciation across Tathawade, Baner, Bavdhan, Kharadi, and Undri.',
+    heroImage: '/images/podium-amenities.jpg',
+    relatedProjects: [
+      'nyati-codename-eqi-tathawade',
+      'nyati-emerald-baner',
+      'nyati-enthral-kharadi',
+    ],
+    sections: [
+      {
+        heading: 'West Pune Transit Boost: Tathawade, Baner & Bavdhan',
+        body: 'With Hinjawadi–Shivajinagar Metro Line 3 (Maan–Balewadi–Baner–University) and the Aundh–Ravet BRTS corridor linking directly to NH-48, West Pune hubs like Nyati Codename EQI (Tathawade), Nyati Emerald (Baner), and Nyati Equinox (Bavdhan) see sustained end-user and rental demand.',
+      },
+      {
+        heading: 'East & South Pune Infrastructure Catalysts',
+        body: 'In East Pune, Nagar Road Metro connectivity and the Kharadi–Viman Nagar IT belt anchor Nyati Enthral, Nyati Empress, and Nyati Evoque. In South Pune, Katraj–Kondhwa–Undri road widening and Ring Road access reinforce Nyati County Undri and Nyati Elenor Lulla Nagar.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which Nyati projects benefit most from Pune Metro Line 3?',
+        answer:
+          'Nyati Emerald (Baner), Nyati Emporius (Baner), and Nyati Codename EQI (Tathawade) sit directly along the Hinjawadi–Balewadi–Baner growth spine.',
+      },
+    ],
+  },
+];
+
+const COVERED_SOLO_PREFIXES = new Set([
+  'nyati-codename-eqi-tathawade',
+  'nyati-emerald-baner',
+  'nyati-equinox-bavdhan',
+  'nyati-era-dhanori',
+  'nyati-evania-sadashiv-peth',
+  'nyati-evoque-kalyani-nagar',
+]);
+
+function buildProjectArticle(p: ProjectEntity): GuideArticle {
+  const category: GuideArticle['category'] =
+    p.zone === 'Central Pune' || p.configurations.includes('4') || p.configurations.includes('5.5')
+      ? 'Luxury Living'
+      : p.status === 'Completed'
+      ? 'Buyer Guide'
+      : 'Micro-Market Analysis';
+
+  const connectivityText = p.connectivity
+    .map((c) => `${c.place} (${c.time})`)
+    .join(', ');
+  const reraText =
+    p.reraNumbers && p.reraNumbers.length > 0
+      ? `MahaRERA registration(s) ${p.reraNumbers.join(', ')} verifiable on maharera.maharashtra.gov.in.`
+      : `Delivered by Nyati Group (Est. 1997) with established Pune society governance and clear title documentation.`;
+
+  return {
+    slug: `${p.slug}-research-dossier`,
+    title: `${p.name} ${p.locality.split(',')[0]}: ${p.configurations} Guide & Specs`,
+    category,
+    readTime: '5 min read',
+    publishedAt: '2026-12-24',
+    excerpt: `Complete Pune real estate research dossier for ${p.name} in ${p.locality} (${p.zone})—covering ${p.configurations}, ${p.carpetRange}, connectivity, amenities, and buyer FAQs.`,
+    heroImage: p.heroImage,
+    relatedProjects: [p.slug],
+    sections: [
+      {
+        heading: `${p.name} Overview & ${p.zone} Positioning`,
+        body: `${p.summary} Situated in ${p.locality} (${p.zone}), ${p.name} offers ${p.configurations} spanning ${p.carpetRange} across ${p.landOrScale}. ${reraText}`,
+      },
+      {
+        heading: 'Micro-Market Connectivity & Lifestyle Amenities',
+        body: `Key Pune transit & social landmarks near ${p.name} include ${connectivityText || p.locality}. Residents benefit from curated amenities including ${p.amenities.slice(0, 6).join(', ')}.`,
+      },
+      {
+        heading: `${p.status === 'Completed' ? 'Resale, Rental & Society Track Record' : 'Investment & End-User Outlook in Pune'}`,
+        body: `${
+          p.status === 'Completed'
+            ? `As a completed Nyati Group community in ${p.locality}, ${p.name} attracts steady Pune end-user resale and corporate rental demand with zero GST on OC-ready transfers.`
+            : `As an active ${p.status.toLowerCase()} development by Nyati Group in ${p.zone}, ${p.name} combines modern high-rise planning with strong long-term Pune residential appreciation.`
+        }`,
+      },
+    ],
+    faqs: p.faqs.length
+      ? p.faqs
+      : [
+          {
+            question: `What configurations are available at ${p.name} in ${p.locality}?`,
+            answer: `${p.name} offers ${p.configurations} (${p.carpetRange}) in ${p.locality}, ${p.zone}.`,
+          },
+        ],
+  };
+}
+
+export const GUIDE_ARTICLES: GuideArticle[] = [
+  ...CURATED_GUIDES,
+  ...PROJECTS.filter((p) => !COVERED_SOLO_PREFIXES.has(p.slug)).map(buildProjectArticle),
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {

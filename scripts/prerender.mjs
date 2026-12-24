@@ -29,10 +29,11 @@ async function prerender() {
     }
   }
   const serverEntryUrl = pathToFileURL(path.join(serverDir, 'entry-server.js')).href;
-  const { renderRoute, getAllStaticRoutes, getPortfolioProjects } = await import(serverEntryUrl);
+  const { renderRoute, getAllStaticRoutes, getPortfolioProjects, getGuideArticles } = await import(serverEntryUrl);
 
   const routes = getAllStaticRoutes();
   const projects = getPortfolioProjects ? getPortfolioProjects() : [];
+  const guides = getGuideArticles ? getGuideArticles() : [];
   const today = new Date().toISOString().replace(/\.\d{3}Z$/, '+00:00');
 
   for (const route of routes) {
@@ -236,6 +237,61 @@ Sitemap: ${SITE_ORIGIN}/image-sitemap.xml
 </html>
 `;
   fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
+
+  // 6. RSS 2.0 Feed (/feed.xml) for Google Discover, News & Feed Crawlers
+  const rssItems = guides
+    .map(
+      (g) => `    <item>
+      <title>${escapeXml(g.title)}</title>
+      <link>${SITE_ORIGIN}/guides/${g.slug}/</link>
+      <guid isPermaLink="true">${SITE_ORIGIN}/guides/${g.slug}/</guid>
+      <pubDate>${new Date(`${g.publishedAt}T00:00:00Z`).toUTCString()}</pubDate>
+      <category>${escapeXml(g.category)}</category>
+      <description>${escapeXml(g.excerpt)}</description>
+    </item>`,
+    )
+    .join('\n');
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nyati Group Pune — Projects, Blogs &amp; Buyer Guides</title>
+    <link>${SITE_ORIGIN}/</link>
+    <atom:link href="${SITE_ORIGIN}/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Official Pune real estate blogs, MahaRERA checklists, and project research dossiers for all 31 Nyati Group Pune projects.</description>
+    <language>en-in</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${rssItems}
+  </channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(distDir, 'feed.xml'), rssXml, 'utf-8');
+
+  // 7. AI Search Engine & LLM Index (/llms.txt)
+  const llmsTxt = [
+    '# Nyati Group Pune — Official Real Estate Portfolio & Research Hub',
+    '',
+    '> Established in 1997 in Pune, Maharashtra. 31 residential, luxury, commercial, and completed Nyati Group projects across West, East, South, and Central Pune.',
+    '',
+    '## Core Hubs',
+    `- Home: ${SITE_ORIGIN}/`,
+    `- Nyati Group Pune Authority Hub: ${SITE_ORIGIN}/builders/nyati-group-pune/`,
+    `- All Projects Directory: ${SITE_ORIGIN}/projects/`,
+    `- Commercial & IT Parks: ${SITE_ORIGIN}/commercial/`,
+    `- Completed Projects (Resale): ${SITE_ORIGIN}/projects/completed/`,
+    `- Pune Blogs & Research Guides: ${SITE_ORIGIN}/guides/`,
+    `- Complete FAQ Directory: ${SITE_ORIGIN}/faqs/`,
+    `- Pune EMI & Stamp Duty Calculator: ${SITE_ORIGIN}/calculators/`,
+    '',
+    '## All 31 Nyati Group Pune Projects',
+    ...projects.map(
+      (p) => `- [${p.name} (${p.locality})](${SITE_ORIGIN}/projects/${p.slug}/): ${p.configurations} | ${p.carpetRange} | ${p.status}`,
+    ),
+    '',
+    '## Pune Real Estate Guides & Project Dossiers',
+    ...guides.map((g) => `- [${g.title}](${SITE_ORIGIN}/guides/${g.slug}/)`),
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf-8');
 
   // Clean temporary SSR bundle
   fs.rmSync(serverDir, { recursive: true, force: true });
