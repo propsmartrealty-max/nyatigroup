@@ -151,9 +151,9 @@ export interface PageSeo {
 
 export function getHomeSeo(): PageSeo {
   return {
-    title: 'Nyati Group Pune | Codename EQI Tathawade & Pune Projects',
+    title: 'Nyati Group Pune | Codename EQI Tathawade & 31 Projects',
     description:
-      'Explore Nyati Group Pune (Est. 1997): Nyati Codename EQI Tathawade, Nyati Emerald Baner, Equinox Bavdhan, Era Dhanori, Esteban Undri, Evania, Evoque, Emblem, Elenor & Enthral.',
+      'Explore 31 Nyati Group Pune projects (Est. 1997): Codename EQI Tathawade, Emerald Baner, Equinox Bavdhan, Era Dhanori & Luxury Homes. Floor plans & MahaRERA.',
     keywords: PUNE_PORTFOLIO_KEYWORDS.join(', '),
     canonicalUrl: `${SITE_ORIGIN}/`,
     ogImage: `${SITE_ORIGIN}/images/hero-architecture.jpg`,
@@ -305,6 +305,27 @@ export function getMicroMarketSeo(market: MicroMarketPageDef): PageSeo {
             url: `${SITE_ORIGIN}/projects/${project.slug}/`,
             name: project.name,
           })),
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: `Which Nyati Group projects are featured in ${market.h1}?`,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `${market.h1} features ${matching.map((m) => `${m.name} (${m.configurations})`).join(', ')}.`,
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How can buyers verify MahaRERA and floor plans for these Pune projects?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Every ongoing Nyati Group Pune project page lists verified MahaRERA registration numbers (cross-checkable on maharera.maharashtra.gov.in), unit plans, and carpet areas.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -707,9 +728,19 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
         'Nyati Group Pune',
       ].join(', ');
 
+  const shortLocality = project.locality.split(',')[0].replace('Nyati County', 'Undri').trim();
+  const titleSuffix = isCompleted ? 'Resale, Rent & Floor Plan' : 'Price, Floor Plan & RERA';
+  const candidateTitle = `${project.name} ${shortLocality} | ${titleSuffix}`;
+  const serTitle =
+    candidateTitle.length <= 62 ? candidateTitle : `${project.name} ${shortLocality} | Nyati Pune`;
+
+  const serDescription = isCompleted
+    ? `★ ${assessment.ratingValue}/5 · ${project.name} in ${project.locality}: ${project.configurations} (${project.carpetRange}). View resale flats, rent, floor plans & society guide.`
+    : `★ ${assessment.ratingValue}/5 · ${project.name} ${shortLocality}: ${project.configurations} (${project.carpetRange}). Check 2026 price sheet, floor plans, brochure & MahaRERA.`;
+
   return {
-    title: `${project.name}, ${project.locality} | Nyati Group Pune`,
-    description: `${project.name} in ${project.locality} by Nyati Group Pune. ${project.configurations} (${project.carpetRange}). ${project.summary}`,
+    title: serTitle,
+    description: serDescription,
     keywords: projectKeywords,
     canonicalUrl: url,
     ogImage: `${SITE_ORIGIN}${project.heroImage}`,
