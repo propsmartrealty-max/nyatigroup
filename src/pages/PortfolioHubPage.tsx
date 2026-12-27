@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { PROJECTS, type ProjectEntity, type ProjectSector } from '../data/portfolioData';
+import { MICRO_MARKET_PAGES } from '../seo/entitySchema';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 
 interface PortfolioHubPageProps {
@@ -7,7 +8,9 @@ interface PortfolioHubPageProps {
   initialZone?: ProjectEntity['zone'];
   initialSector?: ProjectSector;
   initialStatus?: ProjectEntity['status'];
-  bhkFilter?: '2' | '3' | '4';
+  bhkFilter?: '2' | '3' | '4' | '5.5';
+  localityFilter?: string;
+  statusFilter?: 'OngoingOrLaunch' | 'Completed';
   customHeading?: string;
   customDescription?: string;
   luxuryOnly?: boolean;
@@ -35,6 +38,8 @@ export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({
   initialSector,
   initialStatus,
   bhkFilter,
+  localityFilter,
+  statusFilter,
   customHeading,
   customDescription,
   luxuryOnly,
@@ -51,6 +56,9 @@ export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({
     (p) =>
       (!luxuryOnly || LUXURY_SLUGS.has(p.slug)) &&
       (!initialStatus || p.status === initialStatus) &&
+      (!statusFilter ||
+        (statusFilter === 'Completed' ? p.status === 'Completed' : p.status !== 'Completed')) &&
+      (!localityFilter || p.locality.toLowerCase().includes(localityFilter.toLowerCase())) &&
       (!bhkFilter || p.configurations.includes(bhkFilter)) &&
       (sector === 'All' || p.sector === sector) &&
       (zone === 'All' || p.zone === zone),
@@ -183,6 +191,34 @@ export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({
             );
           })}
         </div>
+
+        {/* Crawlable Pune Micro-Market & Locality Directory */}
+        <section className="mt-16 pt-10 border-t border-black/10">
+          <span className="block text-[11px] font-mono uppercase tracking-[0.2em] text-[#6b4f31] mb-2">
+            Explore Nyati Group Across Every Pune Micro-Market
+          </span>
+          <h2 className="text-xl sm:text-2xl font-bold uppercase text-[#004b85] mb-5">
+            Pune Locality, BHK &amp; Possession Hubs
+          </h2>
+          <div className="flex flex-wrap gap-2.5">
+            {MICRO_MARKET_PAGES.map((m) => {
+              const href = `/pune/${m.slug}/`;
+              return (
+                <a
+                  key={m.slug}
+                  href={href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(href);
+                  }}
+                  className="px-3.5 py-2 text-xs font-semibold bg-[#f3f4f7] text-[#004b85] border border-[#bd9c77]/35 hover:bg-[#004b85] hover:text-white transition-colors"
+                >
+                  {m.h1.split('—')[0].trim()}
+                </a>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </div>
   );

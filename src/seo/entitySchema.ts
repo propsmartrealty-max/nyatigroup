@@ -52,7 +52,9 @@ export interface MicroMarketPageDef {
   h1: string;
   description: string;
   zoneFilter?: ProjectEntity['zone'];
-  bhkFilter?: '2' | '3' | '4';
+  bhkFilter?: '2' | '3' | '4' | '5.5';
+  localityFilter?: string;
+  statusFilter?: 'OngoingOrLaunch' | 'Completed';
   luxuryOnly?: boolean;
 }
 
@@ -120,6 +122,142 @@ export const MICRO_MARKET_PAGES: MicroMarketPageDef[] = [
     description:
       'Discover exclusive 4 BHK & 4.5–5.5 BHK luxury residences in Pune by Nyati Group across Tathawade, Bavdhan, Sadashiv Peth, Kalyani Nagar, Sahakar Nagar, and Lulla Nagar.',
     bhkFilter: '4',
+  },
+  {
+    slug: '5-bhk-sky-residences-pune',
+    title: '5 & 5.5 BHK Sky Residences in Pune | Nyati Elenor Lulla Nagar',
+    h1: 'Ultra-Luxury 5 & 5.5 BHK Sky Residences in Pune',
+    description:
+      'Explore palatial 5 & 5.5 BHK sky residences by Nyati Group at Nyati Elenor in Lulla Nagar, South Pune with private decks and MahaRERA P52100078873.',
+    bhkFilter: '5.5',
+  },
+  {
+    slug: 'ready-possession-flats-pune',
+    title: 'Ready Possession Flats in Pune | Nyati Group Completed Projects',
+    h1: 'Ready Possession & OC-Ready Nyati Group Homes in Pune',
+    description:
+      'Explore 17 completed, OC-ready Nyati Group residential communities across Undri (Nyati County), Kharadi, Hadapsar, and Vishrantwadi with 0% GST.',
+    statusFilter: 'Completed',
+  },
+  {
+    slug: 'under-construction-projects-pune',
+    title: 'New Launch & Ongoing Nyati Group Projects in Pune (2026)',
+    h1: 'New Launch & Ongoing MahaRERA Projects by Nyati Group Pune',
+    description:
+      'Compare all ongoing & new-launch Nyati Group Pune projects across Tathawade, Baner, Bavdhan, Dhanori, Undri, Sadashiv Peth, Kalyani Nagar, Sahakar Nagar & Kharadi.',
+    statusFilter: 'OngoingOrLaunch',
+  },
+  {
+    slug: 'tathawade-projects',
+    title: 'Nyati Group Tathawade Projects | Codename EQI 2–4 BHK Flats',
+    h1: 'Nyati Group Projects in Tathawade, West Pune',
+    description:
+      'Explore Nyati Codename EQI in Tathawade, Pune: 6.4 acres, 7 high-rise towers, 2, 3, 3.5 & 4 BHK residences (780–1,689+ sq. ft.), 8 mins from Hinjawadi IT Park.',
+    localityFilter: 'Tathawade',
+  },
+  {
+    slug: 'baner-projects',
+    title: 'Nyati Group Baner Projects | Emerald 2–3 BHK & Emporius Retail',
+    h1: 'Nyati Group Residential & Commercial Projects in Baner, Pune',
+    description:
+      'Explore Nyati Emerald (15 acres, 2 & 3 BHK, 838–1,213 sq. ft.) and Nyati Emporius commercial showrooms & offices in Baner near Balewadi High Street.',
+    localityFilter: 'Baner',
+  },
+  {
+    slug: 'bavdhan-projects',
+    title: 'Nyati Group Bavdhan Projects | Equinox 2, 3 & 4 BHK Homes',
+    h1: 'Nyati Group Residences in Bavdhan, West Pune',
+    description:
+      'Discover Nyati Equinox in Bavdhan, Pune: 14 acres, 10 hillside towers, 2, 3 & 4 BHK residences near Chandni Chowk with MahaRERA P52100047984.',
+    localityFilter: 'Bavdhan',
+  },
+  {
+    slug: 'dhanori-projects',
+    title: 'Nyati Group Dhanori Projects | Nyati Era 2 & 3 BHK Flats',
+    h1: 'Nyati Group Homes in Dhanori, East Pune',
+    description:
+      'Explore Nyati Era in Dhanori, Pune: 2 & 3 BHK residences near Pune International Airport, Viman Nagar, and Kharadi IT corridors.',
+    localityFilter: 'Dhanori',
+  },
+  {
+    slug: 'kharadi-projects',
+    title: 'Nyati Group Kharadi Projects | Elysia, Empire & Enthral IT',
+    h1: 'Nyati Group Residential & Commercial Projects in Kharadi, Pune',
+    description:
+      'Explore Nyati Enthral (Grade-A IT offices & retail), Nyati Elysia, and Nyati Empire near EON IT Park & World Trade Center in Kharadi, East Pune.',
+    localityFilter: 'Kharadi',
+  },
+  {
+    slug: 'kalyani-nagar-projects',
+    title: 'Nyati Group Kalyani Nagar | Evoque 3–4 Bed & Tech Park',
+    h1: 'Nyati Group Luxury & IT Projects in Kalyani Nagar, Pune',
+    description:
+      'Discover Nyati Evoque (3 & 4 Bed bespoke luxury residences) and Nyati Tech Park IT offices in Kalyani Nagar near Koregaon Park, Pune.',
+    localityFilter: 'Kalyani Nagar',
+  },
+  {
+    slug: 'viman-nagar-projects',
+    title: 'Nyati Group Viman Nagar | Nyati Empress Commercial Suites',
+    h1: 'Nyati Group Commercial Suites in Viman Nagar, Pune',
+    description:
+      'Explore Nyati Empress in Viman Nagar, East Pune—boutique corporate offices and high-street retail suites 5 minutes from Pune Airport.',
+    localityFilter: 'Viman Nagar',
+  },
+  {
+    slug: 'yerwada-projects',
+    title: 'Nyati Group Yerwada | Nyati Tiara Offices on Nagar Road',
+    h1: 'Nyati Group Commercial Landmarks in Yerwada, Pune',
+    description:
+      'Explore Nyati Tiara on Nagar Road, Yerwada, Pune—Grade-A commercial office floors and showroom spaces near Kalyani Nagar and Koregaon Park.',
+    localityFilter: 'Yerwada',
+  },
+  {
+    slug: 'undri-nyati-county-projects',
+    title: 'Nyati County Undri Projects | Esteban, Exuberance & 12 Phases',
+    h1: 'Nyati County Undri — Ongoing & Completed Pune Communities',
+    description:
+      'Browse all 14 Nyati Group projects in Undri, South Pune: ongoing Nyati Esteban II & III and Exuberance plus completed Elite, Ebony, Epitome, Erica & Ethos.',
+    localityFilter: 'Undri',
+  },
+  {
+    slug: 'lulla-nagar-projects',
+    title: 'Nyati Group Lulla Nagar | Nyati Elenor 3.5–5.5 BHK Sky Homes',
+    h1: 'Nyati Group Ultra-Luxury Residences in Lulla Nagar, Pune',
+    description:
+      'Explore Nyati Elenor in Lulla Nagar, South Pune—ultra-luxury 3.5 to 5.5 BHK sky residences across 2.5 acres (MahaRERA P52100078873).',
+    localityFilter: 'Lulla Nagar',
+  },
+  {
+    slug: 'sadashiv-peth-projects',
+    title: 'Nyati Group Sadashiv Peth | Nyati Evania 2, 3 & 4 Bed Homes',
+    h1: 'Nyati Group Luxury Residences in Sadashiv Peth, Central Pune',
+    description:
+      'Discover Nyati Evania in Sadashiv Peth, Central Pune—2, 3 & 4 Bed luxury apartments with modern amenities in Pune’s heritage core.',
+    localityFilter: 'Sadashiv Peth',
+  },
+  {
+    slug: 'sahakar-nagar-projects',
+    title: 'Nyati Group Sahakar Nagar | Nyati Emblem 4 BHK Sanctuary Homes',
+    h1: 'Nyati Group 4 BHK Sanctuary Homes in Sahakar Nagar, Pune',
+    description:
+      'Explore Nyati Emblem in Sahakar Nagar near Parvati Hill, Pune—exclusive 4 BHK sanctuary residences (MahaRERA P52100076789).',
+    localityFilter: 'Sahakar Nagar',
+  },
+  {
+    slug: 'hadapsar-projects',
+    title: 'Nyati Group Hadapsar | Nyati Evolve 2 & 3 BHK Residences',
+    h1: 'Nyati Group Residential Communities in Hadapsar, East Pune',
+    description:
+      'Explore Nyati Evolve in Hadapsar near Magarpatta City & SP Infocity—completed 2 & 3 BHK apartments for resale and rental in East Pune.',
+    localityFilter: 'Hadapsar',
+  },
+  {
+    slug: 'vishrantwadi-projects',
+    title: 'Nyati Group Vishrantwadi | Nyati Environ 2 & 3 BHK Homes',
+    h1: 'Nyati Group Residences in Vishrantwadi, East Pune',
+    description:
+      'Explore Nyati Environ in Vishrantwadi, Pune—completed 2 & 3 BHK residential apartments minutes from Pune Airport and Viman Nagar.',
+    localityFilter: 'Vishrantwadi',
   },
 ];
 
@@ -260,6 +398,12 @@ export function getMicroMarketSeo(market: MicroMarketPageDef): PageSeo {
   const matching = PROJECTS.filter((p) =>
     market.luxuryOnly
       ? LUXURY_SLUGS.has(p.slug)
+      : market.localityFilter
+      ? p.locality.toLowerCase().includes(market.localityFilter.toLowerCase())
+      : market.statusFilter === 'Completed'
+      ? p.status === 'Completed'
+      : market.statusFilter === 'OngoingOrLaunch'
+      ? p.status !== 'Completed'
       : market.bhkFilter
       ? p.configurations.includes(market.bhkFilter)
       : p.zone === market.zoneFilter,

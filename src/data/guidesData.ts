@@ -703,16 +703,204 @@ const CURATED_GUIDES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'tathawade-pune-real-estate-price-trends-2026',
+    title: 'Tathawade Pune Real Estate Price Trends & Appreciation (2026)',
+    category: 'Micro-Market Analysis',
+    readTime: '6 min read',
+    publishedAt: '2026-12-27',
+    excerpt:
+      'Analyze Tathawade residential growth, Hinjawadi IT commuter demand, NH-48 connectivity, and why Nyati Codename EQI leads West Pune new launches in 2026.',
+    heroImage: '/images/hero-architecture.jpg',
+    relatedProjects: ['nyati-codename-eqi-tathawade', 'nyati-emerald-baner', 'nyati-equinox-bavdhan'],
+    sections: [
+      {
+        heading: 'Why Tathawade Outperforms Neighboring West Pune Pockets',
+        body: 'Positioned 8 minutes from Hinjawadi Phase 1–3 and 4 minutes from NH-48, Tathawade offers newer 6+ acre master-planned gated communities with significantly better carpet-to-price efficiency than saturated Baner or Wakad pockets.',
+      },
+      {
+        heading: 'Nyati Codename EQI Tathawade: 2, 3, 3.5 & 4 BHK Benchmark',
+        body: 'Spanning 6.4 acres with 7 high-rise towers and a 2,00,000+ sq. ft. vehicle-free sky podium, Nyati Codename EQI sets the flagship benchmark for family upgraders and IT professionals in Tathawade.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What makes Tathawade a high-appreciation micro-market in Pune?',
+        answer: 'Direct Hinjawadi IT Park proximity, Aundh–Ravet BRTS, NH-48 access, and established schools/hospitals drive strong end-user and rental demand.',
+      },
+    ],
+  },
+  {
+    slug: 'baner-balewadi-pune-real-estate-investment-guide',
+    title: 'Baner & Balewadi High Street Real Estate Guide (2026)',
+    category: 'Micro-Market Analysis',
+    readTime: '6 min read',
+    publishedAt: '2026-12-27',
+    excerpt:
+      'Complete West Pune investment guide to Baner & Balewadi—covering Metro Line 3, Nyati Emerald 2 & 3 BHK homes, and Nyati Emporius commercial retail.',
+    heroImage: '/images/nyati/nyati-emerald-baner/gallery-01.jpg',
+    relatedProjects: ['nyati-emerald-baner', 'nyati-emporius-baner', 'nyati-codename-eqi-tathawade'],
+    sections: [
+      {
+        heading: 'Baner’s Dual Residential & Commercial Appeal',
+        body: 'Baner combines proximity to Balewadi High Street, Metro Line 3 stations, and West Pune’s IT belt. Large-parcel communities like Nyati Emerald (15 acres, 14 towers) and commercial anchors like Nyati Emporius give buyers both lifestyle and capital resilience.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which Nyati Group projects are located in Baner, Pune?',
+        answer: 'Nyati Emerald (2 & 3 BHK residential township) and Nyati Emporius (commercial retail & offices) are located in Baner, West Pune.',
+      },
+    ],
+  },
+  {
+    slug: 'kharadi-eon-it-park-residential-commercial-guide',
+    title: 'Kharadi & EON IT Park Real Estate Guide: Elysia, Empire & Enthral',
+    category: 'Micro-Market Analysis',
+    readTime: '6 min read',
+    publishedAt: '2026-12-27',
+    excerpt:
+      'Explore East Pune’s premier IT & residential hub in Kharadi—covering Nyati Enthral Grade-A offices and ready residential communities Nyati Elysia & Nyati Empire.',
+    heroImage: '/images/clubhouse-lounge.jpg',
+    relatedProjects: ['nyati-enthral-kharadi', 'nyati-elysia-kharadi', 'nyati-empire-kharadi'],
+    sections: [
+      {
+        heading: 'Walk-to-Work Advantage Near EON IT Park & WTC Kharadi',
+        body: 'Kharadi anchors East Pune’s corporate leasing demand. Nyati Enthral delivers Grade-A office suites and retail, while Nyati Elysia and Nyati Empire provide established 2 & 3 BHK residential communities nearby.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which Nyati commercial and residential projects are in Kharadi?',
+        answer: 'Nyati Enthral (ongoing Grade-A IT offices & retail), Nyati Elysia (completed 2 & 3 BHK), and Nyati Empire (completed 2 & 3 BHK) are in Kharadi, Pune.',
+      },
+    ],
+  },
+  {
+    slug: 'undri-nibm-nyati-county-resale-rental-yield-guide',
+    title: 'Undri & NIBM Road Real Estate Guide: 14 Nyati County Communities',
+    category: 'Buyer Guide',
+    readTime: '7 min read',
+    publishedAt: '2026-12-27',
+    excerpt:
+      'Complete buyer & resale guide to Nyati County in Undri, South Pune—covering ongoing Esteban II & III and Exuberance plus 12 completed Nyati societies.',
+    heroImage: '/images/nyati/nyati-esteban-undri/gallery-01.jpg',
+    relatedProjects: ['nyati-esteban-undri', 'nyati-exuberance-undri', 'nyati-elite-undri'],
+    sections: [
+      {
+        heading: 'South Pune’s Most Established Township Ecosystem',
+        body: 'With 14 distinct Nyati developments in Undri—spanning new phases (Esteban II & III, Exuberance) and delivered landmarks (Elite, Ebony, Epitome, Erica, Ethos, Ambience, Chesterfield, Enclave, Estate, Eternity, Exotica, Grandeur)—Nyati County offers unmatched community depth in South Pune.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many Nyati Group projects are in Undri, Pune?',
+        answer: 'There are 14 Nyati Group residential communities in Undri, including ongoing Esteban II & III and Exuberance plus 12 completed phases.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-group-maharera-complete-registry-2026',
+    title: 'Nyati Group Pune MahaRERA Complete Registry & Verification Artifact',
+    category: 'MahaRERA & Legal',
+    readTime: '6 min read',
+    publishedAt: '2026-12-27',
+    excerpt:
+      'Verified 2026 MahaRERA registration reference for Nyati Group Pune ongoing and luxury projects—Emerald, Equinox, Era, Esteban, Evania, Evoque, Emblem & Elenor.',
+    heroImage: '/images/podium-amenities.jpg',
+    relatedProjects: [
+      'nyati-emerald-baner',
+      'nyati-equinox-bavdhan',
+      'nyati-era-dhanori',
+      'nyati-esteban-undri',
+      'nyati-evania-sadashiv-peth',
+      'nyati-evoque-kalyani-nagar',
+      'nyati-emblem-sahakar-nagar',
+      'nyati-elenor-lulla-nagar',
+    ],
+    sections: [
+      {
+        heading: 'Verified Phase-Wise MahaRERA Numbers Across Pune',
+        body: 'Buyers can verify every ongoing phase on maharera.maharashtra.gov.in: Nyati Emerald Baner (P52100055066, P52100054857, P52100051235), Nyati Equinox Bavdhan (P52100047984, P52100054912), Nyati Era Dhanori (P52100032682, P52100035037, P52100047727), Nyati Esteban Undri (P52100053440), Nyati Evania Sadashiv Peth (P52100078605), Nyati Evoque Kalyani Nagar (P52100056152), Nyati Emblem Sahakar Nagar (P52100076789), and Nyati Elenor Lulla Nagar (P52100078873).',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Where should Pune buyers verify Nyati Group MahaRERA certificates?',
+        answer: 'Always verify phase-wise RERA numbers directly on the official Maharashtra RERA portal at maharera.maharashtra.gov.in.',
+      },
+    ],
+  },
+  {
+    slug: 'nyati-group-pune-floor-plans-carpet-area-master-index',
+    title: 'Nyati Group Pune Floor Plans & Carpet Area Master Index (2–5.5 BHK)',
+    category: 'Buyer Guide',
+    readTime: '6 min read',
+    publishedAt: '2026-12-27',
+    excerpt:
+      'Compare RERA carpet areas and unit plans across all 31 Nyati Group Pune projects—from 701 sq. ft. 2 BHKs to 1,689+ sq. ft. 4 BHKs and 5.5 BHK sky residences.',
+    heroImage: '/images/luxury-interior.jpg',
+    relatedProjects: ['nyati-codename-eqi-tathawade', 'nyati-emerald-baner', 'nyati-elenor-lulla-nagar'],
+    sections: [
+      {
+        heading: 'Configuration & Carpet Area Spectrum Across Pune',
+        body: 'Nyati Group covers every family stage in Pune: compact 2 BHKs (701–877 sq. ft. at Exuberance Undri & Codename EQI Tathawade), spacious 2 & 3 BHKs (838–1,213 sq. ft. at Emerald Baner & Esteban Undri), luxury 3.5 & 4 BHKs (up to 1,689+ sq. ft. at Codename EQI & Emblem Sahakar Nagar), and 3.5–5.5 BHK sky residences at Nyati Elenor Lulla Nagar.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which Nyati Pune project offers the widest range of 2 to 4 BHK layouts?',
+        answer: 'Nyati Codename EQI in Tathawade offers 2 BHK (Smart), 3 BHK (Elegant & Regal), 3.5 BHK (Majestic), and 4 BHK (Royal & Luxe) residences.',
+      },
+    ],
+  },
+  {
+    slug: 'pune-home-loan-emi-eligibility-guide-2026',
+    title: 'Pune Home Loan EMI, Down Payment & Stamp Duty Planning Guide (2026)',
+    category: 'Buyer Guide',
+    readTime: '5 min read',
+    publishedAt: '2026-12-27',
+    excerpt:
+      'Plan your Pune apartment budget with 2026 home loan LTV ratios, 7% vs 6% women stamp duty math, and interactive EMI calculation for Nyati Group homes.',
+    heroImage: '/images/hero-architecture.jpg',
+    relatedProjects: ['nyati-codename-eqi-tathawade', 'nyati-emerald-baner', 'nyati-esteban-undri'],
+    sections: [
+      {
+        heading: 'Structuring Down Payment, Stamp Duty & Monthly EMI in Pune',
+        body: 'Most banks finance 75%–80% of agreement value on MahaRERA-registered Pune projects, while stamp duty (7% standard / 6% women), ₹30,000 registration, and GST (5% under-construction / 0% OC-ready) are paid out of pocket. Use our interactive Pune EMI & Stamp Duty Calculator at /calculators/ for exact monthly figures.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I calculate exact Pune stamp duty and EMI for Nyati projects?',
+        answer: 'Yes, visit /calculators/ on nyatigroup.in to compute monthly EMI, 7% vs 6% women stamp duty, and GST side-by-side.',
+      },
+    ],
+  },
+  {
+    slug: 'sadashiv-peth-sahakar-nagar-central-pune-redevelopment',
+    title: 'Central Pune Luxury Redevelopment: Sadashiv Peth & Sahakar Nagar',
+    category: 'Luxury Living',
+    readTime: '5 min read',
+    publishedAt: '2026-12-27',
+    excerpt:
+      'Why heritage Central Pune families choose Nyati Evania (Sadashiv Peth) and Nyati Emblem (Sahakar Nagar) for modern gated luxury with basement parking.',
+    heroImage: '/images/luxury-interior.jpg',
+    relatedProjects: ['nyati-evania-sadashiv-peth', 'nyati-emblem-sahakar-nagar'],
+    sections: [
+      {
+        heading: 'Modern High-Rise Comfort in Pune’s Cultural Core',
+        body: 'Nyati Evania in Sadashiv Peth (2, 3 & 4 Bed) and Nyati Emblem in Sahakar Nagar (4 BHK sanctuary homes) deliver modern RCC engineering, high-speed elevators, and organized parking in Central Pune’s most sought-after heritage neighborhoods.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What are the MahaRERA numbers for Nyati Evania and Nyati Emblem?',
+        answer: 'Nyati Evania (Sadashiv Peth) is P52100078605 and Nyati Emblem (Sahakar Nagar) is P52100076789.',
+      },
+    ],
+  },
 ];
-
-const COVERED_SOLO_PREFIXES = new Set([
-  'nyati-codename-eqi-tathawade',
-  'nyati-emerald-baner',
-  'nyati-equinox-bavdhan',
-  'nyati-era-dhanori',
-  'nyati-evania-sadashiv-peth',
-  'nyati-evoque-kalyani-nagar',
-]);
 
 function buildProjectArticle(p: ProjectEntity): GuideArticle {
   const category: GuideArticle['category'] =
@@ -729,31 +917,40 @@ function buildProjectArticle(p: ProjectEntity): GuideArticle {
     p.reraNumbers && p.reraNumbers.length > 0
       ? `MahaRERA registration(s) ${p.reraNumbers.join(', ')} verifiable on maharera.maharashtra.gov.in.`
       : `Delivered by Nyati Group (Est. 1997) with established Pune society governance and clear title documentation.`;
+  const shortLoc = p.locality.split(',')[0].trim();
 
   return {
     slug: `${p.slug}-research-dossier`,
-    title: `${p.name} ${p.locality.split(',')[0]}: ${p.configurations} Guide & Specs`,
+    title: `${p.name} ${shortLoc} Research Dossier & Specs`,
     category,
-    readTime: '5 min read',
-    publishedAt: '2026-12-24',
-    excerpt: `Complete Pune real estate research dossier for ${p.name} in ${p.locality} (${p.zone})—covering ${p.configurations}, ${p.carpetRange}, connectivity, amenities, and buyer FAQs.`,
+    readTime: '6 min read',
+    publishedAt: '2026-12-27',
+    excerpt: `Complete Pune real estate dossier for ${p.name} in ${p.locality} (${p.zone})—${p.configurations}, ${p.carpetRange}, connectivity, amenities, MahaRERA & FAQs.`,
     heroImage: p.heroImage,
     relatedProjects: [p.slug],
     sections: [
       {
         heading: `${p.name} Overview & ${p.zone} Positioning`,
-        body: `${p.summary} Situated in ${p.locality} (${p.zone}), ${p.name} offers ${p.configurations} spanning ${p.carpetRange} across ${p.landOrScale}. ${reraText}`,
+        body: `${p.summary} Situated at ${p.siteAddress ?? p.locality} in ${p.zone}, ${p.name} is planned across ${p.landOrScale} to serve discerning Pune homebuyers and corporate tenants.`,
       },
       {
-        heading: 'Micro-Market Connectivity & Lifestyle Amenities',
-        body: `Key Pune transit & social landmarks near ${p.name} include ${connectivityText || p.locality}. Residents benefit from curated amenities including ${p.amenities.slice(0, 6).join(', ')}.`,
+        heading: 'Configurations, Carpet Area & Floor Plan Architecture',
+        body: `${p.name} features ${p.configurations} spanning ${p.carpetRange}. Layouts are engineered for natural daylight, cross-ventilation, and high usable carpet efficiency. ${reraText}`,
       },
       {
-        heading: `${p.status === 'Completed' ? 'Resale, Rental & Society Track Record' : 'Investment & End-User Outlook in Pune'}`,
+        heading: 'Pune Micro-Market Connectivity & Social Infrastructure',
+        body: `Key Pune transit and lifestyle landmarks near ${p.name} include ${connectivityText || p.locality}, keeping daily commutes to Pune IT parks, schools, hospitals, and retail hubs effortless.`,
+      },
+      {
+        heading: 'Clubhouse, Podium & Lifestyle Amenities',
+        body: `Residents and occupiers at ${p.name} enjoy curated amenities including ${p.amenities.join(', ')}.`,
+      },
+      {
+        heading: `${p.status === 'Completed' ? 'Resale, Rental Yield & Society Track Record' : '2026 Investment & End-User Outlook in Pune'}`,
         body: `${
           p.status === 'Completed'
-            ? `As a completed Nyati Group community in ${p.locality}, ${p.name} attracts steady Pune end-user resale and corporate rental demand with zero GST on OC-ready transfers.`
-            : `As an active ${p.status.toLowerCase()} development by Nyati Group in ${p.zone}, ${p.name} combines modern high-rise planning with strong long-term Pune residential appreciation.`
+            ? `As a completed Nyati Group development in ${p.locality}, ${p.name} attracts consistent Pune end-user resale and corporate rental demand with 0% GST on OC-ready transfers.`
+            : `As an active ${p.status.toLowerCase()} development by Nyati Group in ${p.zone}, ${p.name} pairs MahaRERA-aligned transparency with strong long-term Pune capital appreciation.`
         }`,
       },
     ],
@@ -764,13 +961,21 @@ function buildProjectArticle(p: ProjectEntity): GuideArticle {
             question: `What configurations are available at ${p.name} in ${p.locality}?`,
             answer: `${p.name} offers ${p.configurations} (${p.carpetRange}) in ${p.locality}, ${p.zone}.`,
           },
+          {
+            question: `What is the current status of ${p.name} Pune?`,
+            answer: `${p.name} is currently classified as ${p.status} in ${p.locality}, ${p.zone}.`,
+          },
+          {
+            question: `How can I schedule a visit or request floor plans for ${p.name}?`,
+            answer: `Visit /projects/${p.slug}/ or connect directly via WhatsApp (+91 72640 00081) for floor plans, site visits, and current availability.`,
+          },
         ],
   };
 }
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   ...CURATED_GUIDES,
-  ...PROJECTS.filter((p) => !COVERED_SOLO_PREFIXES.has(p.slug)).map(buildProjectArticle),
+  ...PROJECTS.map(buildProjectArticle),
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {

@@ -236,6 +236,8 @@ export function App({ initialPath }: AppProps) {
             onNavigate={handleNavigate}
             initialZone={route.market.zoneFilter}
             bhkFilter={route.market.bhkFilter}
+            localityFilter={route.market.localityFilter}
+            statusFilter={route.market.statusFilter}
             customHeading={route.market.h1}
             customDescription={route.market.description}
             luxuryOnly={route.market.luxuryOnly}
