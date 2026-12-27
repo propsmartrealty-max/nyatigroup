@@ -195,11 +195,43 @@ Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /api/
+Allow: /api/portfolio
+Disallow: /api/enquiry
+
+User-agent: GPTBot
+Allow: /
+Allow: /api/portfolio
+Disallow: /api/enquiry
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /api/portfolio
+Disallow: /api/enquiry
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /api/portfolio
+Disallow: /api/enquiry
+
+User-agent: Claude-Web
+Allow: /
+Allow: /api/portfolio
+Disallow: /api/enquiry
+
+User-agent: Anthropic-AI
+Allow: /
+Allow: /api/portfolio
+Disallow: /api/enquiry
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Allow: /api/portfolio
+Disallow: /api/enquiry
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /api/
+Allow: /api/portfolio
+Disallow: /api/enquiry
 
 Host: ${SITE_ORIGIN}
 Sitemap: ${SITE_ORIGIN}/sitemap-index.xml
@@ -292,6 +324,115 @@ ${rssItems}
     '',
   ].join('\n');
   fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf-8');
+
+  // 8. Full AI Knowledge Base (/llms-full.txt) for Gemini, ChatGPT, Claude & Perplexity
+  const llmsFullTxt = [
+    '# Nyati Group Pune — Complete Real Estate Knowledge Base (llms-full.txt)',
+    '',
+    `Official Domain: ${SITE_ORIGIN}`,
+    `Portfolio API: ${SITE_ORIGIN}/api/portfolio`,
+    `AI Property Advisor API: ${SITE_ORIGIN}/api/advisor`,
+    `OpenAPI Spec: ${SITE_ORIGIN}/openapi.json`,
+    '',
+    '## Pune Homebuyer Tax & Regulatory Facts (2026)',
+    '- Maharashtra Stamp Duty in Pune (PMC/PCMC): 7% standard (6% stamp duty + 1% Pune Metro cess), 6% for women homebuyers. Registration fee capped at Rs 30,000 above Rs 30L.',
+    '- GST: 5% on under-construction non-affordable homes; 0% GST on OC-received completed resale homes.',
+    '- MahaRERA Portal: https://maharera.maharashtra.gov.in',
+    '',
+    '## Complete 31-Project Nyati Group Pune Directory',
+    ...projects.map((p) =>
+      [
+        `### ${p.name} (${p.locality})`,
+        `- URL: ${SITE_ORIGIN}/projects/${p.slug}/`,
+        `- Sector: ${p.sector} | Status: ${p.status} | Zone: ${p.zone}`,
+        `- Configurations: ${p.configurations} | Carpet / Scale: ${p.carpetRange} | ${p.landOrScale}`,
+        `- Site Address: ${p.siteAddress ?? p.locality}`,
+        ...(p.reraNumbers?.length ? [`- MahaRERA: ${p.reraNumbers.join(', ')}`] : []),
+        `- Summary: ${p.summary}`,
+        `- Key Amenities: ${p.amenities.join(', ')}`,
+        '',
+      ].join('\n'),
+    ),
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, 'llms-full.txt'), llmsFullTxt, 'utf-8');
+
+  // 9. OpenAPI 3.1.0 Spec (/openapi.json) & ChatGPT / AI Agent Manifest (/.well-known/ai-plugin.json)
+  const openApiSpec = {
+    openapi: '3.1.0',
+    info: {
+      title: 'Nyati Group Pune Real Estate & AI Advisor API',
+      version: '1.0.0',
+      description:
+        'Query all 31 Nyati Group Pune residential, luxury, and commercial projects, MahaRERA registrations, and ask the Gemini-powered Pune Real Estate Advisor.',
+    },
+    servers: [{ url: SITE_ORIGIN }],
+    paths: {
+      '/api/portfolio': {
+        get: {
+          operationId: 'listNyatiPuneProjects',
+          summary: 'Search and filter Nyati Group Pune projects',
+          parameters: [
+            { name: 'zone', in: 'query', schema: { type: 'string' }, description: 'West Pune, East Pune, South Pune, or Central Pune' },
+            { name: 'sector', in: 'query', schema: { type: 'string' }, description: 'Residential or Commercial' },
+            { name: 'status', in: 'query', schema: { type: 'string' }, description: 'New Launch, Ongoing, or Completed' },
+            { name: 'bhk', in: 'query', schema: { type: 'string' }, description: '2, 3, 4, or 5.5' },
+            { name: 'q', in: 'query', schema: { type: 'string' }, description: 'Search locality or project name' },
+          ],
+          responses: { '200': { description: 'JSON list of matching Nyati Group Pune projects' } },
+        },
+      },
+      '/api/advisor': {
+        post: {
+          operationId: 'askNyatiPuneAdvisor',
+          summary: 'Ask the Gemini-powered Nyati Group Pune Real Estate Advisor',
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  required: ['question'],
+                  properties: {
+                    question: { type: 'string' },
+                    projectSlug: { type: 'string' },
+                  },
+                },
+              },
+            },
+          },
+          responses: { '200': { description: 'Grounded answer and matching Nyati Group Pune projects' } },
+        },
+      },
+    },
+  };
+  fs.writeFileSync(path.join(distDir, 'openapi.json'), JSON.stringify(openApiSpec, null, 2), 'utf-8');
+
+  fs.mkdirSync(path.join(distDir, '.well-known'), { recursive: true });
+  const aiPlugin = {
+    schema_version: 'v1',
+    name_for_human: 'Nyati Group Pune Property Advisor',
+    name_for_model: 'nyati_group_pune',
+    description_for_human: 'Explore all 31 Nyati Group Pune residential, luxury, and commercial projects with MahaRERA details and floor plans.',
+    description_for_model:
+      'Query Nyati Group Pune real estate projects (Tathawade Codename EQI, Baner Emerald, Bavdhan Equinox, Dhanori Era, Undri Esteban & Exuberance, Sadashiv Peth Evania, Kalyani Nagar Evoque, Sahakar Nagar Emblem, Lulla Nagar Elenor, Kharadi Enthral) and Pune Stamp Duty/GST rules.',
+    auth: { type: 'none' },
+    api: { type: 'openapi', url: `${SITE_ORIGIN}/openapi.json` },
+    logo_url: `${SITE_ORIGIN}/images/logo/logo.png`,
+    contact_email: 'sales.estateup@gmail.com',
+    legal_info_url: `${SITE_ORIGIN}/disclaimer/`,
+  };
+  fs.writeFileSync(
+    path.join(distDir, '.well-known', 'ai-plugin.json'),
+    JSON.stringify(aiPlugin, null, 2),
+    'utf-8',
+  );
+
+  // 10. IndexNow Verification Key File (Bing, ChatGPT Search, Perplexity)
+  fs.writeFileSync(
+    path.join(distDir, 'nyati-pune-indexnow-2026.txt'),
+    'nyati-pune-indexnow-2026',
+    'utf-8',
+  );
 
   // Clean temporary SSR bundle
   fs.rmSync(serverDir, { recursive: true, force: true });

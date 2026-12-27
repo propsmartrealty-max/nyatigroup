@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ShieldCheck, X } from 'lucide-react';
+import { CheckCircle2, Send, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { RESIDENCES } from '../data/projectData';
 
 interface ConciergeModalProps {
@@ -21,6 +21,10 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
   const [config, setConfig] = useState(defaultBhk ?? RESIDENCES[1].bhk);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [mode, setMode] = useState<'enquiry' | 'advisor'>('enquiry');
+  const [aiQuery, setAiQuery] = useState('');
+  const [aiAnswer, setAiAnswer] = useState('');
+  const [aiLoading, setAiLoading] = useState(false);
 
   React.useEffect(() => {
     if (defaultBhk) {
@@ -59,7 +63,29 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
     setName('');
     setPhone('');
     setEmail('');
+    setAiQuery('');
+    setAiAnswer('');
+    setMode('enquiry');
     onClose();
+  };
+
+  const handleAskAdvisor = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (aiQuery.trim().length < 3) return;
+    setAiLoading(true);
+    try {
+      const res = await fetch('/api/advisor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: aiQuery.trim() }),
+      });
+      const data = (await res.json()) as { answer?: string };
+      setAiAnswer(data.answer ?? 'Unable to fetch response right now. Please try again.');
+    } catch {
+      setAiAnswer('Network unavailable. Please reach our desk on WhatsApp +91 72640 00081.');
+    } finally {
+      setAiLoading(false);
+    }
   };
 
   return (
@@ -80,16 +106,83 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
 
         {!submitted ? (
           <>
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#bd9c77]">
-              Nyati Group Relationship Desk
-            </span>
-            <h3 className="text-2xl font-semibold text-[#004b85] uppercase mt-1 mb-2">{intent}</h3>
-            <p className="text-xs sm:text-sm text-[#585858] mb-6">
-              Register for priority pre-launch allocation, tower-wise floor plans, and a private
-              site preview.
-            </p>
+            <div className="flex gap-2 mb-5 pr-8">
+              <button
+                type="button"
+                onClick={() => setMode('enquiry')}
+                className={`px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
+                  mode === 'enquiry'
+                    ? 'bg-[#004b85] text-white border-[#004b85]'
+                    : 'bg-[#f3f4f7] text-[#242424] border-black/10'
+                }`}
+              >
+                Priority Enquiry
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('advisor')}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
+                  mode === 'advisor'
+                    ? 'bg-[#004b85] text-white border-[#004b85]'
+                    : 'bg-[#f3f4f7] text-[#242424] border-black/10'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>AI Property Advisor</span>
+              </button>
+            </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            {mode === 'advisor' ? (
+              <div className="space-y-4">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#6b4f31]">
+                    Gemini-Powered Pune Property Intelligence
+                  </span>
+                  <h3 className="text-xl font-semibold text-[#004b85] uppercase mt-1">
+                    Ask About Any Nyati Pune Project
+                  </h3>
+                </div>
+                <form onSubmit={handleAskAdvisor} className="flex gap-2">
+                  <input
+                    type="text"
+                    required
+                    value={aiQuery}
+                    onChange={(e) => setAiQuery(e.target.value)}
+                    placeholder="e.g., 3 BHK carpet area in Tathawade or Baner RERA..."
+                    className="flex-1 px-3.5 py-3 bg-[#f3f4f7] text-sm text-[#242424] outline-none focus:ring-1 focus:ring-[#004b85]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={aiLoading}
+                    aria-label="Ask AI Advisor"
+                    className="px-4 py-3 bg-[#004b85] hover:bg-[#bd9c77] text-white hover:text-[#131313] transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    <Send className="w-4 h-4" />
+                  </button>
+                </form>
+                {aiLoading && (
+                  <p className="text-xs font-mono text-[#6b4f31]">
+                    Analyzing Nyati Group Pune portfolio...
+                  </p>
+                )}
+                {aiAnswer && (
+                  <div className="p-4 bg-[#f3f4f7] border-l-2 border-[#004b85] text-xs sm:text-sm text-[#242424] whitespace-pre-line leading-relaxed max-h-60 overflow-y-auto">
+                    {aiAnswer}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#6b4f31]">
+                  Nyati Group Relationship Desk
+                </span>
+                <h3 className="text-2xl font-semibold text-[#004b85] uppercase mt-1 mb-2">{intent}</h3>
+                <p className="text-xs sm:text-sm text-[#585858] mb-6">
+                  Register for priority pre-launch allocation, tower-wise floor plans, and a private
+                  site preview.
+                </p>
+
+                <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <input
                   type="text"
@@ -154,6 +247,8 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                 <span>Direct developer relationship desk.</span>
               </p>
             </form>
+              </>
+            )}
           </>
         ) : (
           <div className="text-center py-6 space-y-4">
