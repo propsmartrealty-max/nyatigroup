@@ -818,6 +818,18 @@ export function getLegalSeo(kind: 'privacy' | 'disclaimer'): PageSeo {
           inLanguage: 'en-IN',
           isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: isPrivacy ? 'Privacy Policy' : 'Disclaimer & MahaRERA Compliance',
+              item: url,
+            },
+          ],
+        },
       ],
     },
   };
@@ -1056,9 +1068,19 @@ function fitSeoText(text: string, maxLen: number): string {
 export function renderSeoHeadTags(seo: PageSeo): string {
   const fittedTitle = fitSeoText(seo.title, 62);
   const fittedDesc = fitSeoText(seo.description, 158);
+  const cappedKeywords = Array.from(
+    new Set(
+      seo.keywords
+        .split(',')
+        .map((k) => k.trim())
+        .filter(Boolean),
+    ),
+  )
+    .slice(0, 12)
+    .join(', ');
   const escapedTitle = fittedTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const escapedDesc = fittedDesc.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const escapedKeywords = seo.keywords.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const escapedKeywords = cappedKeywords.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const escapedPlace = seo.geoPlace.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   return [
     `<title>${escapedTitle}</title>`,
@@ -1072,6 +1094,8 @@ export function renderSeoHeadTags(seo: PageSeo): string {
     `<meta name="geo.position" content="${seo.geoLat};${seo.geoLng}" />`,
     `<meta name="ICBM" content="${seo.geoLat}, ${seo.geoLng}" />`,
     `<link rel="canonical" href="${seo.canonicalUrl}" />`,
+    `<link rel="alternate" hreflang="en-IN" href="${seo.canonicalUrl}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${seo.canonicalUrl}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Nyati Group" />`,
     `<meta property="og:locale" content="en_IN" />`,
