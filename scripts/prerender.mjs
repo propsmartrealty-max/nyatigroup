@@ -56,6 +56,7 @@ async function prerender() {
 
   // 1. Primary Google-standard sitemap.xml with image:image extensions
   const sitemapUrls = [];
+  const projectOnlyUrls = [];
   const imageOnlyUrls = [];
 
   for (const route of routes) {
@@ -100,12 +101,22 @@ async function prerender() {
         .join('');
     }
 
-    sitemapUrls.push(`  <url>
+    const entryXml = `  <url>
     <loc>${SITE_ORIGIN}${route}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${priority}</priority>${imageTags}
+  </url>`;
+    sitemapUrls.push(entryXml);
+
+    if (project) {
+      projectOnlyUrls.push(`  <url>
+    <loc>${SITE_ORIGIN}${route}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${route.includes('nyati-codename-eqi-tathawade') ? '1.0' : '0.95'}</priority>${imageTags}
   </url>`);
+    }
 
     if (imageTags) {
       imageOnlyUrls.push(`  <url>
@@ -131,11 +142,24 @@ ${imageOnlyUrls.join('\n')}
 `;
   fs.writeFileSync(path.join(distDir, 'image-sitemap.xml'), imageSitemapXml, 'utf-8');
 
+  // 2b. Dedicated Standalone Project Entities Sitemap (All 31 Nyati Projects)
+  const projectsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${projectOnlyUrls.join('\n')}
+</urlset>
+`;
+  fs.writeFileSync(path.join(distDir, 'projects-sitemap.xml'), projectsSitemapXml, 'utf-8');
+
   // 3. Google Sitemap Index
   const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>${SITE_ORIGIN}/sitemap.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${SITE_ORIGIN}/projects-sitemap.xml</loc>
     <lastmod>${today}</lastmod>
   </sitemap>
   <sitemap>
@@ -236,6 +260,7 @@ Disallow: /api/enquiry
 Host: ${SITE_ORIGIN}
 Sitemap: ${SITE_ORIGIN}/sitemap-index.xml
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
+Sitemap: ${SITE_ORIGIN}/projects-sitemap.xml
 Sitemap: ${SITE_ORIGIN}/image-sitemap.xml
 `;
   fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');

@@ -896,13 +896,37 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
       '@graph': [
         ORGANIZATION_SCHEMA,
         {
+          '@type': 'WebPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: serTitle,
+          description: serDescription,
+          inLanguage: 'en-IN',
+          dateModified: BUILD_TIMESTAMP,
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+          primaryImageOfPage: {
+            '@type': 'ImageObject',
+            url: `${SITE_ORIGIN}${project.heroImage}`,
+          },
+          mainEntity: { '@id': entityId },
+        },
+        {
           '@type': [project.schemaType, 'Product'],
           '@id': entityId,
-          mainEntityOfPage: url,
+          mainEntityOfPage: { '@id': `${url}#webpage` },
           inLanguage: 'en-IN',
           name: project.name,
           alternateName: `${project.name} ${project.locality}`,
           sku: project.slug,
+          ...(project.reraNumbers?.length
+            ? {
+                identifier: project.reraNumbers.map((r) => ({
+                  '@type': 'PropertyValue',
+                  propertyID: 'MahaRERA',
+                  value: r,
+                })),
+              }
+            : {}),
           category: `${project.sector} Real Estate — ${project.zone}`,
           keywords: projectKeywords,
           description: project.summary,
