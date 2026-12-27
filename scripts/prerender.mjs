@@ -44,6 +44,13 @@ async function prerender() {
       headTags,
     );
     html = html.replace('<!--APP_HTML-->', appHtml);
+    html = html.replace(/<img\b([^>]*?)(\/?)>/gi, (match, attrs, selfClose) => {
+      if (/\bwidth=/i.test(attrs) && /\bheight=/i.test(attrs)) return match;
+      const isLogo = /\/images\/logo\//i.test(attrs);
+      const dims = isLogo ? ' width="180" height="44"' : ' width="1200" height="800"';
+      const dec = /\bdecoding=/i.test(attrs) ? '' : ' decoding="async"';
+      return `<img${attrs}${dims}${dec}${selfClose}>`;
+    });
 
     const outDir =
       route === '/'

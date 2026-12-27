@@ -55,6 +55,12 @@ for (const f of htmlFiles) {
     JSON.parse(m[1]);
   }
 
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\bwidth=/i.test(m[0]) || !/\bheight=/i.test(m[0])) {
+      issues.push(`IMG_NO_DIM: ${route}`);
+    }
+  }
+
   for (const m of html.matchAll(/(?:src|href)="(\/[^"#?]+)"/g)) {
     const a = m[1];
     if (a.startsWith('/images/') || a.startsWith('/pdf/') || a.startsWith('/assets/')) {

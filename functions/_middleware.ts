@@ -36,6 +36,16 @@ class ImageOptimizationHandler {
     } else if (!isLogo && !el.getAttribute('loading')) {
       el.setAttribute('loading', 'lazy');
     }
+
+    if (!el.getAttribute('width') || !el.getAttribute('height')) {
+      if (isLogo) {
+        el.setAttribute('width', '180');
+        el.setAttribute('height', '44');
+      } else {
+        el.setAttribute('width', '1200');
+        el.setAttribute('height', '800');
+      }
+    }
   }
 }
 
