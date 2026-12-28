@@ -2,16 +2,18 @@ import { PROJECTS } from '../../src/data/portfolioData';
 
 interface AdvisorEnv {
   GEMINI_API_KEY?: string;
+  OPENAI_API_KEY?: string;
 }
 
 interface AdvisorRequest {
   question?: string;
   projectSlug?: string;
+  provider?: 'auto' | 'gemini' | 'openai';
 }
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
 };
 
@@ -62,12 +64,165 @@ function buildGroundedFallback(question: string, projectSlug?: string) {
       locality: p.locality,
       url: `https://nyatigroup.in/projects/${p.slug}/`,
     })),
+    citations: [
+      ...picks.slice(0, 3).map((p) => ({
+        uri: `https://nyatigroup.in/projects/${p.slug}/`,
+        title: `${p.name} — ${p.locality}`,
+      })),
+      {
+        uri: 'https://maharera.maharashtra.gov.in',
+        title: 'MahaRERA Official Portal',
+      },
+    ],
+    webSearchQueries: [question],
     engine: 'nyati-pune-grounded',
   };
 }
 
 export const onRequestOptions = async (): Promise<Response> =>
   new Response(null, { status: 204, headers: CORS_HEADERS });
+
+export const onRequestGet = async (context: { env: AdvisorEnv }): Promise<Response> =>
+  new Response(
+    JSON.stringify({
+      ok: true,
+      service: 'Nyati Group Pune AI & Web Search Grounded Advisor',
+      engines: [
+        {
+          provider: 'gemini',
+          model: 'gemini-2.5-flash',
+          tool: 'google_search',
+          configured: Boolean(context.env.GEMINI_API_KEY),
+        },
+        {
+          provider: 'openai',
+          model: 'gpt-4.1-mini',
+          tool: 'web_search',
+          configured: Boolean(context.env.OPENAI_API_KEY),
+        },
+      ],
+      portfolioProjects: PROJECTS.length,
+      market: 'Pune, Maharashtra, India',
+    }),
+    {
+      status: 200,
+      headers: {
+        ...CORS_HEADERS,
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+      },
+    },
+  );
+
+async function queryGeminiWebSearch(apiKey: string, question: string) {
+  const geminiRes = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+      apiKey,
+    )}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(9000),
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+        contents: [{ role: 'user', parts: [{ text: question }] }],
+        tools: [{ google_search: {} }],
+        generationConfig: { temperature: 0.2, maxOutputTokens: 520 },
+      }),
+    },
+  );
+  if (!geminiRes.ok) return null;
+
+  const data = (await geminiRes.json()) as {
+    candidates?: Array<{
+      content?: { parts?: Array<{ text?: string }> };
+      groundingMetadata?: {
+        webSearchQueries?: string[];
+        groundingChunks?: Array<{ web?: { uri?: string; title?: string } }>;
+      };
+    }>;
+  };
+  const cand = data.candidates?.[0];
+  const text = (cand?.content?.parts ?? [])
+    .map((p) => p.text ?? '')
+    .join('\n')
+    .trim();
+  if (!text) return null;
+
+  const seenUris = new Set<string>();
+  const citations = (cand?.groundingMetadata?.groundingChunks ?? [])
+    .map((c) => c.web)
+    .filter((w): w is { uri: string; title?: string } => {
+      if (!w?.uri || !w.uri.startsWith('https://') || seenUris.has(w.uri)) return false;
+      seenUris.add(w.uri);
+      return true;
+    })
+    .slice(0, 5);
+
+  return {
+    answer: text,
+    citations,
+    webSearchQueries: cand?.groundingMetadata?.webSearchQueries ?? [question],
+    engine: 'gemini-2.5-flash+google_search',
+  };
+}
+
+async function queryOpenAiWebSearch(apiKey: string, question: string) {
+  const openaiRes = await fetch('https://api.openai.com/v1/responses', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+    },
+    signal: AbortSignal.timeout(9000),
+    body: JSON.stringify({
+      model: 'gpt-4.1-mini',
+      instructions: SYSTEM_INSTRUCTION,
+      input: question,
+      tools: [{ type: 'web_search', user_location: { type: 'approximate', country: 'IN', city: 'Pune', region: 'Maharashtra' } }],
+      max_output_tokens: 520,
+    }),
+  });
+  if (!openaiRes.ok) return null;
+
+  const data = (await openaiRes.json()) as {
+    output_text?: string;
+    output?: Array<{
+      type?: string;
+      content?: Array<{
+        type?: string;
+        text?: string;
+        annotations?: Array<{ type?: string; url?: string; title?: string }>;
+      }>;
+    }>;
+  };
+
+  const parts: string[] = [];
+  const seenUris = new Set<string>();
+  const citations: Array<{ uri: string; title?: string }> = [];
+
+  for (const item of data.output ?? []) {
+    for (const c of item.content ?? []) {
+      if (c.text) parts.push(c.text);
+      for (const ann of c.annotations ?? []) {
+        if (ann.type === 'url_citation' && ann.url?.startsWith('https://') && !seenUris.has(ann.url)) {
+          seenUris.add(ann.url);
+          citations.push({ uri: ann.url, title: ann.title });
+        }
+      }
+    }
+  }
+
+  const text = (data.output_text ?? parts.join('\n')).trim();
+  if (!text) return null;
+
+  return {
+    answer: text,
+    citations: citations.slice(0, 5),
+    webSearchQueries: [question],
+    engine: 'openai-gpt-4.1-mini+web_search',
+  };
+}
 
 export const onRequestPost = async (context: {
   request: Request;
@@ -92,64 +247,44 @@ export const onRequestPost = async (context: {
     }
 
     const fallback = buildGroundedFallback(question, body.projectSlug);
+    const provider = body.provider ?? 'auto';
+    const order: Array<'gemini' | 'openai'> =
+      provider === 'openai'
+        ? ['openai', 'gemini']
+        : provider === 'gemini'
+        ? ['gemini', 'openai']
+        : ['gemini', 'openai'];
 
-    if (context.env.GEMINI_API_KEY) {
+    for (const p of order) {
       try {
-        const geminiRes = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-            context.env.GEMINI_API_KEY,
-          )}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-              contents: [{ role: 'user', parts: [{ text: question }] }],
-              tools: [{ google_search: {} }],
-              generationConfig: { temperature: 0.2, maxOutputTokens: 480 },
+        const result =
+          p === 'gemini' && context.env.GEMINI_API_KEY
+            ? await queryGeminiWebSearch(context.env.GEMINI_API_KEY, question)
+            : p === 'openai' && context.env.OPENAI_API_KEY
+            ? await queryOpenAiWebSearch(context.env.OPENAI_API_KEY, question)
+            : null;
+        if (result) {
+          return new Response(
+            JSON.stringify({
+              ok: true,
+              answer: result.answer,
+              matchedProjects: fallback.matchedProjects,
+              citations: result.citations.length > 0 ? result.citations : fallback.citations,
+              webSearchQueries: result.webSearchQueries,
+              engine: result.engine,
             }),
-          },
-        );
-
-        if (geminiRes.ok) {
-          const data = (await geminiRes.json()) as {
-            candidates?: Array<{
-              content?: { parts?: Array<{ text?: string }> };
-              groundingMetadata?: {
-                webSearchQueries?: string[];
-                groundingChunks?: Array<{ web?: { uri?: string; title?: string } }>;
-              };
-            }>;
-          };
-          const cand = data.candidates?.[0];
-          const text = cand?.content?.parts?.[0]?.text?.trim();
-          if (text) {
-            const citations = (cand?.groundingMetadata?.groundingChunks ?? [])
-              .map((c) => c.web)
-              .filter((w): w is { uri: string; title?: string } => Boolean(w?.uri))
-              .slice(0, 4);
-            return new Response(
-              JSON.stringify({
-                ok: true,
-                answer: text,
-                matchedProjects: fallback.matchedProjects,
-                citations,
-                webSearchQueries: cand?.groundingMetadata?.webSearchQueries ?? [],
-                engine: 'gemini-2.5-flash+google_search',
-              }),
-              {
-                status: 200,
-                headers: {
-                  ...CORS_HEADERS,
-                  'Content-Type': 'application/json; charset=utf-8',
-                  'Cache-Control': 'no-store',
-                },
+            {
+              status: 200,
+              headers: {
+                ...CORS_HEADERS,
+                'Content-Type': 'application/json; charset=utf-8',
+                'Cache-Control': 'no-store',
               },
-            );
-          }
+            },
+          );
         }
       } catch {
-        // Fall through to deterministic grounded answer
+        // Fall through to next provider or deterministic grounded answer
       }
     }
 

@@ -462,9 +462,14 @@ ${rssItems}
         },
       },
       '/api/advisor': {
+        get: {
+          operationId: 'getAdvisorCapabilities',
+          summary: 'Check Gemini (google_search) & ChatGPT (web_search) engine readiness',
+          responses: { '200': { description: 'Advisor capabilities and configured web search engines' } },
+        },
         post: {
           operationId: 'askNyatiPuneAdvisor',
-          summary: 'Ask the Gemini-powered Nyati Group Pune Real Estate Advisor',
+          summary: 'Ask the Gemini (google_search) & ChatGPT (web_search) Nyati Group Pune Advisor',
           requestBody: {
             required: true,
             content: {
@@ -475,12 +480,13 @@ ${rssItems}
                   properties: {
                     question: { type: 'string' },
                     projectSlug: { type: 'string' },
+                    provider: { type: 'string', enum: ['auto', 'gemini', 'openai'] },
                   },
                 },
               },
             },
           },
-          responses: { '200': { description: 'Grounded answer and matching Nyati Group Pune projects' } },
+          responses: { '200': { description: 'Grounded answer, citations, and matching Nyati Group Pune projects' } },
         },
       },
     },

@@ -24,6 +24,8 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
   const [mode, setMode] = useState<'enquiry' | 'advisor'>('enquiry');
   const [aiQuery, setAiQuery] = useState('');
   const [aiAnswer, setAiAnswer] = useState('');
+  const [aiCitations, setAiCitations] = useState<Array<{ uri: string; title?: string }>>([]);
+  const [aiEngine, setAiEngine] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
 
   React.useEffect(() => {
@@ -65,6 +67,8 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
     setEmail('');
     setAiQuery('');
     setAiAnswer('');
+    setAiCitations([]);
+    setAiEngine('');
     setMode('enquiry');
     onClose();
   };
@@ -79,10 +83,18 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: aiQuery.trim() }),
       });
-      const data = (await res.json()) as { answer?: string };
+      const data = (await res.json()) as {
+        answer?: string;
+        citations?: Array<{ uri: string; title?: string }>;
+        engine?: string;
+      };
       setAiAnswer(data.answer ?? 'Unable to fetch response right now. Please try again.');
+      setAiCitations(data.citations ?? []);
+      setAiEngine(data.engine ?? '');
     } catch {
       setAiAnswer('Network unavailable. Please reach our desk on WhatsApp +91 72640 00081.');
+      setAiCitations([]);
+      setAiEngine('');
     } finally {
       setAiLoading(false);
     }
@@ -166,8 +178,28 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                   </p>
                 )}
                 {aiAnswer && (
-                  <div className="p-4 bg-[#f3f4f7] border-l-2 border-[#004b85] text-xs sm:text-sm text-[#242424] whitespace-pre-line leading-relaxed max-h-60 overflow-y-auto">
-                    {aiAnswer}
+                  <div className="p-4 bg-[#f3f4f7] border-l-2 border-[#004b85] text-xs sm:text-sm text-[#242424] whitespace-pre-line leading-relaxed max-h-60 overflow-y-auto space-y-3">
+                    <div>{aiAnswer}</div>
+                    {aiCitations.length > 0 && (
+                      <div className="pt-2 border-t border-black/10 space-y-1">
+                        <span className="block text-[10px] font-mono uppercase tracking-wider text-[#6b4f31]">
+                          Verified Sources ({aiEngine || 'grounded'})
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {aiCitations.map((c) => (
+                            <a
+                              key={c.uri}
+                              href={c.uri}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-block px-2 py-1 bg-white border border-[#bd9c77]/40 text-[11px] text-[#004b85] hover:bg-[#004b85] hover:text-white transition-colors"
+                            >
+                              {c.title || c.uri}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
