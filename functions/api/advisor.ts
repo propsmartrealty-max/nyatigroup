@@ -105,23 +105,37 @@ export const onRequestPost = async (context: {
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
               contents: [{ role: 'user', parts: [{ text: question }] }],
-              generationConfig: { temperature: 0.2, maxOutputTokens: 420 },
+              tools: [{ google_search: {} }],
+              generationConfig: { temperature: 0.2, maxOutputTokens: 480 },
             }),
           },
         );
 
         if (geminiRes.ok) {
           const data = (await geminiRes.json()) as {
-            candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+            candidates?: Array<{
+              content?: { parts?: Array<{ text?: string }> };
+              groundingMetadata?: {
+                webSearchQueries?: string[];
+                groundingChunks?: Array<{ web?: { uri?: string; title?: string } }>;
+              };
+            }>;
           };
-          const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          const cand = data.candidates?.[0];
+          const text = cand?.content?.parts?.[0]?.text?.trim();
           if (text) {
+            const citations = (cand?.groundingMetadata?.groundingChunks ?? [])
+              .map((c) => c.web)
+              .filter((w): w is { uri: string; title?: string } => Boolean(w?.uri))
+              .slice(0, 4);
             return new Response(
               JSON.stringify({
                 ok: true,
                 answer: text,
                 matchedProjects: fallback.matchedProjects,
-                engine: 'gemini-2.5-flash',
+                citations,
+                webSearchQueries: cand?.groundingMetadata?.webSearchQueries ?? [],
+                engine: 'gemini-2.5-flash+google_search',
               }),
               {
                 status: 200,

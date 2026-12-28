@@ -64,6 +64,8 @@ async function prerender() {
   // 1. Primary Google-standard sitemap.xml with image:image extensions
   const sitemapUrls = [];
   const projectOnlyUrls = [];
+  const marketOnlyUrls = [];
+  const guideOnlyUrls = [];
   const imageOnlyUrls = [];
 
   for (const route of routes) {
@@ -123,6 +125,20 @@ async function prerender() {
     <changefreq>weekly</changefreq>
     <priority>${route.includes('nyati-codename-eqi-tathawade') ? '1.0' : '0.95'}</priority>${imageTags}
   </url>`);
+    } else if (route.startsWith('/pune/')) {
+      marketOnlyUrls.push(`  <url>
+    <loc>${SITE_ORIGIN}${route}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>`);
+    } else if (route.startsWith('/guides/') && route !== '/guides/') {
+      guideOnlyUrls.push(`  <url>
+    <loc>${SITE_ORIGIN}${route}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>`);
     }
 
     if (imageTags) {
@@ -158,6 +174,22 @@ ${projectOnlyUrls.join('\n')}
 `;
   fs.writeFileSync(path.join(distDir, 'projects-sitemap.xml'), projectsSitemapXml, 'utf-8');
 
+  // 2c. Dedicated Pune Micro-Market Hubs Sitemap (All 25 /pune/ hubs)
+  const marketsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${marketOnlyUrls.join('\n')}
+</urlset>
+`;
+  fs.writeFileSync(path.join(distDir, 'markets-sitemap.xml'), marketsSitemapXml, 'utf-8');
+
+  // 2d. Dedicated Pune Research Guides & Artifacts Sitemap (All 48 /guides/ articles)
+  const guidesSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${guideOnlyUrls.join('\n')}
+</urlset>
+`;
+  fs.writeFileSync(path.join(distDir, 'guides-sitemap.xml'), guidesSitemapXml, 'utf-8');
+
   // 3. Google Sitemap Index
   const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -167,6 +199,14 @@ ${projectOnlyUrls.join('\n')}
   </sitemap>
   <sitemap>
     <loc>${SITE_ORIGIN}/projects-sitemap.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${SITE_ORIGIN}/markets-sitemap.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${SITE_ORIGIN}/guides-sitemap.xml</loc>
     <lastmod>${today}</lastmod>
   </sitemap>
   <sitemap>
@@ -214,6 +254,12 @@ User-agent: AdsBot-Google-Mobile
 Allow: /
 
 User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: APIs-Google
+Allow: /
+
+User-agent: Feedfetcher-Google
 Allow: /
 
 User-agent: Bingbot
@@ -268,6 +314,8 @@ Host: ${SITE_ORIGIN}
 Sitemap: ${SITE_ORIGIN}/sitemap-index.xml
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
 Sitemap: ${SITE_ORIGIN}/projects-sitemap.xml
+Sitemap: ${SITE_ORIGIN}/markets-sitemap.xml
+Sitemap: ${SITE_ORIGIN}/guides-sitemap.xml
 Sitemap: ${SITE_ORIGIN}/image-sitemap.xml
 `;
   fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
@@ -458,6 +506,16 @@ ${rssItems}
     JSON.stringify(aiPlugin, null, 2),
     'utf-8',
   );
+
+  // 9b. Enterprise Security Contact (/.well-known/security.txt)
+  const securityTxt = [
+    'Contact: mailto:sales.estateup@gmail.com',
+    `Canonical: ${SITE_ORIGIN}/.well-known/security.txt`,
+    'Preferred-Languages: en',
+    `Expires: ${new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString()}`,
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, '.well-known', 'security.txt'), securityTxt, 'utf-8');
 
   // 10. IndexNow Verification Key File (Bing, ChatGPT Search, Perplexity)
   fs.writeFileSync(
