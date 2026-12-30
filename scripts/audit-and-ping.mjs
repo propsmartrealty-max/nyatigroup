@@ -72,6 +72,27 @@ for (const f of htmlFiles) {
   }
 }
 
+const robotsPath = path.join(distDir, 'robots.txt');
+if (!fs.existsSync(robotsPath)) issues.push('MISSING_ROBOTS_TXT');
+else {
+  const rb = fs.readFileSync(robotsPath, 'utf8');
+  if (/^Host:/im.test(rb)) issues.push('NON_STANDARD_HOST_IN_ROBOTS');
+  if (!rb.includes('Google-InspectionTool') || !rb.includes('Feedfetcher-Google') || !rb.includes('Google-Read-Aloud')) {
+    issues.push('MISSING_GOOGLE_BOTS_IN_ROBOTS');
+  }
+}
+
+for (const smFile of [
+  'sitemap-index.xml',
+  'sitemap.xml',
+  'projects-sitemap.xml',
+  'markets-sitemap.xml',
+  'guides-sitemap.xml',
+  'image-sitemap.xml',
+]) {
+  if (!fs.existsSync(path.join(distDir, smFile))) issues.push(`MISSING_SITEMAP: ${smFile}`);
+}
+
 console.log(`Audited ${htmlFiles.length} HTML5 pages. Issues: ${issues.length}`);
 if (issues.length > 0) {
   console.error(issues);

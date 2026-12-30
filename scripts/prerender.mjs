@@ -223,14 +223,18 @@ ${guideOnlyUrls.join('\n')}
 `;
   fs.writeFileSync(path.join(distDir, 'sitemap-index.xml'), sitemapIndexXml, 'utf-8');
 
-  // 4. Enterprise-grade Google Search & AI Crawler Whitelisted robots.txt
+  // 4. Pure RFC 9309 Google-Standard Crawlers, Fetchers & AI Search Whitelisted robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
-Disallow: /api/
+Disallow: /api/enquiry
 
 User-agent: Googlebot
 Allow: /
-Disallow: /api/
+Allow: /assets/
+Allow: /images/
+Allow: /pdf/
+Allow: /api/portfolio
+Disallow: /api/enquiry
 
 User-agent: Googlebot-Image
 Allow: /
@@ -253,6 +257,17 @@ Allow: /
 User-agent: GoogleOther
 Allow: /
 
+User-agent: GoogleOther-Image
+Allow: /
+
+User-agent: GoogleOther-Video
+Allow: /
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Allow: /api/portfolio
+Disallow: /api/enquiry
+
 User-agent: AdsBot-Google
 Allow: /
 
@@ -268,13 +283,28 @@ Allow: /
 User-agent: Feedfetcher-Google
 Allow: /
 
+User-agent: Google-Read-Aloud
+Allow: /
+
+User-agent: DuplexWeb-Google
+Allow: /
+
+User-agent: GoogleProducer
+Allow: /
+
+User-agent: Google-Safety
+Allow: /
+
+User-agent: Google-Site-Verification
+Allow: /
+
 User-agent: Bingbot
 Allow: /
-Disallow: /api/
+Disallow: /api/enquiry
 
 User-agent: Applebot
 Allow: /
-Disallow: /api/
+Disallow: /api/enquiry
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -306,17 +336,11 @@ Allow: /
 Allow: /api/portfolio
 Disallow: /api/enquiry
 
-User-agent: Google-CloudVertexBot
-Allow: /
-Allow: /api/portfolio
-Disallow: /api/enquiry
-
 User-agent: PerplexityBot
 Allow: /
 Allow: /api/portfolio
 Disallow: /api/enquiry
 
-Host: ${SITE_ORIGIN}
 Sitemap: ${SITE_ORIGIN}/sitemap-index.xml
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
 Sitemap: ${SITE_ORIGIN}/projects-sitemap.xml
