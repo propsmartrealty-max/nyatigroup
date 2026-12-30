@@ -493,6 +493,39 @@ export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
             </ul>
           </div>
 
+          {/* Dedicated Pune Cost & Research Dossier Deep-Dive */}
+          <div
+            className={`mt-6 p-6 border ${
+              isLuxuryEdition
+                ? 'bg-[#1b1b1b] border-white/10 text-white'
+                : 'bg-white border-[#bd9c77]/35 text-[#242424]'
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span className="block text-[11px] font-mono uppercase tracking-[0.18em] text-[#6b4f31]">
+                  Pune Buyer Cost &amp; Micro-Market Dossier
+                </span>
+                <p className={`text-xs sm:text-sm mt-1 ${isLuxuryEdition ? 'text-white/80' : 'text-[#585858]'}`}>
+                  Maharashtra Stamp Duty: <strong>7%</strong> (<strong>6%</strong> women) + ₹30,000
+                  registration · GST:{' '}
+                  <strong>{project.status === 'Completed' ? '0% (OC-Ready)' : '5% (Active Phase)'}</strong>
+                </p>
+              </div>
+              <a
+                href={`/guides/${project.slug}-research-dossier/`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/guides/${project.slug}-research-dossier/`);
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#004b85] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#bd9c77] hover:text-[#131313] transition-colors"
+              >
+                <span>Read Full {project.name} Research Dossier</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
           {/* Semantic Topic Cluster Links for Google Entity Graph */}
           <div
             className={`mt-10 p-6 border ${

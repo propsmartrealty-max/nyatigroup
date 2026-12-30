@@ -950,58 +950,84 @@ function buildProjectArticle(p: ProjectEntity): GuideArticle {
       ? `MahaRERA registration(s) ${p.reraNumbers.join(', ')} verifiable on maharera.maharashtra.gov.in.`
       : `Delivered by Nyati Group (Est. 1997) with established Pune society governance and clear title documentation.`;
   const shortLoc = p.locality.split(',')[0].trim();
+  const fpDetails = p.floorPlans?.length
+    ? ` Verified unit configurations include ${p.floorPlans
+        .map((fp) => `${fp.label} (${fp.carpetArea} carpet, ${fp.balconyArea} balcony, ${fp.facing})`)
+        .join('; ')}.`
+    : '';
+  const gstLine =
+    p.status === 'Completed'
+      ? 'Because this is an Occupancy Certificate (OC) received completed development, resale transfers attract 0% GST alongside standard Maharashtra stamp duty (7% standard / 6% for women homebuyers) and a capped ₹30,000 registration fee above ₹30 Lakh.'
+      : 'As an active under-construction/new-launch Maharashtra RERA development in Pune, bookings attract 5% GST (non-affordable segment) plus Maharashtra stamp duty (7% standard / 6% for women buyers, inclusive of 1% Pune Metro Cess) and a ₹30,000 registration cap above ₹30 Lakh.';
+
+  const baseFaqs = p.faqs.length
+    ? [...p.faqs]
+    : [
+        {
+          question: `What configurations are available at ${p.name} in ${p.locality}?`,
+          answer: `${p.name} offers ${p.configurations} (${p.carpetRange}) in ${p.locality}, ${p.zone}.`,
+        },
+      ];
+
+  const extraFaqs = [
+    {
+      question: `What are the stamp duty and GST charges for ${p.name} in Pune?`,
+      answer: `${gstLine}`,
+    },
+    {
+      question: `How can buyers verify MahaRERA and floor plans for ${p.name}?`,
+      answer: `${reraText} Full configuration specs and site-visit booking are available on /projects/${p.slug}/ or via WhatsApp (+91 72640 00081).`,
+    },
+    {
+      question: `What amenities and scale does ${p.name} (${p.locality}) offer?`,
+      answer: `${p.name} spans ${p.landOrScale} and includes ${p.amenities.slice(0, 6).join(', ')}.`,
+    },
+  ];
 
   return {
     slug: `${p.slug}-research-dossier`,
     title: `${p.name} ${shortLoc} Research Dossier & Specs`,
     category,
-    readTime: '6 min read',
-    publishedAt: '2026-12-27',
-    excerpt: `Complete Pune real estate dossier for ${p.name} in ${p.locality} (${p.zone})—${p.configurations}, ${p.carpetRange}, connectivity, amenities, MahaRERA & FAQs.`,
+    readTime: '8 min read',
+    publishedAt: '2026-12-30',
+    excerpt: `Complete Pune real estate dossier for ${p.name} in ${p.locality} (${p.zone})—${p.configurations}, ${p.carpetRange}, connectivity, amenities, stamp duty, MahaRERA & FAQs.`,
     heroImage: p.heroImage,
     relatedProjects: [p.slug],
     sections: [
       {
-        heading: `${p.name} Overview & ${p.zone} Positioning`,
-        body: `${p.summary} Situated at ${p.siteAddress ?? p.locality} in ${p.zone}, ${p.name} is planned across ${p.landOrScale} to serve discerning Pune homebuyers and corporate tenants.`,
+        heading: `1. ${p.name} Executive Overview & ${p.zone} Positioning`,
+        body: `${p.summary} Situated at ${p.siteAddress ?? p.locality} in ${p.zone}, ${p.name} is planned across ${p.landOrScale} and backed by Nyati Group’s 29-year Pune delivery legacy (Est. 1997, 70+ delivered landmarks, 40M+ sq. ft. developed).`,
       },
       {
-        heading: 'Configurations, Carpet Area & Floor Plan Architecture',
-        body: `${p.name} features ${p.configurations} spanning ${p.carpetRange}. Layouts are engineered for natural daylight, cross-ventilation, and high usable carpet efficiency. ${reraText}`,
+        heading: '2. Unit Configurations, RERA Carpet Area & Floor Plan Specs',
+        body: `${p.name} features ${p.configurations} spanning ${p.carpetRange}. Each layout prioritizes zero-wastage circulation, natural daylight, cross-ventilation, and practical sit-out balconies.${fpDetails}`,
       },
       {
-        heading: 'Pune Micro-Market Connectivity & Social Infrastructure',
-        body: `Key Pune transit and lifestyle landmarks near ${p.name} include ${connectivityText || p.locality}, keeping daily commutes to Pune IT parks, schools, hospitals, and retail hubs effortless.`,
+        heading: '3. MahaRERA Transparency & Legal Due Diligence',
+        body: `${reraText} Pune homebuyers should always cross-check sanctioned building plans, carpet area tables, and possession schedules directly on maharera.maharashtra.gov.in prior to allotment.`,
       },
       {
-        heading: 'Clubhouse, Podium & Lifestyle Amenities',
-        body: `Residents and occupiers at ${p.name} enjoy curated amenities including ${p.amenities.join(', ')}.`,
+        heading: `4. ${shortLoc} Connectivity & Pune Micro-Market Infrastructure`,
+        body: `Key Pune transit corridors, employment hubs, schools, and hospitals near ${p.name} include ${connectivityText || p.locality}. Its strategic ${p.zone} address supports strong daily commute convenience across Pune’s IT and corporate belts.`,
       },
       {
-        heading: `${p.status === 'Completed' ? 'Resale, Rental Yield & Society Track Record' : '2026 Investment & End-User Outlook in Pune'}`,
+        heading: '5. Clubhouse, Podium & Community Lifestyle Amenities',
+        body: `Residents and occupiers at ${p.name} benefit from thoughtfully zoned amenities including ${p.amenities.join(', ')}, creating a balanced community environment for families and professionals.`,
+      },
+      {
+        heading: '6. Pune Stamp Duty, Registration, GST & Home Loan Cost Sheet',
+        body: `${gstLine} Leading nationalized and private banks typically offer 75%–80% home loan LTV on agreement value. Buyers can compute exact monthly EMIs and Maharashtra stamp duty on /calculators/.`,
+      },
+      {
+        heading: `7. ${p.status === 'Completed' ? 'Resale, Rental Yield & Society Verdict' : '2026 Appreciation & End-User Verdict in Pune'}`,
         body: `${
           p.status === 'Completed'
-            ? `As a completed Nyati Group development in ${p.locality}, ${p.name} attracts consistent Pune end-user resale and corporate rental demand with 0% GST on OC-ready transfers.`
-            : `As an active ${p.status.toLowerCase()} development by Nyati Group in ${p.zone}, ${p.name} pairs MahaRERA-aligned transparency with strong long-term Pune capital appreciation.`
+            ? `As an established, OC-ready Nyati Group community in ${p.locality}, ${p.name} commands resilient Pune resale liquidity and steady corporate rental yields with mature society management.`
+            : `As an active ${p.status.toLowerCase()} development by Nyati Group in ${p.zone}, ${p.name} combines modern high-rise planning, verified RERA governance, and strong long-term Pune capital appreciation.`
         }`,
       },
     ],
-    faqs: p.faqs.length
-      ? p.faqs
-      : [
-          {
-            question: `What configurations are available at ${p.name} in ${p.locality}?`,
-            answer: `${p.name} offers ${p.configurations} (${p.carpetRange}) in ${p.locality}, ${p.zone}.`,
-          },
-          {
-            question: `What is the current status of ${p.name} Pune?`,
-            answer: `${p.name} is currently classified as ${p.status} in ${p.locality}, ${p.zone}.`,
-          },
-          {
-            question: `How can I schedule a visit or request floor plans for ${p.name}?`,
-            answer: `Visit /projects/${p.slug}/ or connect directly via WhatsApp (+91 72640 00081) for floor plans, site visits, and current availability.`,
-          },
-        ],
+    faqs: [...baseFaqs, ...extraFaqs].slice(0, 6),
   };
 }
 
