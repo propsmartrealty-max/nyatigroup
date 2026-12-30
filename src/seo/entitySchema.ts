@@ -631,6 +631,9 @@ export function getGuideArticleSeo(article: GuideArticle): PageSeo {
           inLanguage: 'en-IN',
           author: { '@id': `${SITE_ORIGIN}/#organization` },
           publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          about: article.relatedProjects.map((slug) => ({
+            '@id': `${SITE_ORIGIN}/projects/${slug}/#entity`,
+          })),
         },
         {
           '@type': 'BreadcrumbList',

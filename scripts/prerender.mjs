@@ -69,17 +69,23 @@ async function prerender() {
   const imageOnlyUrls = [];
 
   for (const route of routes) {
+    const slug = route.replace(/^\/projects\//, '').replace(/\/$/, '');
+    const project = projects.find((p) => p.slug === slug);
+
     const priority =
       route === '/'
         ? '1.0'
+        : project
+        ? project.status !== 'Completed'
+          ? '1.0'
+          : '0.95'
         : route === '/projects/'
-        ? '0.9'
-        : route.includes('nyati-codename-eqi-tathawade')
-        ? '0.95'
-        : '0.85';
-
-    const slug = route.replace(/^\/projects\//, '').replace(/\/$/, '');
-    const project = projects.find((p) => p.slug === slug);
+        ? '0.90'
+        : route.startsWith('/pune/')
+        ? '0.80'
+        : route.startsWith('/guides/')
+        ? '0.70'
+        : '0.80';
 
     let imageTags = '';
     if (route === '/') {
@@ -122,8 +128,8 @@ async function prerender() {
       projectOnlyUrls.push(`  <url>
     <loc>${SITE_ORIGIN}${route}</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${route.includes('nyati-codename-eqi-tathawade') ? '1.0' : '0.95'}</priority>${imageTags}
+    <changefreq>${project.status !== 'Completed' ? 'daily' : 'weekly'}</changefreq>
+    <priority>${project.status !== 'Completed' ? '1.0' : '0.95'}</priority>${imageTags}
   </url>`);
     } else if (route.startsWith('/pune/')) {
       marketOnlyUrls.push(`  <url>
