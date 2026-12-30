@@ -299,6 +299,38 @@ export const MICRO_MARKET_PAGES: MicroMarketPageDef[] = [
       'Verify official MahaRERA registration numbers for Nyati Emerald Baner, Equinox Bavdhan, Era Dhanori, Esteban Undri, Evania, Evoque, Emblem & Elenor.',
     statusFilter: 'OngoingOrLaunch',
   },
+  {
+    slug: 'pcmc-wakad-punawale-ravet-projects',
+    title: 'Nyati Group Near Wakad, Punawale, Ravet & PCMC | Tathawade',
+    h1: 'West Pune & PCMC Corridor — Tathawade, Wakad, Ravet & Punawale',
+    description:
+      'Serving homebuyers across Wakad, Punawale, Ravet, Pimple Saudagar & PCMC via Nyati Codename EQI (Tathawade) and Nyati Emerald (Baner).',
+    zoneFilter: 'West Pune',
+  },
+  {
+    slug: 'balewadi-aundh-pashan-projects',
+    title: 'Nyati Group Near Balewadi, Aundh, Pashan, Sus & Mahalunge',
+    h1: 'Baner–Balewadi–Aundh–Pashan–Mahalunge Residential Corridor',
+    description:
+      'Explore Nyati Emerald (Baner), Nyati Equinox (Bavdhan), and Nyati Emporius serving homebuyers across Balewadi, Aundh, Pashan, Sus, Mahalunge & Kothrud.',
+    zoneFilter: 'West Pune',
+  },
+  {
+    slug: 'nibm-mohammed-wadi-kondhwa-projects',
+    title: 'Nyati Group Near NIBM Road, Mohammed Wadi, Wanowrie & Kondhwa',
+    h1: 'South Pune Corridor — Undri, NIBM Road, Mohammed Wadi & Lulla Nagar',
+    description:
+      'Browse Nyati Esteban II & III, Exuberance, Elenor, Windchimes, Victoria, Iris & Elite serving NIBM Road, Mohammed Wadi, Kondhwa, Wanowrie & Camp.',
+    zoneFilter: 'South Pune',
+  },
+  {
+    slug: 'koregaon-park-magarpatta-mundhwa-projects',
+    title: 'Nyati Group Near Koregaon Park, Magarpatta, Mundhwa & Wagholi',
+    h1: 'East Pune Corridor — Kharadi, Kalyani Nagar, Koregaon Park & Magarpatta',
+    description:
+      'Explore Nyati Evoque, Enthral, Empress, Elysia, Empire & Evolve serving Koregaon Park, Magarpatta, Amanora, Mundhwa, Keshav Nagar, Wagholi & Lohegaon.',
+    zoneFilter: 'East Pune',
+  },
 ];
 
 const LUXURY_SLUGS = new Set([

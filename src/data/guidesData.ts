@@ -900,6 +900,38 @@ const CURATED_GUIDES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: 'pune-micro-market-catchments-pcmc-baner-kharadi-undri-2026',
+    title: 'Pune Micro-Market Catchment Guide: PCMC, West, East & South Pune',
+    category: 'Micro-Market Analysis',
+    readTime: '7 min read',
+    publishedAt: '2026-12-30',
+    excerpt:
+      'How Nyati Group Pune projects serve buyers across Wakad, Punawale, Ravet, Balewadi, Aundh, Pashan, Kothrud, Koregaon Park, Magarpatta, Wagholi, NIBM & Mohammed Wadi.',
+    heroImage: '/images/hero-architecture.jpg',
+    relatedProjects: [
+      'nyati-codename-eqi-tathawade',
+      'nyati-emerald-baner',
+      'nyati-enthral-kharadi',
+      'nyati-esteban-undri',
+    ],
+    sections: [
+      {
+        heading: 'West Pune & PCMC Belt: Tathawade, Wakad, Baner, Balewadi, Aundh & Kothrud',
+        body: 'Homebuyers searching across PCMC, Wakad, Punawale, Ravet, Pimple Saudagar, Moshi, and Charholi converge on Nyati Codename EQI in Tathawade, while families from Balewadi, Aundh, Pashan, Sus, Mahalunge, and Kothrud prefer Nyati Emerald (Baner) and Nyati Equinox (Bavdhan).',
+      },
+      {
+        heading: 'East, South & Central Pune Catchments',
+        body: 'In East Pune, Nyati Enthral, Elysia, Empire, Evoque, Empress, Evolve, and Era serve professionals across Kharadi, Magarpatta, Amanora, Mundhwa, Keshav Nagar, Koregaon Park, Wagholi, Lohegaon, and Viman Nagar. In South & Central Pune, Nyati County (Undri), Elenor (Lulla Nagar), Evania (Sadashiv Peth), and Emblem (Sahakar Nagar) connect NIBM Road, Mohammed Wadi, Wanowrie, Kondhwa, Katraj, Deccan, Shivajinagar, and Swargate.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which Nyati Group project is closest to Wakad, Punawale, and Ravet in PCMC?',
+        answer: 'Nyati Codename EQI in Tathawade sits directly adjacent to Wakad, Punawale, Ravet, and Pimple Saudagar along the NH-48 / Aundh–Ravet BRTS corridor.',
+      },
+    ],
+  },
 ];
 
 function buildProjectArticle(p: ProjectEntity): GuideArticle {
