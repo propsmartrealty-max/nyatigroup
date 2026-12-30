@@ -1,6 +1,9 @@
 {
+  "id": "/",
   "name": "Nyati Group Pune",
   "short_name": "Nyati Group",
+  "lang": "en-IN",
+  "scope": "/",
   "description": "Nyati Group Pune residential and commercial real estate portfolio including Nyati Codename EQI Tathawade.",
   "start_url": "/",
   "display": "standalone",
