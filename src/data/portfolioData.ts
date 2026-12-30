@@ -206,21 +206,30 @@ export const PROJECTS: ProjectEntity[] = [
     summary:
       'Located in the heart of Baner, West Pune, Nyati Emerald blends contemporary high-rise architecture with lush hillside serenity and effortless connectivity to Balewadi High Street.',
     highlights: [
-      'Prime Baner address near Balewadi High Street',
-      'Spacious 2 & 3 BHK layouts with wide private balconies',
-      'Elevated lifestyle podium & multi-purpose clubhouse',
-      'Zero-wastage floor plans with ample natural light',
+      '15-acre master-planned Baner sanctuary across 14 high-rise towers',
+      'Prime S.No. 55 Mohan Nagar Baner address, 5 mins from Balewadi High Street',
+      'Spacious 2 & 3 BHK layouts (838 – 1,213 sq. ft. carpet) with wide balconies',
+      'Elevated vehicle-free podium, landscaped courtyard & multi-tier clubhouse',
+      '3 MahaRERA-registered phases: P52100055066, P52100054857 & P52100051235',
+      '8 minutes to Pune Metro Line 3 & 12 minutes to Hinjawadi IT Park',
     ],
     amenities: [
-      'Swimming Pool & Kids Pool',
+      'Swimming Pool & Kids Splash Pool',
       'Skating Rink & Toddlers Play Area',
-      'Landscaped Central Courtyard',
-      'Fully Equipped Fitness Center & Chess Zone',
+      'Landscaped Central Courtyard & Reflexology Path',
+      'Fully Equipped Techno-Gym & Indoor Chess Zone',
+      'Multi-Purpose Clubhouse & Banquet Pavilion',
+      'Co-Working Lounge & Reading Alcove',
+      'Multi-Sport Court & Landscaped Jogging Track',
+      'EV Charging Bays & 24x7 Multi-Tier Security',
     ],
     connectivity: [
-      { place: 'Balewadi High Street', time: '5 Mins' },
       { place: 'NH-48 Pune Bypass Highway', time: '4 Mins' },
-      { place: 'Hinjawadi IT Park', time: '12 Mins' },
+      { place: 'Balewadi High Street', time: '5 Mins' },
+      { place: 'Vibgyor High & Orchid School Baner', time: '6 Mins' },
+      { place: 'Jupiter Hospital Baner', time: '7 Mins' },
+      { place: 'Pune Metro Line 3 (Balewadi)', time: '8 Mins' },
+      { place: 'Hinjawadi Rajiv Gandhi Infotech Park', time: '12 Mins' },
     ],
     floorPlans: [
       {
@@ -252,7 +261,19 @@ export const PROJECTS: ProjectEntity[] = [
       },
       {
         question: 'How is Nyati Emerald connected to Balewadi High Street and Hinjawadi?',
-        answer: 'Nyati Emerald is 4 minutes from the NH-48 Pune Bypass Highway, 5 minutes from Balewadi High Street, and 12 minutes from Hinjawadi IT Park.',
+        answer: 'Nyati Emerald is 4 minutes from the NH-48 Pune Bypass Highway, 5 minutes from Balewadi High Street, 8 minutes from Pune Metro Line 3 (Balewadi), and 12 minutes from Hinjawadi IT Park.',
+      },
+      {
+        question: 'Where is the Nyati Emerald Baner site address and sample flat?',
+        answer: 'The site and Experience Centre are located at S.No. 55, Mohan Nagar Co. Op. Society, Baner, Pune – 411045. Private site visits and floor plan PDFs are available via WhatsApp (+91 72640 00081).',
+      },
+      {
+        question: 'What is the land parcel size and tower count of Nyati Emerald Baner?',
+        answer: 'Nyati Emerald spans 15 acres with 14 residential towers, central landscaped podium greens, swimming pool, clubhouse, skating rink, and fitness center.',
+      },
+      {
+        question: 'How do 2 BHK and 3 BHK carpet areas compare at Nyati Emerald?',
+        answer: 'The 2 BHK Emerald Smart offers 838 sq. ft. carpet area (+98 sq. ft. balcony), while the 3 BHK Emerald Luxe offers 1,213 sq. ft. carpet area (+142 sq. ft. balcony) with dual-aspect ventilation.',
       },
     ],
   },

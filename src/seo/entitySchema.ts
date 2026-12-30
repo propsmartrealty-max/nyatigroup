@@ -939,7 +939,10 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
 
   const shortLocality = project.locality.split(',')[0].replace('Nyati County', 'Undri').trim();
   const titleSuffix = isCompleted ? 'Resale, Rent & Floor Plan' : 'Price, Floor Plan & RERA';
-  const candidateTitle = `${project.name} ${shortLocality} | ${titleSuffix}`;
+  const candidateTitle =
+    project.slug === 'nyati-emerald-baner'
+      ? 'Nyati Emerald Baner | 2 & 3 BHK Price, Floor Plan & RERA'
+      : `${project.name} ${shortLocality} | ${titleSuffix}`;
   const serTitle =
     candidateTitle.length <= 62 ? candidateTitle : `${project.name} ${shortLocality} | Nyati Pune`;
 
@@ -1011,6 +1014,7 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
             streetAddress: project.siteAddress ?? project.locality,
             addressLocality: 'Pune',
             addressRegion: 'MH',
+            ...(project.slug === 'nyati-emerald-baner' ? { postalCode: '411045' } : {}),
             addressCountry: 'IN',
           },
           geo: {
