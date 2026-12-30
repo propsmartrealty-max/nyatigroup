@@ -8,7 +8,7 @@ interface PortfolioHubPageProps {
   initialZone?: ProjectEntity['zone'];
   initialSector?: ProjectSector;
   initialStatus?: ProjectEntity['status'];
-  bhkFilter?: '2' | '3' | '4' | '5.5';
+  bhkFilter?: '2' | '3' | '4' | '5.5' | 'Office';
   localityFilter?: string;
   statusFilter?: 'OngoingOrLaunch' | 'Completed';
   customHeading?: string;
@@ -46,10 +46,15 @@ export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({
 }) => {
   const [sector, setSector] = useState<'All' | ProjectSector>(initialSector ?? 'All');
   const [zone, setZone] = useState<'All' | ProjectEntity['zone']>(initialZone ?? 'All');
+  const [searchQ, setSearchQ] = useState<string>('');
 
   useEffect(() => {
     setZone(initialZone ?? 'All');
     setSector(initialSector ?? 'All');
+    if (typeof window !== 'undefined') {
+      const q = new URLSearchParams(window.location.search).get('q') ?? '';
+      setSearchQ(q.trim().toLowerCase());
+    }
   }, [initialZone, initialSector]);
 
   const filtered = PROJECTS.filter(
@@ -60,6 +65,10 @@ export const PortfolioHubPage: React.FC<PortfolioHubPageProps> = ({
         (statusFilter === 'Completed' ? p.status === 'Completed' : p.status !== 'Completed')) &&
       (!localityFilter || p.locality.toLowerCase().includes(localityFilter.toLowerCase())) &&
       (!bhkFilter || p.configurations.includes(bhkFilter)) &&
+      (!searchQ ||
+        `${p.name} ${p.locality} ${p.zone} ${p.configurations} ${p.summary}`
+          .toLowerCase()
+          .includes(searchQ)) &&
       (sector === 'All' || p.sector === sector) &&
       (zone === 'All' || p.zone === zone),
   );

@@ -52,7 +52,7 @@ export interface MicroMarketPageDef {
   h1: string;
   description: string;
   zoneFilter?: ProjectEntity['zone'];
-  bhkFilter?: '2' | '3' | '4' | '5.5';
+  bhkFilter?: '2' | '3' | '4' | '5.5' | 'Office';
   localityFilter?: string;
   statusFilter?: 'OngoingOrLaunch' | 'Completed';
   luxuryOnly?: boolean;
@@ -259,6 +259,46 @@ export const MICRO_MARKET_PAGES: MicroMarketPageDef[] = [
       'Explore Nyati Environ in Vishrantwadi, Pune—completed 2 & 3 BHK residential apartments minutes from Pune Airport and Viman Nagar.',
     localityFilter: 'Vishrantwadi',
   },
+  {
+    slug: '2-bhk-3-bhk-flats-tathawade-baner-bavdhan',
+    title: '2 & 3 BHK Flats in Tathawade, Baner & Bavdhan | Nyati Pune',
+    h1: '2 & 3 BHK Homes in West Pune IT Corridor',
+    description:
+      'Compare 2 & 3 BHK flats in Tathawade (Codename EQI), Baner (Nyati Emerald), and Bavdhan (Nyati Equinox) within 4–12 minutes of Hinjawadi IT Park.',
+    zoneFilter: 'West Pune',
+  },
+  {
+    slug: 'it-offices-retail-spaces-pune',
+    title: 'IT Offices, Retail & Commercial Spaces Pune | Nyati Group',
+    h1: 'Nyati Commercial — IT Offices & Retail in Pune',
+    description:
+      'Explore Grade-A IT offices, boutique suites, and high-street retail by Nyati Group across Kharadi (Enthral), Viman Nagar (Empress), Kalyani Nagar (Tech Park), Yerawada (Tiara) & Baner (Emporius).',
+    bhkFilter: 'Office',
+  },
+  {
+    slug: 'nyati-group-resale-rental-flats-pune',
+    title: 'Nyati Group Resale & Rental Flats in Pune | OC-Ready Homes',
+    h1: 'Nyati Group Resale & Rental Communities in Pune',
+    description:
+      'Browse OC-ready completed Nyati Group societies for resale and rental across Undri (Nyati County), Kharadi (Elysia & Empire), Hadapsar (Evolve) & Vishrantwadi (Environ).',
+    statusFilter: 'Completed',
+  },
+  {
+    slug: 'nyati-group-new-launch-projects-pune',
+    title: 'Nyati Group New Launch & Ongoing Projects Pune (2026)',
+    h1: 'Nyati Group New Launch & Ongoing Pune Projects',
+    description:
+      'Explore Nyati Codename EQI Tathawade and all active MahaRERA-registered Nyati Group residential & commercial launches across Pune in 2026.',
+    statusFilter: 'OngoingOrLaunch',
+  },
+  {
+    slug: 'nyati-group-maharera-registered-projects-pune',
+    title: 'Nyati Group MahaRERA Registered Projects in Pune (2026)',
+    h1: 'MahaRERA Verified Nyati Group Pune Developments',
+    description:
+      'Verify official MahaRERA registration numbers for Nyati Emerald Baner, Equinox Bavdhan, Era Dhanori, Esteban Undri, Evania, Evoque, Emblem & Elenor.',
+    statusFilter: 'OngoingOrLaunch',
+  },
 ];
 
 const LUXURY_SLUGS = new Set([
@@ -316,10 +356,23 @@ export function getHomeSeo(): PageSeo {
           '@id': `${SITE_ORIGIN}/#website`,
           url: `${SITE_ORIGIN}/`,
           name: 'Nyati Group',
-          alternateName: ['Nyati Group Pune', 'Nyati Group Tathawade'],
+          alternateName: [
+            'Nyati Group Pune',
+            'Nyati Developers Pune',
+            'Nyati Group Tathawade',
+            'Nyati Group Real Estate Pune',
+          ],
           inLanguage: 'en-IN',
           dateModified: BUILD_TIMESTAMP,
           publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+              '@type': 'EntryPoint',
+              urlTemplate: `${SITE_ORIGIN}/projects/?q={search_term_string}`,
+            },
+            'query-input': 'required name=search_term_string',
+          },
           speakable: {
             '@type': 'SpeakableSpecification',
             cssSelector: ['h1', '.sec--main-title'],
@@ -928,7 +981,11 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
           mainEntityOfPage: { '@id': `${url}#webpage` },
           inLanguage: 'en-IN',
           name: project.name,
-          alternateName: `${project.name} ${project.locality}`,
+          alternateName: [
+            `${project.name} ${shortLocality}`,
+            `${project.name} Pune`,
+            `${project.name} ${project.configurations}`,
+          ],
           sku: project.slug,
           ...(project.reraNumbers?.length
             ? {
