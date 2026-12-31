@@ -321,12 +321,24 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
               Manager for <strong className="text-[#004b85]">{config}</strong> will share the
               dossier and viewing slots shortly.
             </p>
-            <button
-              onClick={resetAndClose}
-              className="px-6 py-2.5 border border-[#bd9c77] text-xs uppercase tracking-[0.16em] text-[#004b85] hover:bg-[#004b85] hover:text-white transition-colors cursor-pointer"
-            >
-              Return to Page
-            </button>
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
+              <a
+                href={`mailto:propsmartrealty@gmail.com?subject=${encodeURIComponent(
+                  `Nyati Enquiry: ${name} (${config})`,
+                )}&body=${encodeURIComponent(
+                  `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nProject: ${intent}\nConfiguration: ${config}`,
+                )}`}
+                className="px-4 py-2 bg-[#004b85] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#bd9c77] hover:text-[#131313] transition-colors"
+              >
+                Email propsmartrealty@gmail.com
+              </a>
+              <button
+                onClick={resetAndClose}
+                className="px-6 py-2.5 border border-[#bd9c77] text-xs uppercase tracking-[0.16em] text-[#004b85] hover:bg-[#004b85] hover:text-white transition-colors cursor-pointer"
+              >
+                Return to Page
+              </button>
+            </div>
           </div>
         )}
       </div>

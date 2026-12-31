@@ -13,6 +13,7 @@ interface EnquiryPayload {
 interface Env {
   LEAD_WEBHOOK_URL?: string;
   RESEND_API_KEY?: string;
+  WEB3FORMS_ACCESS_KEY?: string;
 }
 
 const LEAD_RECIPIENT_EMAIL = 'propsmartrealty@gmail.com';
@@ -86,40 +87,27 @@ export const onRequestPost = async (context: {
     const subject = `Nyati Group Pune Lead: ${record.name} (${record.project}${record.bhk ? ` · ${record.bhk}` : ''})`;
     const deliveries: Promise<boolean>[] = [];
 
-    // 1. Primary Email Delivery -> propsmartrealty@gmail.com via FormSubmit AJAX
-    deliveries.push(
-      fetch(`https://formsubmit.co/ajax/${LEAD_RECIPIENT_EMAIL}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-          Origin: 'https://nyatigroup.in',
-          Referer: record.pageUrl,
-        },
-        signal: AbortSignal.timeout(7000),
-        body: JSON.stringify({
-          _subject: subject,
-          _template: 'table',
-          _captcha: 'false',
-          ...(record.email ? { _replyto: record.email } : {}),
-          Lead_ID: record.id,
-          Name: record.name,
-          Phone: record.phone,
-          Email: record.email || 'Not provided',
-          Project: record.project,
-          Configuration: record.bhk || 'Not specified',
-          Message: record.message || 'Priority callback / brochure request',
-          Source: record.source,
-          Page_URL: record.pageUrl,
-          Country: record.country,
-          Received_At: record.receivedAt,
-        }),
-      })
-        .then((r) => r.ok)
-        .catch(() => false),
-    );
+    // 1. Web3Forms Delivery -> propsmartrealty@gmail.com (when WEB3FORMS_ACCESS_KEY is set)
+    if (context.env.WEB3FORMS_ACCESS_KEY) {
+      deliveries.push(
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          signal: AbortSignal.timeout(7000),
+          body: JSON.stringify({
+            access_key: context.env.WEB3FORMS_ACCESS_KEY,
+            subject,
+            from_name: 'Nyati Group Pune Website',
+            replyto: record.email || LEAD_RECIPIENT_EMAIL,
+            ...record,
+          }),
+        })
+          .then((r) => r.ok)
+          .catch(() => false),
+      );
+    }
 
-    // 2. Optional Resend API Email Delivery -> propsmartrealty@gmail.com
+    // 2. Resend API Email Delivery -> propsmartrealty@gmail.com (when RESEND_API_KEY is set)
     if (context.env.RESEND_API_KEY) {
       deliveries.push(
         fetch('https://api.resend.com/emails', {

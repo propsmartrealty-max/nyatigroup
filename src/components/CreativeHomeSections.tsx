@@ -705,12 +705,22 @@ export const ManifestoAndEnquirySection: React.FC<{ onNavigate: (path: string) =
                 </button>
               </form>
             ) : (
-              <div className="p-8 bg-white/10 border border-[#bd9c77] text-center space-y-2">
+              <div className="p-8 bg-white/10 border border-[#bd9c77] text-center space-y-3">
                 <CheckCircle2 className="w-10 h-10 text-[#bd9c77] mx-auto" />
                 <h3 className="text-xl font-bold uppercase">Request Registered</h3>
                 <p className="text-sm text-white/80">
                   Our Nyati Group relationship director will contact you shortly.
                 </p>
+                <a
+                  href={`mailto:propsmartrealty@gmail.com?subject=${encodeURIComponent(
+                    `Nyati Pune Enquiry: ${name}`,
+                  )}&body=${encodeURIComponent(
+                    `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nMessage: ${message}`,
+                  )}`}
+                  className="inline-block px-4 py-2 bg-[#bd9c77] text-[#071b33] text-[11px] font-bold uppercase tracking-wider hover:bg-white transition-colors"
+                >
+                  Send Direct Copy to propsmartrealty@gmail.com
+                </a>
               </div>
             )}
           </div>
