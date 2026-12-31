@@ -431,12 +431,15 @@ export const ManifestoAndEnquirySection: React.FC<{ onNavigate: (path: string) =
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleEnquiry = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg('');
     setSubmitting(true);
     try {
-      await fetch('/api/enquiry', {
+      const res = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -444,14 +447,21 @@ export const ManifestoAndEnquirySection: React.FC<{ onNavigate: (path: string) =
           phone,
           email,
           message,
+          website,
           source: 'home-advisory-desk',
+          pageUrl: typeof window !== 'undefined' ? window.location.href : 'https://nyatigroup.in/',
         }),
       });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error ?? 'Please enter a valid name and 10-digit phone number.');
+        return;
+      }
+      setSubmitted(true);
     } catch {
-      // Fall back gracefully if offline
+      setErrorMsg('Network error. Please retry or message us on WhatsApp (+91 72640 00081).');
     } finally {
       setSubmitting(false);
-      setSubmitted(true);
     }
   };
 
@@ -642,6 +652,16 @@ export const ManifestoAndEnquirySection: React.FC<{ onNavigate: (path: string) =
               <form onSubmit={handleEnquiry} className="grid sm:grid-cols-2 gap-4">
                 <input
                   type="text"
+                  name="website"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+                <input
+                  type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -671,6 +691,11 @@ export const ManifestoAndEnquirySection: React.FC<{ onNavigate: (path: string) =
                   placeholder="Preferred project & configuration (e.g., Tathawade 3 BHK, Baner Emerald)..."
                   className="sm:col-span-2 px-4 py-3.5 bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/55 outline-none focus:border-[#bd9c77]"
                 />
+                {errorMsg && (
+                  <p className="sm:col-span-2 text-xs text-red-200 bg-red-950/60 border border-red-400/40 px-3 py-2">
+                    {errorMsg}
+                  </p>
+                )}
                 <button
                   type="submit"
                   disabled={submitting}

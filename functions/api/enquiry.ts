@@ -6,12 +6,16 @@ interface EnquiryPayload {
   project?: string;
   bhk?: string;
   source?: string;
+  pageUrl?: string;
   website?: string; // honeypot field
 }
 
 interface Env {
   LEAD_WEBHOOK_URL?: string;
+  RESEND_API_KEY?: string;
 }
+
+const LEAD_RECIPIENT_EMAIL = 'propsmartrealty@gmail.com';
 
 const ALLOWED_ORIGINS = new Set([
   'https://nyatigroup.in',
@@ -75,21 +79,111 @@ export const onRequestPost = async (context: {
       bhk: (body.bhk ?? '').trim().slice(0, 40),
       message: (body.message ?? '').trim().slice(0, 1000),
       source: (body.source ?? 'website').slice(0, 60),
+      pageUrl: (body.pageUrl ?? 'https://nyatigroup.in/').trim().slice(0, 300),
       country: context.request.headers.get('cf-ipcountry') ?? 'IN',
     };
 
-    if (context.env.LEAD_WEBHOOK_URL) {
-      await fetch(context.env.LEAD_WEBHOOK_URL, {
+    const subject = `Nyati Group Pune Lead: ${record.name} (${record.project}${record.bhk ? ` · ${record.bhk}` : ''})`;
+    const deliveries: Promise<boolean>[] = [];
+
+    // 1. Primary Email Delivery -> propsmartrealty@gmail.com via FormSubmit AJAX
+    deliveries.push(
+      fetch(`https://formsubmit.co/ajax/${LEAD_RECIPIENT_EMAIL}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(record),
-      }).catch(() => undefined);
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Origin: 'https://nyatigroup.in',
+          Referer: record.pageUrl,
+        },
+        signal: AbortSignal.timeout(7000),
+        body: JSON.stringify({
+          _subject: subject,
+          _template: 'table',
+          _captcha: 'false',
+          ...(record.email ? { _replyto: record.email } : {}),
+          Lead_ID: record.id,
+          Name: record.name,
+          Phone: record.phone,
+          Email: record.email || 'Not provided',
+          Project: record.project,
+          Configuration: record.bhk || 'Not specified',
+          Message: record.message || 'Priority callback / brochure request',
+          Source: record.source,
+          Page_URL: record.pageUrl,
+          Country: record.country,
+          Received_At: record.receivedAt,
+        }),
+      })
+        .then((r) => r.ok)
+        .catch(() => false),
+    );
+
+    // 2. Optional Resend API Email Delivery -> propsmartrealty@gmail.com
+    if (context.env.RESEND_API_KEY) {
+      deliveries.push(
+        fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${context.env.RESEND_API_KEY}`,
+          },
+          signal: AbortSignal.timeout(7000),
+          body: JSON.stringify({
+            from: 'Nyati Group Pune Leads <onboarding@resend.dev>',
+            to: [LEAD_RECIPIENT_EMAIL],
+            subject,
+            ...(record.email ? { reply_to: record.email } : {}),
+            text: [
+              `Lead ID: ${record.id}`,
+              `Name: ${record.name}`,
+              `Phone: ${record.phone}`,
+              `Email: ${record.email || 'Not provided'}`,
+              `Project: ${record.project}`,
+              `Configuration: ${record.bhk || 'Not specified'}`,
+              `Message: ${record.message || 'Priority request'}`,
+              `Source: ${record.source}`,
+              `Page URL: ${record.pageUrl}`,
+              `Country: ${record.country}`,
+              `Received At: ${record.receivedAt}`,
+            ].join('\n'),
+          }),
+        })
+          .then((r) => r.ok)
+          .catch(() => false),
+      );
     }
 
-    return new Response(JSON.stringify({ ok: true, id: record.id, receivedAt: record.receivedAt }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-    });
+    // 3. Optional CRM / Webhook Forwarding
+    if (context.env.LEAD_WEBHOOK_URL) {
+      deliveries.push(
+        fetch(context.env.LEAD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(7000),
+          body: JSON.stringify({ recipient: LEAD_RECIPIENT_EMAIL, ...record }),
+        })
+          .then((r) => r.ok)
+          .catch(() => false),
+      );
+    }
+
+    const results = await Promise.all(deliveries);
+    const delivered = results.some(Boolean);
+
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        id: record.id,
+        receivedAt: record.receivedAt,
+        recipient: LEAD_RECIPIENT_EMAIL,
+        delivered,
+      }),
+      {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      },
+    );
   } catch {
     return new Response(JSON.stringify({ ok: false, error: 'Invalid request payload.' }), {
       status: 400,

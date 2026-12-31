@@ -18,6 +18,8 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const [config, setConfig] = useState(defaultBhk ?? RESIDENCES[1].bhk);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -38,25 +40,33 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg('');
     setSubmitting(true);
     try {
-      await fetch('/api/enquiry', {
+      const res = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name,
           phone,
           email,
+          website,
           project: intent,
           bhk: config,
           source: 'concierge-modal',
+          pageUrl: typeof window !== 'undefined' ? window.location.href : 'https://nyatigroup.in/',
         }),
       });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error ?? 'Please enter a valid name and 10-digit phone number.');
+        return;
+      }
+      setSubmitted(true);
     } catch {
-      // Fall back gracefully if offline
+      setErrorMsg('Network error. Please retry or message us on WhatsApp (+91 72640 00081).');
     } finally {
       setSubmitting(false);
-      setSubmitted(true);
     }
   };
 
@@ -65,6 +75,8 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
     setName('');
     setPhone('');
     setEmail('');
+    setWebsite('');
+    setErrorMsg('');
     setAiQuery('');
     setAiAnswer('');
     setAiCitations([]);
@@ -215,6 +227,16 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
               <div>
                 <input
                   type="text"
@@ -265,6 +287,12 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                   ))}
                 </div>
               </div>
+
+              {errorMsg && (
+                <p className="text-xs text-red-700 bg-red-50 border border-red-200 px-3 py-2">
+                  {errorMsg}
+                </p>
+              )}
 
               <button
                 type="submit"
