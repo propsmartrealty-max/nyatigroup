@@ -356,6 +356,9 @@ export interface PageSeo {
   geoLat: number;
   geoLng: number;
   geoPlace: string;
+  ogType?: 'website' | 'product' | 'article';
+  entitySiteName?: string;
+  productMeta?: { priceAmount: number; availability: string };
   jsonLd: Record<string, unknown>;
 }
 
@@ -1055,6 +1058,17 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
     geoLat: project.coordinates.lat,
     geoLng: project.coordinates.lng,
     geoPlace: project.locality,
+    ogType: 'product',
+    entitySiteName: `${project.name} — ${shortLocality}`,
+    productMeta: {
+      priceAmount: priceBand.low,
+      availability:
+        project.status === 'New Launch'
+          ? 'preorder'
+          : project.status === 'Completed'
+          ? 'instock'
+          : 'instock',
+    },
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -1179,6 +1193,11 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
             '@type': 'SpeakableSpecification',
             cssSelector: ['h1', 'h2'],
           },
+          subjectOf: {
+            '@type': 'Article',
+            '@id': `${SITE_ORIGIN}/guides/${project.slug}-research-dossier/#article`,
+            url: `${SITE_ORIGIN}/guides/${project.slug}-research-dossier/`,
+          },
         },
         {
           '@type': 'RealEstateListing',
@@ -1239,12 +1258,13 @@ export function renderSeoHeadTags(seo: PageSeo): string {
   const escapedDesc = fittedDesc.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const escapedKeywords = cappedKeywords.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const escapedPlace = seo.geoPlace.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const escapedSiteName = (seo.entitySiteName ?? 'Nyati Group').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   return [
     `<title>${escapedTitle}</title>`,
-    `<meta name="application-name" content="Nyati Group" />`,
+    `<meta name="application-name" content="${escapedSiteName}" />`,
     `<meta name="description" content="${escapedDesc}" />`,
     `<meta name="keywords" content="${escapedKeywords}" />`,
-    `<meta name="author" content="Nyati Group Pune" />`,
+    `<meta name="author" content="${escapedSiteName}" />`,
     `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
     `<meta name="geo.region" content="IN-MH" />`,
     `<meta name="geo.placename" content="${escapedPlace}" />`,
@@ -1253,8 +1273,15 @@ export function renderSeoHeadTags(seo: PageSeo): string {
     `<link rel="canonical" href="${seo.canonicalUrl}" />`,
     `<link rel="alternate" hreflang="en-IN" href="${seo.canonicalUrl}" />`,
     `<link rel="alternate" hreflang="x-default" href="${seo.canonicalUrl}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="Nyati Group" />`,
+    `<meta property="og:type" content="${seo.ogType ?? 'website'}" />`,
+    `<meta property="og:site_name" content="${escapedSiteName}" />`,
+    ...(seo.productMeta
+      ? [
+          `<meta property="product:price:amount" content="${seo.productMeta.priceAmount}" />`,
+          `<meta property="product:price:currency" content="INR" />`,
+          `<meta property="product:availability" content="${seo.productMeta.availability}" />`,
+        ]
+      : []),
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:title" content="${escapedTitle}" />`,
     `<meta property="og:description" content="${escapedDesc}" />`,

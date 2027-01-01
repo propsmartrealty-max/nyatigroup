@@ -408,6 +408,35 @@ ${rssItems}
 `;
   fs.writeFileSync(path.join(distDir, 'feed.xml'), rssXml, 'utf-8');
 
+  // 6b. Dedicated Standalone Project Entities Feed (/projects-feed.xml) for Google Feed & Discover
+  const projectFeedItems = projects
+    .map(
+      (p) => `    <item>
+      <title>${escapeXml(`${p.name} — ${p.locality} (${p.configurations})`)}</title>
+      <link>${SITE_ORIGIN}/projects/${p.slug}/</link>
+      <guid isPermaLink="true">${SITE_ORIGIN}/projects/${p.slug}/</guid>
+      <pubDate>${new Date().toUTCString()}</pubDate>
+      <category>${escapeXml(`${p.sector} / ${p.zone} / ${p.status}`)}</category>
+      <media:content url="${SITE_ORIGIN}${p.heroImage}" medium="image" width="1200" height="800" />
+      <description>${escapeXml(`${p.summary} Configurations: ${p.configurations} (${p.carpetRange}).${p.reraNumbers?.length ? ` MahaRERA: ${p.reraNumbers.join(', ')}.` : ''}`)}</description>
+    </item>`,
+    )
+    .join('\n');
+  const projectsFeedXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Nyati Group Pune — Standalone Project Entities Feed</title>
+    <link>${SITE_ORIGIN}/projects/</link>
+    <atom:link href="${SITE_ORIGIN}/projects-feed.xml" rel="self" type="application/rss+xml" />
+    <description>Individual project entity feed for all ${projects.length} Nyati Group residential, luxury, and commercial developments in Pune.</description>
+    <language>en-in</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${projectFeedItems}
+  </channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(distDir, 'projects-feed.xml'), projectsFeedXml, 'utf-8');
+
   // 7. AI Search Engine & LLM Index (/llms.txt)
   const llmsTxt = [
     '# Nyati Group Pune — Official Real Estate Portfolio & Research Hub',
