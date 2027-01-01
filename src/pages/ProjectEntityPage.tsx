@@ -451,6 +451,7 @@ export const ProjectEntityPage: React.FC<ProjectEntityPageProps> = ({
 
           {/* Editorial & Buyer Assessment (Matches Product aggregateRating & review Schema) */}
           <div
+            id="editorial-assessment"
             className={`mt-10 p-6 sm:p-8 border-l-4 border-[#bd9c77] ${
               isLuxuryEdition ? 'bg-[#1b1b1b] text-white' : 'bg-[#f3f4f7] text-[#242424]'
             }`}

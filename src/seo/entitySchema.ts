@@ -421,6 +421,25 @@ export function getHomeSeo(): PageSeo {
           })),
         },
         {
+          '@type': 'SiteNavigationElement',
+          name: [
+            'Nyati Codename EQI Tathawade',
+            'Nyati Emerald Baner',
+            'All 37 Nyati Projects',
+            'Pune Real Estate Guides',
+            'EMI & Stamp Duty Calculator',
+            'Nyati Group Pune FAQs',
+          ],
+          url: [
+            `${SITE_ORIGIN}/projects/nyati-codename-eqi-tathawade/`,
+            `${SITE_ORIGIN}/projects/nyati-emerald-baner/`,
+            `${SITE_ORIGIN}/projects/`,
+            `${SITE_ORIGIN}/guides/`,
+            `${SITE_ORIGIN}/calculators/`,
+            `${SITE_ORIGIN}/faqs/`,
+          ],
+        },
+        {
           '@type': 'FAQPage',
           mainEntity: HOME_FAQS.map((faq) => ({
             '@type': 'Question',
@@ -635,6 +654,23 @@ export function getGuideArticleSeo(article: GuideArticle): PageSeo {
             '@id': `${SITE_ORIGIN}/projects/${slug}/#entity`,
           })),
         },
+        ...(article.slug.includes('checklist') ||
+        article.slug.includes('ready-reckoner') ||
+        article.slug.includes('emi-eligibility')
+          ? [
+              {
+                '@type': 'HowTo',
+                name: article.title,
+                description: article.excerpt,
+                step: article.sections.map((sec, idx) => ({
+                  '@type': 'HowToStep',
+                  position: idx + 1,
+                  name: sec.heading,
+                  text: sec.body,
+                })),
+              },
+            ]
+          : []),
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
@@ -685,6 +721,31 @@ export function getFaqCenterSeo(): PageSeo {
             name: f.question,
             acceptedAnswer: { '@type': 'Answer', text: f.answer },
           })),
+        },
+        {
+          '@type': 'DefinedTermSet',
+          '@id': `${url}#glossary`,
+          name: 'Pune Real Estate & MahaRERA Glossary',
+          hasDefinedTerm: [
+            {
+              '@type': 'DefinedTerm',
+              name: 'RERA Carpet Area',
+              description:
+                'Net usable floor area of an apartment excluding external walls, service shafts, and open balconies, as mandated under MahaRERA.',
+            },
+            {
+              '@type': 'DefinedTerm',
+              name: 'Maharashtra Stamp Duty & Pune Metro Cess',
+              description:
+                '7% total stamp duty in Pune (6% basic + 1% Metro Cess) for male/joint buyers and 6% for women buyers, plus ₹30,000 capped registration above ₹30L.',
+            },
+            {
+              '@type': 'DefinedTerm',
+              name: 'Occupancy Certificate (OC)',
+              description:
+                'Municipal certification confirming a building is ready for occupation; completed OC-ready Nyati homes attract 0% GST.',
+            },
+          ],
         },
         {
           '@type': 'BreadcrumbList',
@@ -1199,6 +1260,9 @@ export function renderSeoHeadTags(seo: PageSeo): string {
     `<meta property="og:description" content="${escapedDesc}" />`,
     `<meta property="og:url" content="${seo.canonicalUrl}" />`,
     `<meta property="og:image" content="${seo.ogImage}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="800" />`,
+    `<meta property="og:image:alt" content="${escapedTitle}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapedTitle}" />`,
     `<meta name="twitter:description" content="${escapedDesc}" />`,
