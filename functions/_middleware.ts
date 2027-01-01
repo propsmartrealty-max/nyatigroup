@@ -123,6 +123,7 @@ export const onRequest = async (context: {
     headers.set('X-Robots-Tag', 'noindex, nofollow');
   } else {
     headers.append('Link', '<https://nyatigroup.in/sitemap.xml>; rel="sitemap"; type="application/xml"');
+    headers.append('Link', '<https://nyatigroup.in/projects-feed.xml>; rel="alternate"; type="application/rss+xml"');
     headers.append('Link', '<https://nyatigroup.in/llms.txt>; rel="alternate"; type="text/plain"');
     headers.append('Link', '<https://nyatigroup.in/openapi.json>; rel="service-desc"; type="application/json"');
   }

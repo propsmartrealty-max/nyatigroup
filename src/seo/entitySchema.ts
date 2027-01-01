@@ -1132,6 +1132,22 @@ export function getProjectEntitySeo(project: ProjectEntity): PageSeo {
             latitude: project.coordinates.lat,
             longitude: project.coordinates.lng,
           },
+          hasMap: `https://maps.google.com/?q=${project.coordinates.lat},${project.coordinates.lng}`,
+          ...(project.floorPlans?.length
+            ? {
+                hasOfferCatalog: {
+                  '@type': 'OfferCatalog',
+                  name: `${project.name} Configurations & Floor Plans`,
+                  itemListElement: project.floorPlans.map((fp) => ({
+                    '@type': 'Offer',
+                    itemOffered: {
+                      '@type': 'Apartment',
+                      name: `${project.name} — ${fp.label} (${fp.carpetArea})`,
+                    },
+                  })),
+                },
+              }
+            : {}),
           offers: {
             '@type': 'AggregateOffer',
             priceCurrency: 'INR',

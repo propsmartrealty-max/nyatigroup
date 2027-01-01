@@ -43,6 +43,13 @@ async function prerender() {
       /<!--SEO_HEAD_START-->[\s\S]*?<!--SEO_HEAD_END-->/,
       headTags,
     );
+    const ogImgMatch = headTags.match(/<meta property="og:image" content="https:\/\/nyatigroup\.in([^"]+)"/);
+    if (ogImgMatch?.[1]) {
+      html = html.replace(
+        /<link rel="preload" as="image" href="\/images\/hero-architecture\.jpg" fetchpriority="high" \/>/,
+        `<link rel="preload" as="image" href="${ogImgMatch[1]}" fetchpriority="high" />`,
+      );
+    }
     html = html.replace('<!--APP_HTML-->', appHtml);
     html = html.replace(/<img\b([^>]*?)(\/?)>/gi, (match, attrs, selfClose) => {
       if (/\bwidth=/i.test(attrs) && /\bheight=/i.test(attrs)) return match;
